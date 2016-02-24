@@ -5,7 +5,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 ## Compiled Version (Does not require Matlab license)
 
 # Community/Support
-[CERR Googls group](https://groups.google.com/forum/#!forum/cerr-forum)
+[CERR Google group](https://groups.google.com/forum/#!forum/cerr-forum)
 
 # Tutorials
 ## Importing DICOM
