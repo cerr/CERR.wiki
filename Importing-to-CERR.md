@@ -4,9 +4,9 @@ CERR can now import via the DICOM-RT mechanism (in Matlab 65.) using Emiliano Sp
 
 **Instructions**
 
-    Type 'CERR' into MATLAB's command window to launch CERR
-    Select the 'DICOM' option under 'Import Study' and click Import.
-    Choose a directory to scan for DICOM files. Once the scan is complete, select the studies/scans/doses to import. 
+  + Type 'CERR' into MATLAB's command window to launch CERR
+  + Select the 'DICOM' option under 'Import Study' and click Import.
+  + Choose a directory to scan for DICOM files. Once the scan is complete, select the studies/scans/doses to import. 
 
 See DICOM-RT-toolbox-v2/docs directory for more information
 
