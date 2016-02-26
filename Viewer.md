@@ -1,0 +1,35 @@
+CERR Viewer is used to review volumetric data - scans (CT,PET,MRI,SPECT,Gamma-Knife), dose distributions, anatomical structures and gray scale presentation state annotations (GSPS). CERR viewer can display transverse, sagittal and coronal images simultaneously with or without scan/dose transparency. The controls for various operations (e.g. zoom, changing slice etc.) can be accessed from the left panel, menu-bar on the top of the figure and right-click menu for any of the views. 
+
+### How to's
+* Figure out which view is currently active?
+>The active view will have its coordinate listed in green text, whereas other views have them listed in yellow text. A view can be made active by clicking on it once.
+
+* Navigate across slices?
+>There are three ways to do this: (1) Plane locators show where each view is located with respect to the others. A plane locator can be dragged to show a different slices. (2) Use mouse up and down arrow keys to show different slices of the active view. (3) Use S+ and S- buttons located on left pannel to show different slices of active view. (4) Use the mouse scroll wheel to scroll across slices. (5) Click and drag on a view to scroll across slices.
+
+* Change transparency between scan and dose
+>Slider located above the colorbar can be adjusted to obtain the desired transparency. The dynamic color bar allows for easy cutoff and rescaling of the colors used for dose display by dragging tiny triangles. The colorbar can be double-clicked to set dose-display range, colorbar display range, colormap along with other options as shown in Figure 2.
+
+* Change the layout of views
+>Select ‘Panel Layout’ from ‘View’ drop-down menu and select the layout you want. Refer to Figure 3.
+
+* Switch between views
+> Double-click on a non-active view to swap it with the active view (green label)
+
+* Zoom in and out
+>Click on the magnifying glass with the + sign. Your cursor will turn into a +. Click on the figure and draw a box around the area you want to zoom in on. When you are done click the magnifying glass with the + sign to turn it off. You can click the magnifying glass with the curved arrow to go back to the original size
+
+* Adjust scan contrast
+> (1) Input the window center and width on the text boxes located in the left panel. (2) Click the "L" button on the left panel and click and drag on a view to change its center and width simultaneously.
+
+* Turn off or toggle between scans
+>Go to the 'Scan' drop down menu and pick the dose you want to view. You can also right click on a view and select the scan you want to display just for that view.
+
+* Turn off or toggle between doses
+>Go to the 'Dose' drop down menu and pick the dose you want to view. You can also right click on a view and select the dose you want to display just for that view.
+
+* Turn off or toggle between anatomical structures
+>Go to the 'Dose' drop down menu and pick the dose you want to view. You can also right click on a view and select the dose you want to display just for that view.
+
+* Use legend
+>In the legend select the structure you want to toggle it on/off by clicking it once.
