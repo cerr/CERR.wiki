@@ -6,7 +6,7 @@
 * Dose transparency can be adjusted by moving the scan-dose slider located next to the left-panel.
 * Dose display ranges can be adjusted by setting the colorbar options. These can be set by (i) double-clicking the colorbar or (ii) dragging the tiny-triangles over colorbar
 
-### Editing Dose programatically
+### Editing the "Dose" object programatically
 
 Dose distributions are stored in planC cell array and can be accessed as follows:
 
