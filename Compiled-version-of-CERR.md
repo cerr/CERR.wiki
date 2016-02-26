@@ -20,6 +20,6 @@ Note that it might take couple of minutes for the CERR GUI to load, if this is t
 
 
 ### Using the compiled version
-The Executable version for the Windows 7 operating system can be downloaded at [CERR binaries](http://www.cerr.info/download.php).
-In order to use the Executable CERR, you will need to install the Matlab Runtime component, which is also available at the aforementioned link.
+The Executable version for 64-bit Windows 7 operating system can be downloaded at [CERR binaries](http://www.cerr.info/files/compiled_cerr_win7_64bit_Feb_25_2016.zip).
+In order to use the Executable CERR, you will need to install the [Matlab Component Runtime](http://www.mathworks.com/supportfiles/downloads/R2015b/deployment_files/R2015b/installers/win64/MCR_R2015b_win64_installer.exe).
 
