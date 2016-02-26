@@ -10,7 +10,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 ### Tutorials
 * [Importing DICOM](https://github.com/adityaapte/CERR/wiki/Importing-to-CERR)
 * [Data Structure (the planC object)](https://github.com/adityaapte/CERR/wiki/Data-Structure-(The-planC-object))
-* [Directory Structure for the source code](http://google.com)
+* [Directory Structure for the source code](https://github.com/adityaapte/CERR/wiki/Directory-Structure)
 * [Viewer](https://github.com/adityaapte/CERR/wiki)
 * [Editing Dose distributions](https://github.com/adityaapte/CERR/wiki)
 * [Editing Scans](https://github.com/adityaapte/CERR/wiki)
