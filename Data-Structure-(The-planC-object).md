@@ -15,4 +15,18 @@ where 'element_name' may be any of the indexed readable names.
 
 To access scan metadata, contained in the 3rd element of planC (as depicted in the screenshot above), use:
 
-    scanMetadata = planC{indexS.scan}
+    scanMetadataS = planC{indexS.scan}
+
+**Naming Conventions**
+
+The variables in CERR are suffixed by "S", 'C", 'A" or "M" to refer to their data types. 
+
+* S: Structure/Structure Array
+* C: Cell Array
+* A: Array
+* M: Matrix
+
+> Example: 
+
+planC is suffixed with "C", meaning that it is of type cell array.
+indexS is suffixed with "S", meaning that it is of type Structure.
