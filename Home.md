@@ -1,4 +1,4 @@
-CERR (pronounced 'sir'), stands for Computational Environment for Radiological Research. CERR is a software platform for developing and sharing research results using radiation therapy treatment planning and imaging information. CERR is written in the widely-used Matlab language (version 7.1 or later), allowing for low-cost development of visualization and analysis tools. CERR is actively supported by researchers at the Memorial Sloan Kettering Cancer Center, New York, and has a wide variety of dose, imaging, and structure analysis and comparison tools. CERR is open-source software and is GNU-copyrighted. 
+CERR (pronounced 'sir'), stands for Computational Environment for Radiological Research. CERR is a software platform for developing and sharing research results using radiation therapy treatment planning and imaging informatics. CERR has a wide variety of dose, imaging, and structure analysis and comparison tools. CERR is open-source and GNU-GPL copyrighted. 
 
 ### Installing
 * [Source Code (requires Matlab license)](https://github.com/adityaapte/CERR/wiki)
