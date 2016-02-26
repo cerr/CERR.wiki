@@ -7,6 +7,9 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 ### Community/Support
 * [CERR Google group](https://groups.google.com/forum/#!forum/cerr-forum)
 
+### Sample datasets
+* [H&N](http://cerr.info/files/head_neck_ex1_20may03.mat.bz2), [Prostate](http://cerr.info/files/prostex_9may03.mat.bz2), [Lung](http://cerr.info/files/lung_ex1_20may03.mat.bz2), [Orart](http://cerr.info/files/orart_testcase1_16sept05b_new.zip)
+
 ### Tutorials
 * [Importing DICOM](https://github.com/adityaapte/CERR/wiki/Importing-to-CERR)
 * [Data Structure (the planC object)](https://github.com/adityaapte/CERR/wiki/Data-Structure-(The-planC-object))
