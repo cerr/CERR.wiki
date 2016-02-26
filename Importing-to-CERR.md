@@ -7,6 +7,6 @@ CERR can import images and radition therapy objects from various formats like DI
   + Choose a directory to scan for DICOM files. Once the scan is complete, select the patient you would like to import to CERR. In case the different objects belonging to the same patient have different Study UIDs, select the "Import All" option to combine all associated data into single patient.
 
 
-**Multiple series'**
+**Support for Multiple series'**
 
-CERR identifies and supports the import of multiple series' contained in the chosen directory. If available, CERR provides an option  the end of import, to merge the different scan sets, or store them separately. CERR is also able to separate MRI scan sets by b-value, and identifies them as distinct series'.
+CERR identifies and supports the import of multiple series' contained in the chosen directory. If available, CERR provides an option at the end of import, to merge different scan sets, or store them separately. CERR is also able to separate MRI scan sets by b-value, and identifies them as distinct series'.
