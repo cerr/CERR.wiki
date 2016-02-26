@@ -12,7 +12,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [Data Structure (the planC object)](https://github.com/adityaapte/CERR/wiki/Data-Structure-(The-planC-object))
 * [Directory Structure for the source code](https://github.com/adityaapte/CERR/wiki/Directory-Structure)
 * [Viewer](https://github.com/adityaapte/CERR/wiki/Viewer)
-* [Editing Dose distributions](https://github.com/adityaapte/CERR/wiki)
+* [Editing Dose distributions](https://github.com/adityaapte/CERR/wiki/Editing-Dose)
 * [Editing Scans](https://github.com/adityaapte/CERR/wiki)
 * [Editing Structures](https://github.com/adityaapte/CERR/wiki)
 * [Dose Volume Histograms](https://github.com/adityaapte/CERR/wiki)
