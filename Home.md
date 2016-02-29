@@ -4,7 +4,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [Source Code (requires Matlab license)](https://github.com/adityaapte/CERR/wiki/Source-code-version-of-CERR)
 * [Compiled Version (Does not require Matlab license)](https://github.com/adityaapte/CERR/wiki/Compiled-version-of-CERR)
 
-### Sample datasets
+### Sample Datasets
 * [H&N](http://cerr.info/files/head_neck_ex1_20may03.mat.bz2), [Prostate](http://cerr.info/files/prostex_9may03.mat.bz2), [Lung](http://cerr.info/files/lung_ex1_20may03.mat.bz2), [Orart](http://cerr.info/files/orart_testcase1_16sept05b_new.zip)
 
 ### Community/Support
