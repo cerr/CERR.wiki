@@ -9,10 +9,10 @@ After downloading the "compiled" branch to (say) /home/.../.../linux_compile/, f
 1. Fire up Matlab. Go to Home --> Set Path. Set the path to "Default". Add /home/.../.../linux_compile/ with sub-directories to the Matlab path.
 2. Issue the following command on Matlab command line:
 `compile_CERR('/home/.../.../linux_compile/', '/home/.../.../target_executable_dir')`
-3. To test if CERR compiled correctly, change Matlab current directory to /home/.../.../target_executable_dir and issue the following command on Matlab command line:
+3. To test if CERR compiled correctly, change Matlab current directory to `/home/.../.../target_executable_dir` and issue the following command on Matlab command line:
 `!CERR `
 
-Note that it might take couple of minutes for the CERR GUI to load, if this is the first time you are invoking !CERR. Subsequent calls to the executable should be fast to load the GUI.
+Note that it might take couple of minutes for the CERR GUI to load, if this is the first time you are invoking `!CERR`. Subsequent calls to the executable should be fast to load the GUI.
 
 
 ### Using the compiled version
