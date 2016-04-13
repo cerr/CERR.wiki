@@ -23,7 +23,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [Command Line Tools](https://github.com/adityaapte/CERR/wiki)
 * [Intensity Modulated Radiation Therapy (IMRTP)](https://github.com/adityaapte/CERR/wiki)
 * [Metrics](https://github.com/adityaapte/CERR/wiki)
-* [Merging Plans](https://github.com/adityaapte/CERR/wiki)
+* [Merging Plans](https://github.com/adityaapte/CERR/wiki/Merging-plans)
 * [Image Fusion](https://github.com/adityaapte/CERR/wiki)
 * [Batch Scripts for Import and DVH extraction for various outcomes analysis projects](https://github.com/adityaapte/CERR/wiki)
 * [Use cases](https://github.com/adityaapte/CERR/wiki/Use-cases)
