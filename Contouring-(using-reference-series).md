@@ -4,8 +4,9 @@ CERR is equipped with a relatively complete set of contouring tools that allow t
 
 1.[[Launch|Viewer#launch_viewer]] CERR viewer and [[load|Viewer#load_plan]] the desired archive. If the archive contains multiple scan sets, select the appropriate [[panel layout|Viewer#panel_layout]] and [[scan sets|Viewer#select_scan]] to view them simultaneously.
 
-![](https://cloud.githubusercontent.com/assets/14824313/14506479/f93f5ac0-018b-11e6-8a80-d07da7fc43a2.png)![](https://cloud.githubusercontent.com/assets/14824313/14508241/812b94dc-0194-11e6-9512-4f64b26a6c65.png)
-
+|            |               |
+:-----------:|---------------|
+![](https://cloud.githubusercontent.com/assets/14824313/14506479/f93f5ac0-018b-11e6-8a80-d07da7fc43a2.png) |![](https://cloud.githubusercontent.com/assets/14824313/14508683/aea58c22-0196-11e6-84d7-340327938690.png) 
 2.Set as [[active|Viewer#active_scan]] the scan set on which the contour is to be defined. Select ‘Contouring’ under the ‘Structures’ pull-down menu and confirm the selected scan set. 
 <p align="center">
 <img src = "https://cloud.githubusercontent.com/assets/14824313/14506924/3334990a-018e-11e6-8397-40d70dfb2b8d.png">
