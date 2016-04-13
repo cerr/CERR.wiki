@@ -1,1 +1,22 @@
-a
+CERR is equipped with a relatively complete set of contouring tools that allow the user to define new anatomical regions (structures) or manipulate existing structures by editing or copying them.
+
+##Instructions
+
+1.[[Launch|Viewer/#launch_viewer]] CERR viewer and load the desired archive. If the archive contains multiple scan sets, select the appropriate panel layout and scan sets to view them simultaneously.
+
+(img)
+
+2.Set as active the scan set on which the contour is to be defined. Select ‘Contouring’ under the ‘Structures’ pull-down menu and confirm the selected scan set. 
+
+3.Scroll to the desired slice. Select ‘Create’ to define a new structure or select an existing structure to modify from the Struct list. Structures can be (re)named by entering an identifier in the ‘Rename’ field.
+(img)
+
+4.Create or modify a structure using the pencil or brush tool to draw and eraser tool to remove. Click and drag using the left mouse button to draw and right-click to close the contour, if using the pencil. Click and drag using the left mouse button to draw/erase if using the brush or eraser tools. Brush/eraser size can also be adjusted using the ‘Size’ slider in the contouring panel.
+To delete a structure during contouring, press the delete key (keyboard). 
+(img)
+
+5.It is also possible to simultaneously scroll through a different scan set for reference. Exit the draw mode if active (by clicking on the appropriate tool). Click on the reference scan set and scroll using the arrow keys or scroll wheel.
+
+6.Save the contour for viewing by selecting the "Save" button. 
+
+7.You can continue to create/modify structures on different slices by repeating steps 3-6. To end or to switch to a different scan set, select quit. 
