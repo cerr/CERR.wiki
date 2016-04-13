@@ -9,7 +9,7 @@ CERR Viewer is used to review volumetric data - scans (CT,PET,MRI,SPECT,Gamma-Kn
 * Load a new archive <a name="load_plan"></a> 
 >Launch CERR Viewer, then select 'Open...' from the File-menu and select the desired .mat or .bz2 archive to be loaded into CERR.
 
-* Figure out which view is currently active?
+* Figure out which view is currently active? <a name="active_scan"></a>
 >The active view will have its coordinate listed in green text, whereas other views have them listed in yellow text. A view can be made active by clicking on it once.
 
 * Navigate across slices?
