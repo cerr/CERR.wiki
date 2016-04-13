@@ -1,9 +1,9 @@
 RT/Image objects imported into CERR are stored in a cell-array type MATLAB variable named `planC`. The last element of `planC `(`planC{end}`) serves as an index, mapping human readable names to the elements of the cell array.
 
-
->![Index to planC structure](https://cloud.githubusercontent.com/assets/14824313/13326051/5b61d188-dbb2-11e5-9063-8663577e002c.png)
-
-**Index to CERR's `planC` structure**
+> **Index to CERR's `planC` structure**
+<p align="center">
+<img src ="https://cloud.githubusercontent.com/assets/14824313/14504053/1c741162-0181-11e6-8aac-5d5c4379f0b8.png">
+</p>
 
 The elements of the cell array can then be accessed using the index as:
  
