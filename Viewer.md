@@ -1,6 +1,11 @@
 CERR Viewer is used to review volumetric data - scans (CT,PET,MRI,SPECT,Gamma-Knife), dose distributions, anatomical structures and gray scale presentation state annotations (GSPS). CERR viewer can display transverse, sagittal and coronal images simultaneously with or without scan/dose transparency. The controls for various operations (e.g. zoom, changing slice etc.) can be accessed from the left panel, menu-bar on the top of the figure and right-click menu for any of the views. 
 
 ### How to's
+
+*Launch the viewer
+  * Source-code version: Add all CERR files and folders to matlab-path. Then invoke CERR by typing 'CERR' into the command line. Click the 'Viewer' button to launch viewer.
+  * Compiled version: After installing the run-time libraries, run CERR.exe. Then click the 'Viewer' button.
+
 * Figure out which view is currently active?
 >The active view will have its coordinate listed in green text, whereas other views have them listed in yellow text. A view can be made active by clicking on it once.
 
