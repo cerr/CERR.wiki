@@ -2,11 +2,10 @@ CERR is equipped with a relatively complete set of contouring tools that allow t
 
 ##Instructions
 
-1.[[Launch|Viewer/#launch_viewer]] CERR viewer and load the desired archive. If the archive contains multiple scan sets, select the appropriate panel layout and scan sets to view them simultaneously.
-
+1.[[Launch|Viewer#launch_viewer]] CERR viewer and [[load|Viewer#load_plan]] the desired archive. If the archive contains multiple scan sets, select the appropriate [[panel layout|Viewer#panel_layout]] and [[scan sets|Viewer#select_scan]] to view them simultaneously.
 (img)
 
-2.Set as active the scan set on which the contour is to be defined. Select ‘Contouring’ under the ‘Structures’ pull-down menu and confirm the selected scan set. 
+2.Set as [[active||Viewer#active_scan]] the scan set on which the contour is to be defined. Select ‘Contouring’ under the ‘Structures’ pull-down menu and confirm the selected scan set. 
 
 3.Scroll to the desired slice. Select ‘Create’ to define a new structure or select an existing structure to modify from the Struct list. Structures can be (re)named by entering an identifier in the ‘Rename’ field.
 (img)
