@@ -6,7 +6,7 @@ CERR is equipped with a relatively complete set of contouring tools that allow t
 
 |              |                |
 :-------------:|:--------------:
-![](https://cloud.githubusercontent.com/assets/14824313/14506479/f93f5ac0-018b-11e6-8a80-d07da7fc43a2.png)   |![](https://cloud.githubusercontent.com/assets/14824313/14506469/eee553d6-018b-11e6-828b-ad59645e421c.png)  |
+![](https://cloud.githubusercontent.com/assets/14824313/14506479/f93f5ac0-018b-11e6-8a80-d07da7fc43a2.png)   |![](https://cloud.githubusercontent.com/assets/14824313/14508241/812b94dc-0194-11e6-9512-4f64b26a6c65.png)  |
 
 2.Set as [[active|Viewer#active_scan]] the scan set on which the contour is to be defined. Select ‘Contouring’ under the ‘Structures’ pull-down menu and confirm the selected scan set. 
 <p align="center">
