@@ -19,7 +19,7 @@ CERR is equipped with a relatively complete set of contouring tools that allow t
 To delete a structure during contouring, press the delete key (keyboard). 
 
 <p align="center">
-<img src = "https://cloud.githubusercontent.com/assets/14824313/14508109/06cd0842-0194-11e6-9d42-6b4783723c11.png">
+<img src = "https://cloud.githubusercontent.com/assets/14824313/14508805/4115e30e-0197-11e6-9fae-a8c93bf37358.png">
 </p>
 
 5.It is also possible to simultaneously scroll through a different scan set for reference. Exit the draw mode if active (by clicking on the appropriate tool). Click on the reference scan set and scroll using the arrow keys or scroll wheel.
