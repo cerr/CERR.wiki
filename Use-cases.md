@@ -1,1 +1,1 @@
-1. [Contouring (using reference series)] (/Contouring (using reference series)/)
+1. [Contouring (using reference series)] (https://github.com/adityaapte/CERR/wiki/Contouring-(using-reference-series))
