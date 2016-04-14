@@ -7,7 +7,7 @@ CERR is equipped with a relatively complete set of contouring tools that allow t
 
 ![](https://cloud.githubusercontent.com/assets/14824313/14532862/8a15e4b6-0230-11e6-9131-5cf0c764b224.png)![] (https://cloud.githubusercontent.com/assets/14824313/14506456/e3864d6a-018b-11e6-9109-d8caf662c8b7.png)
 
-2. If the archive contains multiple scan sets, select the appropriate [[panel layout|Viewer#panel_layout]] and [[scan sets|Viewer#select_scan]] to view them simultaneously.
+2.If the archive contains multiple scan sets, select the appropriate [[panel layout|Viewer#panel_layout]] and [[scan sets|Viewer#select_scan]] to view them simultaneously.
 
 |            |               |
 :-----------:|---------------|
