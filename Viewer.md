@@ -33,8 +33,6 @@ CERR Viewer is used to review volumetric data - scans (CT,PET,MRI,SPECT,Gamma-Kn
 * Turn off or toggle between scans <a name="select_scan"></a>
 >Right click on a view and select one of the options listed under 'Scanset' to be displayed on that view .
 
-![](https://cloud.githubusercontent.com/assets/14824313/14508683/aea58c22-0196-11e6-84d7-340327938690.png)
-
 * Turn off or toggle between doses <a name="select_dose"></a>
 >Go to the 'Dose' drop down menu and pick the dose you want to view. You can also right click on a view and select the dose you want to display just for that view.
 
