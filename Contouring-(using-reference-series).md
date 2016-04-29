@@ -28,6 +28,9 @@ To delete a structure during contouring, press the delete key (keyboard).
 <img src = "https://cloud.githubusercontent.com/assets/14824313/14508805/4115e30e-0197-11e6-9fae-a8c93bf37358.png">
 </p>
 
+
+
+
 6. To scroll through a different scan set for reference while contouring, simply click on the reference scan set and move through the slices using the arrow keys or scroll wheel.
 
 7.Save the contour for viewing by selecting the "Save" button. 
