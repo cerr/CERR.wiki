@@ -2,7 +2,7 @@
 
 The source code of CERR is distributed on gitHub. Hence, the first step is to download the "master" branch of CERR. This can be done using the git bash. After going to the directory where you want to download the files, use the following command to download the "master" branch of CERR:
 
-` git clone git@github.com:adityaapte/CERR.git --branch master --single-branch `
+` git clone https://github.com/adityaapte/CERR.git `
 
 After downloading the "master" branch to (say) /home/.../.../cerr_from_gitHub/, follow the steps listed below to use CERR.
 
