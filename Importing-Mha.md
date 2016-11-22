@@ -1,6 +1,7 @@
     % Read .mha file
-    mhaLocation = 'Path\to\mhaFile\mhaFileName.mha';
-    [A,Ainfo] = readmha(mhaLocation);
+    mhaLocation = 'Path\to\mhaFile\mhaFileName.mha';    
+    Ainfo = mha_read_header(mhaLocation);
+    A = mha_read_volume(Ainfo);
 
     % mha to cerr conversion
     scanOffset = 0;
