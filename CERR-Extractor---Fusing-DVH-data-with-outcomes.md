@@ -5,10 +5,21 @@ There exist several frameworks to review RT objects and statistical modeling. Th
 
 
 ## Graphical environment to review a cohort of patients
+![User Interface](https://cloud.githubusercontent.com/assets/840839/21725865/3182a4ec-d408-11e6-9213-fc65fd675747.png
+)
+
 
 ## standardize structure names
+![Standardize structure names](https://cloud.githubusercontent.com/assets/840839/21725898/516142c8-d408-11e6-866d-ee631a6a6154.png)
+
+## Cohort Review
+![Selection of plans for cohort review](https://cloud.githubusercontent.com/assets/840839/21725839/0eee0d86-d408-11e6-9506-6588175cc8e9.png)
+
+![Cohort review](https://cloud.githubusercontent.com/assets/840839/21725925/6cb71278-d408-11e6-91e6-da306b756767.png)
+
 
 ## Extraction of dose volume parameters
+
 
 ## Storage of extracted data
 
