@@ -6,12 +6,12 @@ There exist several frameworks for review of RT objects and statistical modeling
 
 ### Graphical environment to review a cohort of patients
 The figure below shows the user interface. The GUI consists of 6 tabs where each tab corresponds to a particular workflow step.
-STEP 1: User chooses directory containing Tx plans
-STEP 2: User types in the structure names for DVH extraction
-STEP 3: User manually corrects structure names that do not match the search criteria
-STEP 4: COHORT REVIEW
-STEP 5: Choose Excel file containing outcomes / clinical data
-STEP 6: Export Tx, outcomes and clinical information to the required format such as DREES, csv.
+* STEP 1: User chooses directory containing Tx plans
+* STEP 2: User types in the structure names for DVH extraction
+* STEP 3: User manually corrects structure names that do not match the search criteria
+* STEP 4: COHORT REVIEW
+* STEP 5: Choose Excel file containing outcomes / clinical data
+* STEP 6: Export Tx, outcomes and clinical information to the required format such as DREES, csv.
 
 ![User Interface](https://cloud.githubusercontent.com/assets/840839/21725865/3182a4ec-d408-11e6-9213-fc65fd675747.png
 )
