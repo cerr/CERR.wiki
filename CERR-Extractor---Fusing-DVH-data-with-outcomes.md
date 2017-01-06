@@ -1,6 +1,8 @@
 # Goal
 There exist several frameworks to review RT objects and statistical modeling. These frameworks seldom work in harmony when the researchers are faced with the challenge to build a cohort of treatment plans for statistical modeling. The use of multiple tools require massaging the data and thorough quality assurance which consume time and human resources. Moreover, there are no review tools which help visualize a bunch of patients with pre-defined anatomical structures and doses at once. The Extractor tool builds on CERR framework to address the problem of fusing DVH and outcomes data for statistical modeling by providing (1) Graphical environment to review a cohort of patients. (2) Tools to standardize structure names. (3) Extraction of dose volume parameters. (4) Storage of data extracted from the selected cohort as native Matlab, Excel or sql database objects. This simplified environment for cohort review and evaluation would encourage researchers to share data and validate models using datasets from multiple institutions.
 
+![Fusing DVH and Outcomes](C:\Projects\CERR_extractor_figures\extractor_intro.png)
+
 
 ## Graphical environment to review a cohort of patients
 
