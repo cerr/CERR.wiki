@@ -4,7 +4,7 @@ There exist several frameworks to review RT objects and statistical modeling. Th
 ![Fusing DVH and Outcomes](https://cloud.githubusercontent.com/assets/840839/21725717/a1d7fea0-d407-11e6-9711-6655556d3e2d.png)
 
 
-## Graphical environment to review a cohort of patients
+### Graphical environment to review a cohort of patients
 The figure below shows the user interface. The GUI consists of 6 tabs where each tab corresponds to a particular workflow step.
 STEP 1: User chooses directory containing Tx plans
 STEP 2: User types in the structure names for DVH extraction
@@ -17,12 +17,14 @@ STEP 6: Export Tx, outcomes and clinical information to the required format such
 )
 
 
-## standardize structure names
-This tab shows the available structure names per plan along with the structure name of interest. The user can manually pick the correct structure name in case no match is found as per the search criteria.
+### Standardization of structure names
+This tab shows the available structure names per plan along with the structure name of interest. The tool tries to find the matching structure name with regular expression match. The user can manually pick the correct structure name in case no match (or multiple matches) is found as per the search criteria. The user can visualize the plan to look at the structures overlaid on CT and dose by clicking the "View this Plan" button.
+
 ![Standardize structure names](https://cloud.githubusercontent.com/assets/840839/21725898/516142c8-d408-11e6-866d-ee631a6a6154.png)
 
-## Cohort Review
-The figures show selection of plans for cohort review along with the visualization of dose and structures for the entire cohort.
+### Cohort Review
+Cohort review helps quality assure the doses and structures data for the group of plans selected by the user. The figures below show selection of plans for cohort review along with the visualization of doses and structures for the entire cohort.
+
 ![Selection of plans for cohort review](https://cloud.githubusercontent.com/assets/840839/21725839/0eee0d86-d408-11e6-9506-6588175cc8e9.png)
 
 ![Cohort review](https://cloud.githubusercontent.com/assets/840839/21725925/6cb71278-d408-11e6-91e6-da306b756767.png)
