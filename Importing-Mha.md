@@ -1,3 +1,5 @@
+## Reading .mha scan file
+
     % Read .mha file
     mhaLocation = 'Path\to\mhaFile\mhaFileName.mha';    
     Ainfo = mha_read_header(mhaLocation);
@@ -17,3 +19,14 @@
     saveflag = 'passed';
     fName = fullfile(dirName,cerrFileName);
     planC = save_planC(planC,optS,saveflag,fName);
+
+
+## Reading .mha structure file
+
+    mhaStructLocation = 'Path\to\mhaFile\mhaStructFileName.mha';    
+    [data3M,infoS] = readmha(mhaStructLocation);
+    data3M = flipdim(permute(data3M,[2,1,3]),3);
+    isUniform = 1;
+    strName = 'from_mha';
+    strCreationScanNum = 1;
+    planC = maskToCERRStructure(data3M,isUniform,strCreationScanNum,strName,planC);
