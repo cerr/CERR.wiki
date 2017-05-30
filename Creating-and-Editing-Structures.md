@@ -6,12 +6,12 @@ To create or edit a structure, select `Structures ` (menu) -> `Contouring `.
 _**Please note**: CERR supports contouring only on the transverse view._
 
 
-From the contouring panel, select ‘Create’ to create a new structure or select an existing structure to modify from the ‘Struct’ drop-down list. To (re)name a structure, enter the structure name in the ‘Rename’ field.
+From the contouring panel, select `Create ` to create a new structure or select an existing structure to modify from the `Struct ` drop-down list. To (re)name a structure, enter the structure name in the `Rename ` field.
 <p align = "center">
 <img src ="https://cloud.githubusercontent.com/assets/14824313/26599766/c0c46752-4547-11e7-9d53-5a2cae3d55c8.png">
 </p>
 
-To begin contouring use the pencil tool or the brush/eraser combination tool.
+To begin contouring use the `Pencil ` tool or the `Brush/eraser ` combination tool.
 >Example
 <p align = "center">
 <img src = "https://cloud.githubusercontent.com/assets/14824313/26600936/eabfb256-454b-11e7-9e9b-4b198e5f343d.png">
