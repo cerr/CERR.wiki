@@ -18,7 +18,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [Viewer](https://github.com/adityaapte/CERR/wiki/Viewer)
 * [Editing Dose distributions](https://github.com/adityaapte/CERR/wiki/Editing-Dose)
 * [Editing Scans](https://github.com/adityaapte/CERR/wiki)
-* [Editing Structures](https://github.com/adityaapte/CERR/wiki)
+* [Creating and Editing Structures](https://github.com/adityaapte/CERR/wiki/Creating-and-Editing-Structures)
 * [Dose Volume Histograms](https://github.com/adityaapte/CERR/wiki)
 * [Texture Calculation](https://github.com/adityaapte/CERR/wiki)
 * [Command Line Tools](https://github.com/adityaapte/CERR/wiki)
