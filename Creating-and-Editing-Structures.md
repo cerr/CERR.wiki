@@ -13,7 +13,7 @@ _**Please note**: CERR supports contouring only on the transverse view._
 <img src ="https://cloud.githubusercontent.com/assets/14824313/26599766/c0c46752-4547-11e7-9d53-5a2cae3d55c8.png">
 </p>
 
-* To begin contouring use the `Pencil ` tool or the `Brush/eraser ` combination tool.
+* To begin contouring, use the `Pencil ` tool or the `Brush/eraser ` combination tool.
 >Example
 <p align = "center">
 <img src = "https://cloud.githubusercontent.com/assets/14824313/26600936/eabfb256-454b-11e7-9e9b-4b198e5f343d.png">
