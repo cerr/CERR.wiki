@@ -31,7 +31,7 @@ To force brush mode, use the keyboard shortcut `Ctrl+b ` . `Ctrl+e ` forces eras
 </p>
 
 
-`Other available keyboard shortcuts include: `
+>p Other available keyboard shortcuts:
 
 `+/- ` keys to increase/decrease brush size, respectively.
 
