@@ -28,7 +28,7 @@ where the subscript refers to the i’th dose element and the i’th row in A.
 Get optimization inputs
 -----------------------
 
-The optimization inputs can be calculated by using the [IMRTP GUI](http://10.39.16.2/mediawiki/index.php?title=GUI_controls). Once the beamlets have been calculated, the inputs can be found inside of the planC data structure as follows. Please note that you must first load planC (and/or have the plan loaded in CERR) and declare
+The optimization inputs can be calculated by using the [IMRTP GUI](https://github.com/adityaapte/CERR/wiki/IMRTP-GUI-controls). Once the beamlets have been calculated, the inputs can be found inside of the planC data structure as follows. Please note that you must first load planC (and/or have the plan loaded in CERR) and declare
 
 `global planC`
 `indexS = planC{end};`
