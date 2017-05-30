@@ -34,7 +34,10 @@ To force brush mode, use the keyboard shortcut `Ctrl+b ` . `Ctrl+e ` forces eras
 `Other available keyboard shortcuts include: `
 
 `+/- ` keys to increase/decrease brush size, respectively.
+
 `Delete ` key to delete the current structure.
+
 `Ctrl+c ` to copy contours of the selected structure from the current slice and
+
 `Ctrl+v ` to paste the copied contours to the current slice.
 
