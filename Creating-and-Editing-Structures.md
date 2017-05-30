@@ -30,6 +30,7 @@ To force brush mode, use the keyboard shortcut `Ctrl+b ` . `Ctrl+e ` forces eras
 <img src ="https://cloud.githubusercontent.com/assets/14824313/26600319/a5468f58-4549-11e7-8198-8d38a647a95f.png">
 </p>
 
+To save the current contours, click the 'Save' button on the contouring panel. To exit Contouring mode, click the 'Quit' button. 
 
 >p Other available keyboard shortcuts:
 
