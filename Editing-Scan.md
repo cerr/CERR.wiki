@@ -1,6 +1,3 @@
-Scan Manipulation
---------------------------------
-
 **Editing Scan display via GUI**
 
 -   Scan to view can be seleced from CERR menubar located at the top. Scan --&gt; .
