@@ -1,4 +1,4 @@
-To create or edit a structure, select Structures (menu) -> Contouring.
+To create or edit a structure, select `Structures ` (menu) -> `Contouring `.
 <p align="center">
 <img src ="https://cloud.githubusercontent.com/assets/14824313/26599717/8e06f366-4547-11e7-8aa3-62949eec654b.png">
 </p>
@@ -30,7 +30,7 @@ To force brush mode, use the keyboard shortcut `Ctrl+b ` . `Ctrl+e ` forces eras
 <img src ="https://cloud.githubusercontent.com/assets/14824313/26600319/a5468f58-4549-11e7-8198-8d38a647a95f.png">
 </p>
 
-To save the current contours, click the `Save ` button on the contouring panel. To exit Contouring mode, click the `Quit ` button. 
+To save the current contours, click the `Save ` button on the contouring panel. To exit contouring mode, click the `Quit ` button. 
 
 >Other available keyboard shortcuts:
 
