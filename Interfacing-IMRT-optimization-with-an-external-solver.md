@@ -33,7 +33,7 @@ The optimization inputs can be calculated by using the [IMRTP GUI](https://githu
 `global planC`
 `indexS = planC{end};`
 
-before using the following code. For further information on planC, see [structure of planC](http://10.39.16.2/mediawiki/index.php?title=CERR#General_structure_of_planC__.28Deasy.3B_Yu.29)
+before using the following code. For further information on planC, see [structure of planC](https://github.com/adityaapte/CERR/wiki/Data-Structure-(The-planC-object))
 
 *Influence matrix* (The A matrix in eq (1). The size of this matrix is the number of voxels by the number of pencil beams.) For a given IMNumber, potentially defined as follows,
 
