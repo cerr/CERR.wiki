@@ -21,6 +21,7 @@ To begin contouring use the pencil tool or the brush/eraser combination tool.
 </p>
 
 >Using the brush/eraser tool
+
 When dragging the cursor from within the current contour, the brush/eraser tool serves as a brush, and can be used to create contours. When the cursor is dragged from outside the contour, the tool switches to eraser mode. 
 To force brush mode, use the keyboard shortcut `Ctrl+b ` . `Ctrl+e ` forces eraser mode.
 
