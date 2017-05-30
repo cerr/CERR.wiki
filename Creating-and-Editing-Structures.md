@@ -32,7 +32,7 @@ To force brush mode, use the keyboard shortcut `Ctrl+b ` . `Ctrl+e ` forces eras
 
 To save the current contours, click the `'Save ` button on the contouring panel. To exit Contouring mode, click the `'Quit ` button. 
 
->p Other available keyboard shortcuts:
+>Other available keyboard shortcuts:
 
 `+/- ` keys to increase/decrease brush size, respectively.
 
@@ -41,4 +41,3 @@ To save the current contours, click the `'Save ` button on the contouring panel.
 `Ctrl+c ` to copy contours of the selected structure from the current slice and
 
 `Ctrl+v ` to paste the copied contours to the current slice.
-
