@@ -14,7 +14,7 @@ From the contouring panel, select ‘Create’ to create a new structure or sele
 To begin contouring use the pencil tool or the brush/eraser combination tool.
 >Example
 <p align = "center">
-<img src = "https://cloud.githubusercontent.com/assets/14824313/26599842/0a5934ce-4548-11e7-9577-e7e9aed44f85.png">
+<img src = "https://cloud.githubusercontent.com/assets/14824313/26600936/eabfb256-454b-11e7-9e9b-4b198e5f343d.png">
 </p>
 <p align="center">
 <img src = "https://cloud.githubusercontent.com/assets/14824313/26599844/0fb92438-4548-11e7-825a-6f2ea51938ab.png">
