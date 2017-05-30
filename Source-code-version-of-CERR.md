@@ -15,7 +15,7 @@ After downloading the "master" branch to (say) /home/.../.../cerr_from_gitHub/, 
 ### FAQs
 
 ***Q. How do I read in and convert an AAPM/RTOG or DICOM archive formatted directory into CERR format?***  
-First look at the file CERROptions.m. In the section labeled 'importing' are several self-explanatory options concerning what will be read in, etc. [Importing](https://github.com/adityaapte/CERR/wiki/Importing-to-CERR) further describes the workflow to import a dataset to CERR. 
+First look at the file CERROptions.m. In the section labeled 'importing' are several self-explanatory options concerning what will be read in, etc. [Importing DICOM](https://github.com/adityaapte/CERR/wiki/Importing-to-CERR) and [Importing mha](https://github.com/adityaapte/CERR/wiki/Importing-Mha) further describe the workflow to import datasets into CERR. 
 
 ***Q. How do I view stored CERR archives?***  
 A. Type 'CERR', select Viewer, and select the .mat or .bz2 archive.  
