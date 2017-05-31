@@ -25,8 +25,8 @@
 
     mhaStructLocation = 'Path\to\mhaFile\mhaStructFileName.mha';    
     [data3M,infoS] = readmha(mhaStructLocation);
-    data3M = flipdim(permute(data3M,[2,1,3]),3);
-    isUniform = 1;
+    data3M = flipdim(flipdim(permute(data3M,[2,1,3]),2),3);
+    isUniform = 0;
     strName = 'from_mha';
     strCreationScanNum = 1;
     planC = maskToCERRStructure(data3M,isUniform,strCreationScanNum,strName,planC);
