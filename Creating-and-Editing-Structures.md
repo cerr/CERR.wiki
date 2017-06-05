@@ -102,16 +102,14 @@ Structures are stored in the planC cell array and can be accessed as follows:
 ```
 
 * '.contour' -  
-```matlab 
-coordsM = planC{indexS.structures}(structureNum ).contour(sliceNum).segments(segNum).points; 
-```
+`coordsM = planC{indexS.structures}(structureNum ).contour(sliceNum).segments(segNum).points; `
+
 returns a matrix `coordsM ` containing coordinates of the points in the segment `segNum ` on slice number `sliceNum `, for structure `structureNum `.
 
 * '.strUID' - stores the unique identifier for structure 1. Note that this field is updated anytime the user changes any data associated with this structure.
 
-### Extracting 3D structure masks
-```matlab 
-mask3M  =  getUniformStr(structNum, planC);
-```
+### Extracting 3D structure masks 
+`mask3M  =  getUniformStr(structNum, planC); `
+
 returns the 3D mask corresponding to structure 'structNum'.
 'structNum ' may also be a vector of multiple structures, in which case the union of the masks of those structures is returned.
