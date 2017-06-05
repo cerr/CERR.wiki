@@ -103,7 +103,7 @@ Structures are stored in the planC cell array and can be accessed as follows:
 
 * '.contour' -  
 ```matlab 
-coordsM = planC{indexS.structures}(structureNum ).contour(sliceNum).segments(segNum).points; ` 
+coordsM = planC{indexS.structures}(structureNum ).contour(sliceNum).segments(segNum).points; 
 ```
 returns a matrix `coordsM ` containing coordinates of the points in the segment `segNum ` on slice number `sliceNum `, for structure `structureNum `.
 
