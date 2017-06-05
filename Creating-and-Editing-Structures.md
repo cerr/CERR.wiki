@@ -113,5 +113,5 @@ returns a matrix `coordsM ` containing coordinates of the points in the segment 
 ```matlab   
 mask3M  =  getUniformStr(structNum, planC);
 ```
-returns the 3D mask corresponding to structure 'structNum'.
-'structNum ' may also be a vector of multiple structures, in which case the union of the masks of those structures is returned.
+returns the 3D mask corresponding to structure `structNum `.
+`structNum ` may also be a vector of multiple structures, in which case the union of the masks of those structures is returned.
