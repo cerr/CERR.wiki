@@ -29,7 +29,7 @@ To force brush mode, use the keyboard shortcut `Ctrl+b ` . `Ctrl+e ` forces eras
 
 >Example:
 <p align = "center">
-<img src ="https://cloud.githubusercontent.com/assets/14824313/26600319/a5468f58-4549-11e7-8198-8d38a647a95f.png">
+<img src ="https://cloud.githubusercontent.com/assets/14824313/26803592/bd2296b2-4a12-11e7-889f-552a68ed8062.png">
 </p>
 
 * To save the current contours, click the `Save ` button on the contouring panel. To exit contouring mode, click the `Quit ` button. 
