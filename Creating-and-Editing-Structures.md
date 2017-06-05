@@ -19,7 +19,7 @@ _**Please note**: CERR supports contouring only on the transverse view._
 <img src = "https://cloud.githubusercontent.com/assets/14824313/26600936/eabfb256-454b-11e7-9e9b-4b198e5f343d.png">
 </p>
 <p align="center">
-<img src = "https://cloud.githubusercontent.com/assets/14824313/26599844/0fb92438-4548-11e7-825a-6f2ea51938ab.png">
+<img src = "https://cloud.githubusercontent.com/assets/14824313/26803392/0808b41e-4a12-11e7-9c67-332f0b1d01d4.png">
 </p>
 
 >Using the brush/eraser tool
