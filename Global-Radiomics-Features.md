@@ -1,6 +1,6 @@
 "Global" Radiomics features refers to the type of calculation where the entire region of interest (anaotmical structure) gets reduced to a single feature value. This typically involves adding up contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels.
 
-## Types of Global Radiomics features supported:
+## Types of Global Radiomics features:
 * First order (intensity)
 * Higher order (texture)
   * Gray Level Co-occurrence Matrix (GLCM)
@@ -16,7 +16,7 @@
 `calcGlobalRadiomicsFeatures` is the wrapper function for calculating all types of global Radiomics features. It requires the follownig input parameters
   * scanNum: The index of the scan or the texture map (stored as pseudo scan).  
   * structNum: The index of the structure number (as in planC{indexS.structures}).  
-  * paramS: parameters used for feature calculation. [Here](https://github.com/adityaapte/CERR/wiki/_new)is more on this.    
+  * paramS: parameters used for feature calculation. [Here](https://github.com/adityaapte/CERR/wiki/_new) is more on the input parameters.    
   * planC: CERR's planC object. Can be accessed by `global planC` or by loading the CERR file in Matlab.  
 
 ## Feature definitions
