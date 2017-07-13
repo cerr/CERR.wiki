@@ -1,6 +1,6 @@
 The parameters supplied to the global radiomics feature calculation are supplied via the `paramS` Matlab data structure. `paramS` has 5 fields containing the parameters required for calculating the first order, higher order, shape, peak/valley and IVH based features.  
 
-Here we initialize Matlab data structures for each type of global radiomics feature 
+First, initialize Matlab data structures for each type of global radiomics feature 
 
 ````matlab
 firstOrderParamsS = struct;  
@@ -13,38 +13,38 @@ whichFeatS = struct;
 
 The next task is to populate the data structures defined above with parameter fields and values.  
 
-No parameters are required for the first order features; hence no need to add to it.  
+* First order feature parameters: No parameters are required for the first order features; hence no need to add to it.  
 
-Next, we populate the parameters required for higher order features as follows:  
+* Higher order feature parameters:  
 ```matlab
-higherOrderParamS.minIntensity = -38; %stateS.optS.higherOrder_minIntensity; %-140;
-higherOrderParamS.maxIntensity = 195; %stateS.optS.higherOrder_maxIntensity; %100;
-higherOrderParamS.numGrLevels = 32; %stateS.optS.higherOrder_numGrLevels; %100;
-higherOrderParamS.patchRadius2dV = [1 1 0]; %stateS.optS.higherOrder_patchRadius2dV; % [1 1 0];
-higherOrderParamS.imgDiffThresh = 0; %stateS.optS.higherOrder_imgDiffThresh; %0;
-higherOrderParamS.patchRadius3dV = [1 1 1]; %stateS.optS.higherOrder_patchRadius3dV; %[1 1 1];
+higherOrderParamS.minIntensity = -140; % minimum clipping intensity. Values less than this are clipped to this value.
+higherOrderParamS.maxIntensity = 195; % maximum clipping intensity. Values greater than this are clipped to this value.
+higherOrderParamS.numGrLevels = 32; % number of gray levels
+higherOrderParamS.patchRadius2dV = [1 1 0]; % neighborhood patch radius [rows,cols,slcs]. Note that the third parameter (slices) is 0 for 2-d calculation.
+higherOrderParamS.patchRadius3dV = [1 1 1]; % neighborhood patch radius [rows,cols,slcs]. For this example, the patch will extend 3x3x3 rows/cols/slices.
+higherOrderParamS.imgDiffThresh = 0; % The threshold for similarity (the paramater "a" in the original paper) as defined in NGTDM.
 paramS.higherOrderParamS = higherOrderParamS;
 ````
-Next, we populate the shape parameters:  
+* Shape feature parameters:  
 ````matlab
-shapeParamS.rcsV = [100 100 100]; %stateS.optS.shape_rcsV; %[100, 100, 100];
+shapeParamS.rcsV = [100 100 100]; % [numRows, numCols, numSlics] to resample the scan. This should be chosen to create a fine enough mesh without too much computational overload.
 paramS.shapeParamS = shapeParamS;
 ````
-Next, we populate the parameters required for the peak/valley calculation:  
+* Peak/valley feature parameters:  
 ```matlab
-peakValleyParamS.peakRadius = [2 2 0]; %stateS.optS.peakValley_peakRadius; %[2 2 0];
+peakValleyParamS.peakRadius = [2 2 0]; % the neighborhood patch radius for averaging intensities.
 paramS.peakValleyParamS = peakValleyParamS;
 ````
-Next, we populate the parameters required for the IVH-based metrics:  
+* IVH feature parameters:  
 ```matlab
-ivhParamS.xAbsForVxV =  -38:10:195; %stateS.optS.ivh_xAbsForIxV; % -140:10:100; % CT;, 0:2:28; % PET
-ivhParamS.xForIxV = 10:10:90; %stateS.optS.ivh_xForIxV; % 10:10:90; % percentage volume
-ivhParamS.xAbsForIxV = 5:10:200; %stateS.optS.ivh_xAbsForIxV; % 10:20:200; % absolute volume [cc]
-ivhParamS.xForVxV = 10:10:90; %stateS.optS.ivh_xForVxV; % 10:10:90; % percent intensity cutoff
+ivhParamS.xAbsForVxV = -140:10:100; % CT, 0:2:28; % PET. Vector of absolute intensities.
+ivhParamS.xForIxV = 10:10:90; % Vector of percentage volumes
+ivhParamS.xAbsForIxV = 10:20:200; % Vector of absolute volumes [cc]
+ivhParamS.xForVxV = 10:10:90; % Vector of percent intensity cutoff
 paramS.ivhParamS = ivhParamS;
 ````
 
-Next, we define which types of features are to be calculated via the `whichFeatS` Matlab structure.
+* Types of features to calculate:
 ````matlab
 whichFeatS.shape = 1;
 whichFeatS.harFeat2Ddir = 1;
@@ -67,7 +67,7 @@ whichFeatS.peakValley = 1;
 paramS.whichFeatS = whichFeatS;
 ````
 
-Finally, the `toQuantizeFlag` flag is used to quantize or not to quantize the input scan volume.
+* The `toQuantizeFlag` flag specifies whether to quantize the input scan 
 ````matlab
-paramS.toQuantizeFlag = 1; % 1: quantize, 0: don't quantize, the input scan is already quantized.
+paramS.toQuantizeFlag = 1; % 1: yes quantize, 0: don't quantize, the input scan is already quantized.
 ````
