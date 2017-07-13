@@ -1,0 +1,28 @@
+"Global" Radiomics features refers to the type of calculation where the entire region of interest (anaotmical structure) gets reduced to a single feature value. This typically involves adding up contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels.
+
+## Types of Global Radiomics features supported:
+* First order (intensity)
+* Higher order (texture)
+  * Gray Level Co-occurrence Matrix (GLCM)
+  * Gray Level Run Length Matrix (GLRLM)
+  * Gray Level Size Zone Matrix (GLSZM)
+  * Neighborhood Gray Tone Difference Matrix (NGTDM)
+  * Neighborhood Gray Level Dependency Matrix (NGLDM)
+* Peak and valley
+* Shape
+* Intensity Volume Histogram (IVH)
+
+## Calculation
+`calcGlobalRadiomicsFeatures` is the wrapper function for calculating all types of global Radiomics features. It requires the follownig input parameters
+  * scanNum: The index of the scan or the texture map (stored as pseudo scan).  
+  * structNum: The index of the structure number (as in planC{indexS.structures}).  
+  * paramS: parameters used for feature calculation. [Here](https://github.com/adityaapte/CERR/wiki/_new)is more on this.    
+  * planC: CERR's planC object. Can be accessed by `global planC` or by loading the CERR file in Matlab.  
+
+## Feature definitions
+The features are coded as defined by the [Image Biomarker Standardization Initiative (IBSI)](https://arxiv.org/pdf/1612.07003.pdf).  
+The higher order features can be calculated in 2 and 3 dimensional setting. For 2-d calculation, only the 2-d neighborhood and/or the directionality is considered; whereas a 3-d neighborhood and/or the directionality is used for 3-d calculation of higher order matrices (for example GLCM, RLM, NGTDM etc.). These matrices are then reduced into scalar features. This corresponds to the workflow depicted in figures 2.2 (d) and (e) in the IBSI document. Note that the GLCM based features can be computed in two ways: (i) separately for each GLCM directional offset and then computing the mean/max/std. etc. (ii) combining GLCMs for all the directional offsets and computing the scalar feature/s from this combined GLCM.
+
+## Examples
+* Obtaining scan values within the ROI: This is an example to obtain the scan values for each and every voxel within the region of interest for a cohort of patients. This can be useful in determining the optimal number of discretization levels required for feature calculation.
+* Batch calculating global radiomics features: This is an example to calculate global radiomics for a cohort of patients. It assumes that the anatomical structure is consistently named across the entire cohort.
