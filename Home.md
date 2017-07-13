@@ -20,7 +20,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [Editing Scans](https://github.com/adityaapte/CERR/wiki/Editing-Scan)
 * [Creating and Editing Structures](https://github.com/adityaapte/CERR/wiki/Creating-and-Editing-Structures)
 * [Dose Volume Histograms](https://github.com/adityaapte/CERR/wiki)
-* [Radiomics Features](https://github.com/adityaapte/CERR/wiki)
+* [Global Radiomics Features](https://github.com/adityaapte/CERR/wiki/Global-Radiomics-Features)
 * [Texture Calculation](https://github.com/adityaapte/CERR/wiki)
 * [Command Line Tools](https://github.com/adityaapte/CERR/wiki)
 * [Intensity Modulated Radiation Therapy (IMRTP)](https://github.com/adityaapte/CERR/wiki)
