@@ -1,6 +1,6 @@
 The parameters supplied to the global radiomics feature calculation are supplied via the `paramS` Matlab data structure. `paramS` has 5 fields containing the parameters required for calculating the first order, higher order, shape, peak/valley and IVH based features.  
 
-Here we initialize Matlab data structures for each type of global radiomics feature  
+Here we initialize Matlab data structures for each type of global radiomics feature 
 
 ````matlab
 firstOrderParamsS = struct;  
@@ -8,6 +8,7 @@ higherOrderParamS = struct;
 shapeParamS = struct;
 peakValleyParamS = struct;
 ivhParamS = struct;
+whichFeatS = struct;
 ````
 
 The next task is to populate the data structures defined above with parameter fields and values.  
@@ -45,7 +46,6 @@ paramS.ivhParamS = ivhParamS;
 
 Next, we define which types of features are to be calculated via the `whichFeatS` Matlab structure.
 ````matlab
-whichFeatS = struct;
 whichFeatS.shape = 1;
 whichFeatS.harFeat2Ddir = 1;
 whichFeatS.harFeat2Dcomb = 1;
