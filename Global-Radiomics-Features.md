@@ -1,4 +1,4 @@
-"Global" Radiomics features refers to the type of calculation where the entire region of interest (anaotmical structure) gets reduced to a single feature value. This typically involves adding up contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels.
+"Global" Radiomics features refers to the type of calculation where the entire region of interest (anaotmical structure) gets reduced to a single feature value. This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels.
 
 ## Types of Global Radiomics features:
 * First order (intensity)
