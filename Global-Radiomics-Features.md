@@ -7,7 +7,7 @@
   * Gray Level Run Length Matrix (GLRLM)
   * Gray Level Size Zone Matrix (GLSZM)
   * Neighborhood Gray Tone Difference Matrix (NGTDM)
-  * Neighborhood Gray Level Dependency Matrix (NGLDM)
+  * Neighborhood Gray Level Dependence Matrix (NGLDM)
 * Peak and valley
 * Shape
 * Intensity Volume Histogram (IVH)
