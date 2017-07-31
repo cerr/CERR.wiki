@@ -10,12 +10,14 @@ Sample .json files are available in: CERR\CERR_core\PlanAnalysis\sampleFilesForR
   ```matlab 
   edit logitFn.m  
   ``` 
-  **Note** User-defined functions follow the syntax:  
+  **Note:** User-defined functions follow the signature:  
   ```matlab  
      outcome = fucntionName(paramS, doseBinsV, volV)
   ```  
-  `paramS` is a dictionary of model parameters generated from the model .json file. To access parameter values, use
+   where `paramS` is a dictionary of model parameters generated from the model .json file. To access parameter values, use
+  ```matlab  
    paramVal = paramS.parameterName.val;
+  ```
   
 
 ### Using ROE
