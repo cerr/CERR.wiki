@@ -35,7 +35,7 @@ optS.ROEModelPath = 'your path here';
 
 ```
 
-To use the sample files in , set paths as:
+To use the sample files (_CERR\CERR_core\PlanAnalysis\sampleFilesForROE_) , set paths as:
 ```matlab   
 samplePath = fullfile(getCERRPath,'planAnalysis','sampleFilesForROE');
 optS.ROEProtocolPath = [samplePath,filesep,'Protocols']; 
