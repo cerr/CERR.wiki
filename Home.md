@@ -28,6 +28,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [Merging Plans](https://github.com/adityaapte/CERR/wiki/Merging-plans)
 * [Image Fusion](https://github.com/adityaapte/CERR/wiki)
 * [Batch Scripts for Import and DVH extraction for various outcomes analysis projects](https://github.com/adityaapte/CERR/wiki)
+* [Radiotherapy Outcomes Explorer](https://github.com/adityaapte/CERR/wiki/ROE)
 * [Use cases](https://github.com/adityaapte/CERR/wiki/Use-cases)
 * [Miscellaneous](https://github.com/adityaapte/CERR/wiki)
 * [GUI-based metrics extraction and cohort visualization](https://github.com/adityaapte/CERR/wiki/CERR-Extractor:-Fusing-DVH-data-with-outcomes)
