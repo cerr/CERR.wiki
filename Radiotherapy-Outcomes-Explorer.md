@@ -23,6 +23,7 @@ Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR for exploring the clin
 </p>
 Treatment plan, showing GTV, lung excluding GTV, and esophagus, with prescription dose scaled to 100
 
+
 * Specify the path to protocol and model .json files in CERROptions.m
 ```matlab   
 edit CERROptions.m
