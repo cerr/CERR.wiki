@@ -20,6 +20,7 @@ Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR for exploring the clin
 * [[Load|Viewer#load_plan]] the CERR archive containing pre-defined structures and dose plan.
 <p align = "center">
 <img src = "https://user-images.githubusercontent.com/14824313/28782629-b4a1aa88-75db-11e7-8c1b-90132ff819d0.png">
+Treatment plan, showing GTV, lung excluding GTV, and esophagus, with prescription dose scaled to 100
 </p>
 
 * Specify the path to protocol and model .json files in CERROptions.m
@@ -37,7 +38,6 @@ optS.ROEModelPath = 'your path here';
 * Click `Select protocol` to choose from the list of available protocols. Click on the name of a protocol to view associated models. Click on individual models to select the associated structures and dose plan. Edit model parameters as required. 
 <p align = "center">
 <img src = "https://user-images.githubusercontent.com/14824313/28783000-eb713726-75dc-11e7-8e9e-7c022bc4c307.png">
-Treatment plan, showing GTV, lung excluding GTV, and esophagus, with prescription dose scaled to 100
 </p>
 
 <p align = "center">
