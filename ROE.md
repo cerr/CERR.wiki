@@ -35,6 +35,13 @@ optS.ROEModelPath = 'your path here';
 
 ```
 
+To use the sample files in , set paths as:
+```matlab   
+samplePath = fullfile(getCERRPath,'planAnalysis','sampleFilesForROE');
+optS.ROEProtocolPath = [samplePath,filesep,'Protocols']; 
+optS.ROEModelPath = [samplePath,filesep,'Models'];
+```
+
 * Launch ROE by typing `ROE` into Matlab's Command window.
 
 * Click `Select protocol` to choose from the list of available protocols. Click on the name of a protocol to view associated models. Click on individual models to select the associated structures and dose plan. Edit model parameters as required. 
