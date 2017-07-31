@@ -24,6 +24,7 @@ For reference, see _logitFn.m_.
 
 > Treatment plan, showing GTV, lung excluding GTV, and esophagus, with prescription dose scaled to 100  
 
+
 * Specify the path to protocol and model .json files in CERROptions.m
 ```matlab   
 edit CERROptions.m
