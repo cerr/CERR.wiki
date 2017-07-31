@@ -21,7 +21,7 @@ For reference, see _logitFn.m_.
 <p align = "center">
 <img src = "https://user-images.githubusercontent.com/14824313/28782629-b4a1aa88-75db-11e7-8c1b-90132ff819d0.png">
 </p>
-Treatment plan, showing GTV, lung excluding GTV, and esophagus, with prescription dose scaled to 100
+> Treatment plan, showing GTV, lung excluding GTV, and esophagus, with prescription dose scaled to 100
 
 
 * Specify the path to protocol and model .json files in CERROptions.m
