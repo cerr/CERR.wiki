@@ -7,16 +7,11 @@ Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR for exploring the clin
   Sample .json files are available in: _CERR\CERR_core\PlanAnalysis\sampleFilesForROE_
 * Predicted outcomes (TCP/NTCP) are calculated using user-defined Matlab functions. User-defined functions follow the signature:  
      > outcome = functionName(paramS, doseBinsV, volV)  
- 
-For reference, see logitFn
-  ```matlab 
-  edit logitFn.m  
-  ``` 
-  
    where `paramS` is a dictionary of model parameters generated from the model .json file. To access parameter values, use
   ```matlab  
    paramVal = paramS.parameterName.val;
   ```
+For reference, see _logitFn.m_.
   
 
 ### Using ROE
