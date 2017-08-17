@@ -155,7 +155,7 @@ for iFile = 1:length(dirS)
     featS = calcGlobalRadiomicsFeatures(scanNum, structNum, ...
     paramS, planC);  
 
-    featS.fileName = all_filenames{iFile};
+    featS.fileName = fullFname;
 
     featureS(iFile) = featS;
 
