@@ -62,30 +62,34 @@ For further assistance or explanation of anything in this section, please see th
 
 For the MOSEK optimization toolbox for MATLAB, the input to the solver is a struct with different variables included inside it. For example, following is an empty problem input. Please note that this code "as is" will not be useful as input to the solver; it is simply offered as a starting point for one wishes to create their own input based on an optimization formulation.
 
-`%create empty problem setup for MOSEK`
-`%constraints`
-`prob.blc = [];`
-`prob.buc = [];`
-`prob.blx = zeros(numPBs,1); %where numPBs is the number of pencil beams`
-`prob.bux = upperBound*ones(numPBs,1);`
-`%objectives`
-`linOptV  = zeros(numPBs,1);`
-`prob.c = linOptV; %linear objective`
-`hessianM = sparse(numPBs,numPBs); `
-`[prob.qosubi,prob.qosubj,prob.qoval] = find(tril(hessianM)); %quadratic objective`
+```
+%create empty problem setup for MOSEK
+%constraints
+prob.blc = [];
+prob.buc = [];
+prob.blx = zeros(numPBs,1); %where numPBs is the number of pencil beams
+prob.bux = upperBound*ones(numPBs,1);
+%objectives
+linOptV  = zeros(numPBs,1);
+prob.c = linOptV; %linear objective
+hessianM = sparse(numPBs,numPBs);
+[prob.qosubi,prob.qosubj,prob.qoval] = find(tril(hessianM)); %quadratic objective
+```
 
 *Run optimizer*
 
 The MOSEK optimizer is run in MATLAB by using the 'mosekopt' command, which is the last line of the following text box. The lines before it are optional parameters that do not need to be included but may be useful to be aware of.
 
-`%Optional parameters for the optimization.  There are many more, as outlined `[`here`](http://www.mosek.com/fileadmin/products/5_0/tools/doc/html/toolbox/node018.html)`.`
-`param.MSK_IPAR_INTPNT_MAX_ITERATIONS = 1000;`
-`param.MSK_DPAR_INTPNT_TOL_REL_GAP=1e-4; % termination criteria`
-`param.MSK_IPAR_LICENSE_WAIT = 'MSK_ON';`
-`param.MSK_IPAR_LICENSE_PAUSE_TIME = 5000;`
-`  `
-`%run the actual optimization`
-`[r,res] = mosekopt('minimize info',prob,param,callback); % r is the return code`
+%Optional parameters for the optimization.  There are many more, as outlined [here](http://docs.mosek.com/7.0/toolbox/A_guided_tour.html#SEC:VIEWSETPARAM).
+```
+param.MSK_IPAR_INTPNT_MAX_ITERATIONS = 1000;
+param.MSK_DPAR_INTPNT_TOL_REL_GAP=1e-4; % termination criteria
+param.MSK_IPAR_LICENSE_WAIT = 'MSK_ON';
+param.MSK_IPAR_LICENSE_PAUSE_TIME = 5000;
+
+%run the actual optimization
+[r,res] = mosekopt('minimize info',prob,param,callback); % r is the return code
+```
 
 Get desired optimization outputs
 --------------------------------
@@ -114,17 +118,22 @@ If the CERR viewer is open, dose can be displayed as follows:
 
 If the CERR viewer is closed (or open), dose can be added to planC with this code:
 
-`IM = planC{indexS.IM}(IMNumber).IMDosimetry;`
-`dose2CERR(dose3DM,[],'Test dose name','CERR test','Test PB distribution.','UniformCT',[],'no', IM.assocScanUID);`
+```
+IM = planC{indexS.IM}(IMNumber).IMDosimetry;
+dose2CERR(dose3DM,[],'Test dose name','CERR test',...
+'Test PB distribution.','UniformCT',[],'no', IM.assocScanUID);
+```
 
 *Save results into planC*
 
 The resulting output can be saved anywhere. Internally in our group, we save the solutions here (for a given step parameter):
 
-`% save dose in planC IM structure `
-`planC{indexS.IM}(IMNumber).IMDosimetry.solutions(step).doseArray = sparse(dose3DM(:)); `
-`% save wV into planC`
-`planC{indexS.IM}(IMNumber).IMDosimetry.solutions(step).beamletWeights = wV; `
+```
+% save dose in planC IM structure 
+planC{indexS.IM}(IMNumber).IMDosimetry.solutions(step).doseArray = sparse(dose3DM(:));
+% save wV into planC
+planC{indexS.IM}(IMNumber).IMDosimetry.solutions(step).beamletWeights = wV;
+```
 
 *Save planC*
 
