@@ -56,7 +56,7 @@ There are several options for solvers to be used for IMRT optimization. For exam
 
 The first two options involve calling the optimization code directly from MATLAB m-files, while the last option allows for much greater flexibility of solvers but requires the conversion of data from MATLAB to .txt format. **In this section, we focus on using MOSEK integrated with MATLAB and allow the reader to extrapolate for his/her particular use.**
 
-For further assistance or explanation of anything in this section, please see the [MOSEK optimization toolbox for MATLAB manual](http://www.mosek.com/fileadmin/products/5_0/tools/doc/html/toolbox/index.html). Downloads and licenses for MOSEK are available at <http://www.mosek.com>.
+For further assistance or explanation of anything in this section, please see the [MOSEK optimization toolbox for MATLAB manual](http://docs.mosek.com/7.0/toolbox/). Downloads and licenses for MOSEK are available at <http://www.mosek.com>.
 
 *Set up inputs to optimizer*
 
