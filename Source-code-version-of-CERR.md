@@ -26,3 +26,11 @@ A. Close the "viewer" window in the usual way for that operating system. All the
 ***Q. How do I overwrite default settings?***  
 A. Many of the program options are described and set in the file CERROptions.m. The options and their selectable values are documented there. This file is automatically loaded when CERR is invoked. You can change any options and reload them by issuing the 'reload options' command at the viewer command line, and then selecting the (possibly different) options file desired.  
 
+***Q. Development philosophy?***  
+A. The stable version of CERR is released under the master branch. The feature branches are based on the testing branch, which gets tested every night. The contributors generate an ssh key using git-bash:  
+`ssh-keygen -t rsa -b 4096 -C your_github_account_email`  
+Copy the public key using:  
+`clip < /g/.ssh/id_rsa.pub`  
+
+
+
