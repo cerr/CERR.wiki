@@ -29,8 +29,8 @@ A. Many of the program options are described and set in the file CERROptions.m. 
 ***Q. Development philosophy?***  
 A. The stable version of CERR is released under the master branch. The feature branches are based on the testing branch, which gets tested every night. The contributors generate an ssh key using git-bash:  
 `ssh-keygen -t rsa -b 4096 -C your_github_account_email`  
-Copy the public key using:  
-`clip < /g/.ssh/id_rsa.pub`  
-
+Copy the public key using:   
+`clip < /g/.ssh/id_rsa.pub`  for Windows  
+`pbcopy < ~/.ssh/id_rsa.pub` for Mac OS X  
 
 
