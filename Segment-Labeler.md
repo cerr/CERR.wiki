@@ -1,5 +1,8 @@
 **Introduction**
 
+XXXXXXXX Tumor-enhanced image shows automatically detected lesions. The Segment Labeler module can be used for validation and annotation of these lesions. 
+
+
 **Workflow**
 * Launch CERR viewer and load the desired archive.
 
