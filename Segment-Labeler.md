@@ -13,7 +13,6 @@ ans =
             valueS: [1×46 struct]
        segLabelUID: 'SEGLABEL.20102017.105017.371970.5928'
     assocStructUID: 'RS.16102017.185047.50997.5404'
-          labelUID: 'LABEL.20102017.105017.356157.6131'
 ````
 
 ## Workflow
