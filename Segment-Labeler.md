@@ -7,7 +7,7 @@ The "Segment Labeler" module is useful to label the segments resulting from an a
 ans = 
   struct with fields:
 
-              name: 'SegLabel 1'
+              name: 'Reader 1'
             labelC: {'REAL_METASTESES'  'NORMAL_TISSUE'  'UNDETERMINED'  'MIXED'}
        labelColorM: [4×3 double]
             valueS: [1×46 struct]
