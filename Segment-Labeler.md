@@ -1,12 +1,26 @@
-**Introduction**
+## Introduction
 
-XXXXXXXX Tumor-enhanced image shows automatically detected lesions. The Segment Labeler module can be used for validation and annotation of these lesions. 
+The "Segment Labeler" module is useful to label the segments resulting from an auto-segmentation algorithm. These labels can then be used to evaluate and refine the algorithm performance. The labels are stored under the `planC` object within `planC{indexS.segmentLabel}`. For example, the the labels for the 1st segment labeler object can be accessed by
 
+````
+>> planC{indexS.segmentLabel}(1)
+ans = 
+  struct with fields:
 
-**Workflow**
-* Launch CERR viewer and load the desired archive.
+              name: 'SegLabel 1'
+            labelC: {'REAL_METASTESES'  'NORMAL_TISSUE'  'UNDETERMINED'  'MIXED'  ''}
+       labelColorM: [9×3 double]
+            valueS: [1×46 struct]
+       segLabelUID: 'SEGLABEL.20102017.105017.371970.5928'
+    assocStructUID: 'RS.16102017.185047.50997.5404'
+          labelUID: 'LABEL.20102017.105017.356157.6131'
+````
 
-* Select ‘Panel Layout’ from ‘View’ drop-down menu and select the Dual Energy CT View. The left panel shows the tumor-enhanced scan and the right panel shows the dual energy CT at a specific energy level. 
+## Workflow
+
+* Launch CERR viewer and [load the CERR file](https://github.com/cerr/CERR/wiki/Viewer).
+
+* Select ‘Panel Layout’ from ‘View’ drop-down menu and select the Dual Energy CT View. The left panel shows the bi-histogram equalization tumor-enhanced scan and the right panel shows the dual energy CT at a specific energy level. 
 
 ![DECT View](https://user-images.githubusercontent.com/131262/31788038-84222c22-b4db-11e7-8542-24b21206620e.PNG)
 
