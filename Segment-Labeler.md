@@ -8,8 +8,8 @@ ans =
   struct with fields:
 
               name: 'SegLabel 1'
-            labelC: {'REAL_METASTESES'  'NORMAL_TISSUE'  'UNDETERMINED'  'MIXED'  ''}
-       labelColorM: [9×3 double]
+            labelC: {'REAL_METASTESES'  'NORMAL_TISSUE'  'UNDETERMINED'  'MIXED'}
+       labelColorM: [4×3 double]
             valueS: [1×46 struct]
        segLabelUID: 'SEGLABEL.20102017.105017.371970.5928'
     assocStructUID: 'RS.16102017.185047.50997.5404'
