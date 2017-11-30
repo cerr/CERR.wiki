@@ -11,6 +11,20 @@ After downloading the "master" branch to (say) /home/.../.../cerr_from_gitHub/, 
 
 2. To use CERR Graphical User Interface, type `CERR` in Matlab command window.
 
+Getting a specific commit version(SHA) of source code from GitHub
+-------------------------------------------------------------
+
+1. First follow the steps indicated above to get the latest version of the source code. 
+
+2. To see what's in a specific commit version from the repository and make it the working tree, but not do a merge with the master branch, use the following commands:
+
+'git fetch origin'
+'git checkout YOUR_SHA_HERE'
+
+To get the specific version, and make it the new "master" (or another branch), use the following commands:
+
+'git fetch origin'
+'git reset --hard YOUR_SHA_HERE'
 
 ### FAQs
 
