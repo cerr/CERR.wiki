@@ -1,16 +1,16 @@
 "Global" Radiomics features refers to the type of calculation where the entire region of interest (anaotmical structure) gets reduced to a single feature value. This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels.
 
 ## Types of Global Radiomics features:
-* First order (intensity)
+* [First order (intensity)](https://github.com/cerr/CERR/wiki/First-order-(intensity)-features)
 * Higher order (texture)
-  * Gray Level Co-occurrence Matrix (GLCM)
-  * Gray Level Run Length Matrix (GLRLM)
-  * Gray Level Size Zone Matrix (GLSZM)
-  * Neighborhood Gray Tone Difference Matrix (NGTDM)
-  * Neighborhood Gray Level Dependence Matrix (NGLDM)
-* Peak and valley
-* Shape
-* Intensity Volume Histogram (IVH)
+  * [Gray Level Co-occurrence Matrix (GLCM)]()
+  * [Gray Level Run Length Matrix (GLRLM)]()
+  * [Gray Level Size Zone Matrix (GLSZM)]()
+  * [Neighborhood Gray Tone Difference Matrix (NGTDM)]()
+  * [Neighborhood Gray Level Dependence Matrix (NGLDM)]()
+* [Peak and valley]()
+* [Shape]()
+*[ Intensity Volume Histogram (IVH)]()
 
 ## Calculation
 `calcGlobalRadiomicsFeatures` is the wrapper function for calculating all types of global Radiomics features. It requires the follownig input parameters
