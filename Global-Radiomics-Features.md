@@ -10,7 +10,7 @@
   * [Neighborhood Gray Level Dependence Matrix (NGLDM)]()
 * [Peak and valley]()
 * [Shape]()
-*[ Intensity Volume Histogram (IVH)]()
+* [Intensity Volume Histogram (IVH)]()
 
 ## Calculation
 `calcGlobalRadiomicsFeatures` is the wrapper function for calculating all types of global Radiomics features. It requires the follownig input parameters
