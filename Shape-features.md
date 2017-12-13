@@ -12,3 +12,7 @@ area and volume. Delaunay triangulation (as opposed to the IBSI suggested Marchi
 * spherDisprop:
 * sphericity:
 * surfToVolRatio:
+
+## Example function call
+featureS.shapeS = getShapeParams(maskBoundingBox3M, ...
+     {xValsV, yValsV, zValsV}, paramS.shapeParamS.rcsV);
