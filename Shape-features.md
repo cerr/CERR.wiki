@@ -6,12 +6,12 @@ area and volume. Delaunay triangulation (as opposed to the IBSI suggested Marchi
 ## The following shape features are supported
 * surfArea:
 * volume:
-* filledVolume:
+* filled Volume:
 * Compactness1:
 * Compactness2:
-* spherDisprop:
+* spherical Disproportion:
 * sphericity:
-* surfToVolRatio:
+* surface to Volume ratio:
 
 ## Example function call
 ``` matlab
