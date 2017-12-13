@@ -2,15 +2,15 @@
 
 ## Types of Global Radiomics features:
 * [First order (intensity)](https://github.com/cerr/CERR/wiki/First-order-(intensity)-features)
+* [Peak and valley]()
+* [Shape]()
+* [Intensity Volume Histogram (IVH)]()
 * Higher order (texture)
   * [Gray Level Co-occurrence Matrix (GLCM)]()
   * [Gray Level Run Length Matrix (GLRLM)]()
   * [Gray Level Size Zone Matrix (GLSZM)]()
   * [Neighborhood Gray Tone Difference Matrix (NGTDM)]()
   * [Neighborhood Gray Level Dependence Matrix (NGLDM)]()
-* [Peak and valley]()
-* [Shape]()
-* [Intensity Volume Histogram (IVH)]()
 
 ## Calculation
 `calcGlobalRadiomicsFeatures` is the wrapper function for calculating all types of global Radiomics features. It requires the follownig input parameters
