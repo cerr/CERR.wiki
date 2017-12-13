@@ -4,7 +4,7 @@
 * [First order (intensity)](https://github.com/cerr/CERR/wiki/First-order-(intensity)-features)
 * [Peak and valley](https://github.com/cerr/CERR/wiki/Peak-and-valley-features)
 * [Shape](https://github.com/cerr/CERR/wiki/Shape-features)
-* [Intensity Volume Histogram (IVH)]()
+* [Intensity Volume Histogram (IVH)](https://github.com/cerr/CERR/wiki/Intensity-volume-histogram-(IVH)-features)
 * Higher order (texture)
   * [Gray Level Co-occurrence Matrix (GLCM)]()
   * [Gray Level Run Length Matrix (GLRLM)]()
