@@ -2,7 +2,7 @@
 
 ## Types of Global Radiomics features:
 * [First order (intensity)](https://github.com/cerr/CERR/wiki/First-order-(intensity)-features)
-* [Peak and valley]()
+* [Peak and valley](https://github.com/cerr/CERR/wiki/Peak-and-valley-features)
 * [Shape](https://github.com/cerr/CERR/wiki/Shape-features)
 * [Intensity Volume Histogram (IVH)]()
 * Higher order (texture)
