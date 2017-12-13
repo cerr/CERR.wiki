@@ -1,6 +1,17 @@
 # Intensity volume histogram (IVH) features
 
-The following IVH features are supported
+The following IVH features are supported:
+* mean:
+* max:
+* min:
+* I50:
+* range:
+* Ix:
+* MOHx:
+* MOCx:
+* IabsX:
+* Vx:
+* VabsX:
 
 ## Example function call
 ```` matlab
