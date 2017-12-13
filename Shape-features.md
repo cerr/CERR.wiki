@@ -14,5 +14,7 @@ area and volume. Delaunay triangulation (as opposed to the IBSI suggested Marchi
 * surfToVolRatio:
 
 ## Example function call
+``` matlab
 featureS.shapeS = getShapeParams(maskBoundingBox3M, ...
-     {xValsV, yValsV, zValsV}, paramS.shapeParamS.rcsV);
+{xValsV, yValsV, zValsV}, paramS.shapeParamS.rcsV);
+```
