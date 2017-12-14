@@ -3,7 +3,6 @@
 
 ## Feature definitions
 The features are coded as defined by the [Image Biomarker Standardization Initiative (IBSI)](https://arxiv.org/pdf/1612.07003.pdf).  
-The higher order features can be calculated in 2 and 3 dimensional setting. For 2-d calculation, only the 2-d neighborhood and/or the directionality is considered; whereas a 3-d neighborhood and/or the directionality is used for 3-d calculation of higher order matrices (for example GLCM, RLM, NGTDM etc.). These matrices are then reduced into scalar features. This corresponds to the workflow depicted in figures 2.2 (d) and (e) in the IBSI document. Note that the GLCM based features can be computed in two ways: (i) separately for each GLCM directional offset and then computing the mean/max/std. etc. (ii) combining GLCMs for all the directional offsets and computing the scalar feature/s from this combined GLCM.
 
 ## Types of Global Radiomics features:
 * [First order (intensity)](https://github.com/cerr/CERR/wiki/First-order-(intensity)-features)
@@ -11,6 +10,8 @@ The higher order features can be calculated in 2 and 3 dimensional setting. For 
 * [Shape](https://github.com/cerr/CERR/wiki/Shape-features)
 * [Intensity Volume Histogram (IVH)](https://github.com/cerr/CERR/wiki/Intensity-volume-histogram-(IVH)-features)
 * Higher order (texture)
+
+   The higher order features can be calculated in 2 and 3 dimensional setting. For 2-d calculation, only the 2-d neighborhood and/or the directionality is considered; whereas a 3-d neighborhood and/or the directionality is used for the 3-d calculation of higher order matrices (for example GLCM, RLM, NGTDM etc.). These matrices are then reduced into scalar features. This corresponds to the workflow depicted in figures 2.2 (d) and (e) in the [IBSI](https://arxiv.org/pdf/1612.07003.pdf) document. Note that the GLCM based features can be computed in two ways: (i) separately for each GLCM directional offset and then computing the mean/max/std. etc. (ii) combining GLCMs for all the directional offsets and computing the scalar feature/s from this combined GLCM.
   * [Gray Level Co-occurrence Matrix (GLCM)]()
   * [Gray Level Run Length Matrix (GLRLM)]()
   * [Gray Level Size Zone Matrix (GLSZM)]()
