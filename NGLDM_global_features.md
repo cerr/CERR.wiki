@@ -1,0 +1,1 @@
+# Features based on Neighborhood Gray Level Dependence Matrix (NGLDM)
