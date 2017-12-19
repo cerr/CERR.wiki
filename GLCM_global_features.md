@@ -1,4 +1,5 @@
-# Features based on Gray Level Cooccurrence Matrix (GLCM)
+These features are based on [Haralick](http://ieeexplore.ieee.org/abstract/document/1455597/?reload=true)'s paper.
+# Following Gray Level Cooccurrence Matrix (GLCM) features can be computed
 * Energy
 * Joint Entropy
 * Joint Maximum
