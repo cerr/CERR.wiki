@@ -1,0 +1,1 @@
+# Features based on Neighborhood Gray Tone Difference Matrix (NGTDM)
