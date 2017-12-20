@@ -1,5 +1,5 @@
 # First order (intensity) features
-These features are computed according to the definitions in [IBSI](https://arxiv.org/pdf/1612.07003.pdf) section 4.3. The intensity-based statistical features describe how grey levels within the region of in-terest (ROI) are distributed. The features in this set do not require discretisation, and maybe used to describe a continuous intensity distribution. Intensity-based statistical featuresare not meaningful if the intensity scale is arbitrary.
+These features are computed according to the definitions in [IBSI](https://arxiv.org/pdf/1612.07003.pdf) section 4.3. The intensity-based statistical features describe how the intensity within the region of interest (ROI) is distributed. The features in this set do not require discretisation. Intensity-based statistical featuresare not meaningful if the intensity scale is arbitrary. Hence, normalization of intensities to a standard unit is required for modalities such as MR.
  
 ## Following first order features are supported:
 * min:
