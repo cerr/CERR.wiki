@@ -103,7 +103,7 @@ P(i,j)   :   (i,j)<sup>th</sup> entry in a normalized Gray-Level Co-Occurrence M
 p<sub>x</sub>(i)  : i<sup>th</sup> entry in the marginal-probability matrix obtained by summing the rows of P(i,j),
 <a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)=&space;\sum_{j=1}^{N_g}&space;P(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)=&space;\sum_{j=1}^{N_g}&space;P(i,j)" title="p_x(i)= \sum_{j=1}^{N_g} P(i,j)" /></a>
 
-p<sub>y</sub>(j)  :  <a href="https://www.codecogs.com/eqnedit.php?latex=p_y(j)=&space;\sum_{i=1}^{N_g}&space;P(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_y(j)=&space;\sum_{i=1}^{N_g}&space;P(i,j)" title="p_y(j)= \sum_{i=1}^{N_g} P(i,j)" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_y(j)=&space;\sum_{i=1}^{N_g}&space;P(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_y(j)=&space;\sum_{i=1}^{N_g}&space;P(i,j)" title="p_y(j)= \sum_{i=1}^{N_g} P(i,j)" /></a>
 
 Ng    :  Number of distinct gray levels in the quantizedimage.
 
