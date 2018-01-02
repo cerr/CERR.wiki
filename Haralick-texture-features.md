@@ -101,9 +101,9 @@ Where
 
 ## Notation
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)" title="p(i,j)" /></a>:   (i,j)<sup>th</sup> entry in a normalized Gray-Level Co-Occurrence Matrix (GLCM). The GLCM records the distribution of co-occurring intensities at a specified offset between pixels.
+<a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)" title="p(i,j)" /></a>   :  (i,j)<sup>th</sup> entry in a normalized Gray-Level Co-Occurrence Matrix (GLCM). The GLCM records the distribution of co-occurring intensities at a specified offset between pixels.
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)" title="p_x(i)" /></a>: i<sup>th</sup> entry in the marginal-probability matrix obtained by summing the rows of p(i,j),
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)" title="p_x(i)" /></a>  : i<sup>th</sup> entry in the marginal-probability matrix obtained by summing the rows of p(i,j),
 <a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)=&space;\sum_{j=1}^{N_g}&space;P(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)=&space;\sum_{j=1}^{N_g}&space;p(i,j)" title="p_x(i)= \sum_{j=1}^{N_g} p(i,j)" /></a>
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum_{i=1}^{N_g}p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_{i=1}^{N_g}p(i,j)" title="\sum_{i=1}^{N_g}p(i,j)" /></a>
