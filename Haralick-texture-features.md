@@ -3,7 +3,7 @@ These features contain information about image textural characteristics like hom
 ## List of available features 
 The following Haralick textures are available in CERR, as defined in [ [[1|Haralick-texture-features#Haralickref]] ]:
 
-**1. Angular second moment**  
+**1. Energy**  
 
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" title="f_1 = \sum_i\sum_j \{p(i,j)\}^2" /></a>
@@ -54,7 +54,7 @@ The following Haralick textures are available in CERR, as defined in [ [[1|Haral
 **9. Entropy**
 
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=f_9&space;=&space;\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_9&space;=&space;\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p(i,j)" title="f_9 = \sum _i \sum_j p(i,j) \log(p(i,j)" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=f_9&space;=&space;\sum&space;_i&space;\sum_j&space;-p(i,j)&space;\log(p(i,j)&space;or&space;0&space;if&space;p(i,j)=&space0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_9&space;=&space;\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p(i,j)" title="f_9 = \sum _i \sum_j p(i,j) \log(p(i,j)" /></a>
 </div>
 
 **10. Difference variance**
