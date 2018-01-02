@@ -1,7 +1,7 @@
 These features contain information about image textural characteristics like homogeneity, gray-tone linear dependencies, contrast, number and nature of boundaries present, and the complexity of the image [ [[1|Haralick-texture-features#Haralickref]] ]. 
 
 ## List of available features 
-The following Haralick textures are available in CERR, as defined in [ [[1|Haralick-texture-features#Haralickref]] ]:
+The following Haralick textures are available in CERR, as defined in [ [[1|Haralick-texture-features#Haralickref]] ] and [ [[2|Haralick-texture-features#ITKref]] ]:
 
 **1. Energy**  
 
@@ -65,9 +65,9 @@ where <a href="https://www.codecogs.com/eqnedit.php?latex=\mu_t" target="_blank"
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_g" title="N_g" /></a>    :  Number of distinct gray levels in the quantizedimage.
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\mu&space;=&space;\sum_i&space;\sum_j&space;ip(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu&space;=&space;\sum_i&space;\sum_j&space;ip(i,j)" title="\mu = \sum_i \sum_j ip(i,j)" /></a> is the weighted pixel average.
+<a href="https://www.codecogs.com/eqnedit.php?latex=\mu&space;=&space;\sum_i&space;\sum_j&space;ip(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu&space;=&space;\sum_i&space;\sum_j&space;ip(i,j)" title="\mu = \sum_i \sum_j ip(i,j)" /></a>.
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=\sigma&space;=&space;\sum_i&space;\sum_j&space;(i-\mu)^2p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma&space;=&space;\sum_i&space;\sum_j&space;(i-\mu)^2p(i,j)" title="\sigma = \sum_i \sum_j (i-\mu)^2p(i,j)" /></a> is the weighted pixel variance.
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sigma&space;=&space;\sum_i&space;\sum_j&space;(i-\mu)^2p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma&space;=&space;\sum_i&space;\sum_j&space;(i-\mu)^2p(i,j)" title="\sigma = \sum_i \sum_j (i-\mu)^2p(i,j)" /></a>.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=p_{x&plus;y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{i&plus;j=k}&space;p(i,j),&space;\&space;\&space;k&space;=2,3,...,2N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_{x&plus;y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{i&plus;j=k}&space;p(i,j),&space;\&space;\&space;k&space;=2,3,...,2N_g" title="p_{x+y}(k)= \sum_{i=1}^{N_g} {\sum_{j=1}^{N_g}}_{i+j=k} p(i,j), \ \ k =2,3,...,2N_g" /></a> 
 
@@ -90,5 +90,7 @@ where <a href="https://www.codecogs.com/eqnedit.php?latex=\mu_t" target="_blank"
 
 ***
 
-## References  <a name="Haralickref"></a> 
-1. Haralick, Robert M., and Karthikeyan Shanmugam. "Textural features for image classification." IEEE Transactions on systems, man, and cybernetics 6 (1973).
+## References  
+1. Haralick, Robert M., and Karthikeyan Shanmugam. "Textural features for image classification." IEEE Transactions on systems, man, and cybernetics 6 (1973). <a name="Haralickref"></a> 
+
+2. T.S. Yoo, M. J. Ackerman, W. E. Lorensen, W. Schroeder, V. Chalana, S. Aylward, D. Metaxas, R. Whitaker. Engineering and Algorithm Design for an Image Processing API: A Technical Report on ITK - The Insight Toolkit. In Proc. of Medicine Meets Virtual Reality, J. Westwood, ed., IOS Press Amsterdam pp 586-592 (2002).  <a name="ITKref"></a> 
