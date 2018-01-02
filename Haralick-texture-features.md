@@ -126,5 +126,5 @@ Where
 
 ***
 
-# References  <a name="Haralickref"></a> 
+## References  <a name="Haralickref"></a> 
 1. Haralick, Robert M., and Karthikeyan Shanmugam. "Textural features for image classification." IEEE Transactions on systems, man, and cybernetics 6 (1973).
