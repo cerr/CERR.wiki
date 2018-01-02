@@ -4,7 +4,8 @@ These features contain information about image textural characteristics like hom
 ## List of available features 
 The following texture features are available in CERR, as defined in [x]:
 
-1. Angular second moment   <a href="https://www.codecogs.com/eqnedit.php?latex=f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" title="f_1 = \sum_i\sum_j \{p(i,j)\}^2" /></a>
+1. Angular second moment   
+<a href="https://www.codecogs.com/eqnedit.php?latex=f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" title="f_1 = \sum_i\sum_j \{p(i,j)\}^2" /></a>
 
 Contrast
 Correlation
