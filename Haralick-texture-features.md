@@ -1,5 +1,24 @@
 These features contain information about image textural characteristics like homogeneity, gray-tone linear dependencies, contrast, number and nature of boundaries present, and the complexity of the image [ [[1|Haralick-texture-features#Haralickref]] ].
 
+## Notation
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)" title="p(i,j)" /></a>:   (i,j)<sup>th</sup> entry in a normalized Gray-Level Co-Occurrence Matrix (GLCM). The GLCM records the distribution of co-occurring intensities at a specified offset between pixels.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)" title="p_x(i)" /></a>: i<sup>th</sup> entry in the marginal-probability matrix obtained by summing the rows of p(i,j),
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)=&space;\sum_{j=1}^{N_g}&space;P(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)=&space;\sum_{j=1}^{N_g}&space;p(i,j)" title="p_x(i)= \sum_{j=1}^{N_g} p(i,j)" /></a>
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_{i=1}^{N_g}p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_{i=1}^{N_g}p(i,j)" title="\sum_{i=1}^{N_g}p(i,j)" /></a>
+
+Ng    :  Number of distinct gray levels in the quantizedimage.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_{x&plus;y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{i&plus;j=k}&space;p(i,j),&space;\&space;\&space;k&space;=2,3,...,2N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_{x&plus;y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{i&plus;j=k}&space;p(i,j),&space;\&space;\&space;k&space;=2,3,...,2N_g" title="p_{x+y}(k)= \sum_{i=1}^{N_g} {\sum_{j=1}^{N_g}}_{i+j=k} p(i,j), \ \ k =2,3,...,2N_g" /></a>
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_{x-y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{|i-j|=k}&space;P(i,j),&space;\&space;\&space;k&space;=0,1,...,N_g-1" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_{x-y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{|i-j|=k}&space;P(i,j),&space;\&space;\&space;k&space;=0,1,...,N_g-1" title="p_{x-y}(k)= \sum_{i=1}^{N_g} {\sum_{j=1}^{N_g}}_{|i-j|=k} p(i,j), \ \ k =0,1,...,N_g-1" /></a>
+
+
+***
+
+
 ## List of available features 
 The following texture features are available in CERR, as defined in [ [[1|Haralick-texture-features#Haralickref]] ]:
 
@@ -96,20 +115,6 @@ The following texture features are available in CERR, as defined in [ [[1|Harali
 
 ***
 
-# Notation
-
-<a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)" title="p(i,j)" /></a>:   (i,j)<sup>th</sup> entry in a normalized Gray-Level Co-Occurrence Matrix (GLCM). The GLCM records the distribution of co-occurring intensities at a specified offset between pixels.
-
-<a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)" title="p_x(i)" /></a>: i<sup>th</sup> entry in the marginal-probability matrix obtained by summing the rows of p(i,j),
-<a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)=&space;\sum_{j=1}^{N_g}&space;P(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)=&space;\sum_{j=1}^{N_g}&space;p(i,j)" title="p_x(i)= \sum_{j=1}^{N_g} p(i,j)" /></a>
-
-<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_{i=1}^{N_g}p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_{i=1}^{N_g}p(i,j)" title="\sum_{i=1}^{N_g}p(i,j)" /></a>
-
-Ng    :  Number of distinct gray levels in the quantizedimage.
-
-<a href="https://www.codecogs.com/eqnedit.php?latex=p_{x&plus;y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{i&plus;j=k}&space;p(i,j),&space;\&space;\&space;k&space;=2,3,...,2N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_{x&plus;y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{i&plus;j=k}&space;p(i,j),&space;\&space;\&space;k&space;=2,3,...,2N_g" title="p_{x+y}(k)= \sum_{i=1}^{N_g} {\sum_{j=1}^{N_g}}_{i+j=k} p(i,j), \ \ k =2,3,...,2N_g" /></a>
-
-<a href="https://www.codecogs.com/eqnedit.php?latex=p_{x-y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{|i-j|=k}&space;P(i,j),&space;\&space;\&space;k&space;=0,1,...,N_g-1" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_{x-y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{|i-j|=k}&space;P(i,j),&space;\&space;\&space;k&space;=0,1,...,N_g-1" title="p_{x-y}(k)= \sum_{i=1}^{N_g} {\sum_{j=1}^{N_g}}_{|i-j|=k} p(i,j), \ \ k =0,1,...,N_g-1" /></a>
 
 
 # References  <a name="Haralickref"></a> 
