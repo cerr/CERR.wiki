@@ -4,13 +4,13 @@ These features contain information about image textural characteristics like hom
 ## List of available features 
 The following texture features are available in CERR, as defined in [x]:
 
-**1.Angular second moment **  
+**1. Angular second moment**  
 
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" title="f_1 = \sum_i\sum_j \{p(i,j)\}^2" /></a>
 </div>
 
-**2.Contrast**
+**2. Contrast**
 
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=f_2&space;=&space;\sum_{n=0}^{N_g-1}&space;n^2&space;\{\sum&space;_{i=1}^{N_g}{\sum&space;_{j=1}^{N_g}}_{|i-j|=n}&space;p(i,j)\}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_2&space;=&space;\sum_{n=0}^{N_g-1}&space;n^2&space;\{\sum&space;_{i=1}^{N_g}{\sum&space;_{j=1}^{N_g}}_{|i-j|=n}&space;p(i,j)\}" title="f_2 = \sum_{n=0}^{N_g-1} n^2 \{\sum _{i=1}^{N_g}{\sum _{j=1}^{N_g}}_{|i-j|=n} p(i,j)\}" /></a>
