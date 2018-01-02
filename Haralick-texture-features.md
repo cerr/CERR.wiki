@@ -90,5 +90,6 @@ The following texture features are available in CERR, as defined in [x]:
 
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=f_{14}&space;=&space;(Second&space;\&space;largest&space;\&space;eigenvalue&space;\&space;of&space;\&space;Q)^{1/2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_{14}&space;=&space;(Second&space;\&space;largest&space;\&space;eigenvalue&space;\&space;of&space;\&space;Q)^{1/2}" title="f_{14} = (Second \ largest \ eigenvalue \ of \ Q)^{1/2}" /></a>
+
 <a href="https://www.codecogs.com/eqnedit.php?latex=Q(i,j)&space;=&space;\frac{\sum_k&space;p(i,k)p(j,k)}{p_x(i)p_y(k)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Q(i,j)&space;=&space;\frac{\sum_k&space;p(i,k)p(j,k)}{p_x(i)p_y(k)}" title="Q(i,j) = \frac{\sum_k p(i,k)p(j,k)}{p_x(i)p_y(k)}" /></a>
 </div>
