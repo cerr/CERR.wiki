@@ -65,9 +65,6 @@ The following Haralick textures are available in CERR, as defined in [ [[1|Haral
 </div>
 
 
-
-
-
 **11. Difference entropy**
 
 <div style="width:100%;text-align:center;">
@@ -80,6 +77,8 @@ The following Haralick textures are available in CERR, as defined in [ [[1|Haral
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=f_{13}&space;=&space;\[1&space;-&space;\exp\{-2(HXY2&space;-&space;HXY)\}\]^{1/2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_{13}&space;=&space;\[1&space;-&space;\exp\{-2(HXY2&space;-&space;HXY)\}\]^{1/2}" title="f_{13} = \[1 - \exp\{-2(HXY2 - HXY)\}\]^{1/2}" /></a>
 
+Where
+
 <a href="https://www.codecogs.com/eqnedit.php?latex=HXY&space;=&space;-\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p(i,j))" target="_blank"><img src="https://latex.codecogs.com/gif.latex?HXY&space;=&space;-\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p(i,j))" title="HXY = -\sum _i \sum_j p(i,j) \log(p(i,j))\\" /></a>
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=HXY1&space;=&space;-\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p_x(i)p_y(j))" target="_blank"><img src="https://latex.codecogs.com/gif.latex?HXY1&space;=&space;-\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p_x(i)p_y(j))" title="HXY1 = -\sum _i \sum_j p(i,j) \log(p_x(i)p_y(j))" /></a>
@@ -91,6 +90,8 @@ The following Haralick textures are available in CERR, as defined in [ [[1|Haral
 
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=f_{14}&space;=&space;(Second&space;\&space;largest&space;\&space;eigenvalue&space;\&space;of&space;\&space;Q)^{1/2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_{14}&space;=&space;(Second&space;\&space;largest&space;\&space;eigenvalue&space;\&space;of&space;\&space;Q)^{1/2}" title="f_{14} = (Second \ largest \ eigenvalue \ of \ Q)^{1/2}" /></a>
+
+Where
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=Q(i,j)&space;=&space;\frac{\sum_k&space;p(i,k)p(j,k)}{p_x(i)p_y(k)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Q(i,j)&space;=&space;\frac{\sum_k&space;p(i,k)p(j,k)}{p_x(i)p_y(k)}" title="Q(i,j) = \frac{\sum_k p(i,k)p(j,k)}{p_x(i)p_y(k)}" /></a>
 </div>
