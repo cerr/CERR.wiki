@@ -66,6 +66,8 @@ The following Haralick textures are available in CERR, as defined in [ [[1|Haral
 
 
 
+
+
 **11. Difference entropy**
 
 <div style="width:100%;text-align:center;">
