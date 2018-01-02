@@ -1,6 +1,6 @@
 ## Introduction
- The texture calculation (patch-wise features) are derived from the local neighborhoods around each voxel in an image. These textures are useful for modeling outcomes as well as image segmentation. CERR provides the following categories of textures:
+ Patch-wise texture features are derived from the local neighborhoods around each voxel in an image. These features are often useful for modeling outcomes, as well as in image segmentation. CERR provides tools for computing the following categories of textures:
 
-* Haralick texture
+* [Haralick texture] https://github.com/cerr/CERR/wiki/Haralick-texture-features
 * Law's texture
-* 1st ordrer statistics
+* 1st order statistics
