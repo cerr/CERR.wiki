@@ -97,9 +97,6 @@ Where
 <a href="https://www.codecogs.com/eqnedit.php?latex=Q(i,j)&space;=&space;\frac{\sum_k&space;p(i,k)p(j,k)}{p_x(i)p_y(k)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Q(i,j)&space;=&space;\frac{\sum_k&space;p(i,k)p(j,k)}{p_x(i)p_y(k)}" title="Q(i,j) = \frac{\sum_k p(i,k)p(j,k)}{p_x(i)p_y(k)}" /></a>
 </div>
 
-
-***
-
 ## Notation
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)" title="p(i,j)" /></a>   :  (i,j)<sup>th</sup> entry in a normalized Gray-Level Co-Occurrence Matrix (GLCM). The GLCM records the distribution of co-occurring intensities at a specified offset between pixels.
@@ -121,6 +118,8 @@ Where
 ## Notes on implementation
 
 CERR uses array indexing to speed up texture calculation, resulting in computation times that are competitive with the ITK library. This implementation also works with multiple CPUs, and the computation time can be further reduced by using multiple processor threads. Additionally, CERR uses Texture Volume Histograms to reduce the Haralick texture maps into scalar features. This lets users make use of the entire distribution of texture values within the region of interest, rather than using just the mean and the standard deviations. 
+
+***
 
 # References  <a name="Haralickref"></a> 
 1. Haralick, Robert M., and Karthikeyan Shanmugam. "Textural features for image classification." IEEE Transactions on systems, man, and cybernetics 6 (1973).
