@@ -9,6 +9,12 @@ The following Haralick textures are available in CERR, as defined in [ [[1|Haral
 <a href="https://www.codecogs.com/eqnedit.php?latex=f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" title="f_1 = \sum_i\sum_j \{p(i,j)\}^2" /></a>
 </div>
 
+**2. Entropy**
+
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=f_9&space;=&space;\sum&space;_i&space;\sum_j&space;-p(i,j)&space;\log(p(i,j)&space;or&space;0&space;if&space;p(i,j)=&space0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_9&space;=&space;\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p(i,j)" title="f_9 = \sum _i \sum_j p(i,j) \log(p(i,j)" /></a>
+</div>
+
 **2. Contrast**
 
 <div style="width:100%;text-align:center;">
@@ -51,11 +57,7 @@ The following Haralick textures are available in CERR, as defined in [ [[1|Haral
 <a href="https://www.codecogs.com/eqnedit.php?latex=f_8&space;=&space;\sum&space;_{i=2}^{2N_g}&space;p_{x&plus;y}(i)&space;\log(p_{x&plus;y}(i))" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_8&space;=&space;\sum&space;_{i=2}^{2N_g}&space;p_{x&plus;y}(i)&space;\log(p_{x&plus;y}(i))" title="f_8 = \sum _{i=2}^{2N_g} p_{x+y}(i) \log(p_{x+y}(i))" /></a>
 </div>
 
-**9. Entropy**
 
-<div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=f_9&space;=&space;\sum&space;_i&space;\sum_j&space;-p(i,j)&space;\log(p(i,j)&space;or&space;0&space;if&space;p(i,j)=&space0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_9&space;=&space;\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p(i,j)" title="f_9 = \sum _i \sum_j p(i,j) \log(p(i,j)" /></a>
-</div>
 
 **10. Difference variance**
 
