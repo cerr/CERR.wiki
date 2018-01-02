@@ -1,8 +1,8 @@
 # Haralick texture features
-These features contain information about image textural characteristics like homogeneity, gray-tone linear dependencies, contrast, number and nature of boundaries present, and the complexity of the image [1] http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4309314.
+These features contain information about image textural characteristics like homogeneity, gray-tone linear dependencies, contrast, number and nature of boundaries present, and the complexity of the image [1|Editing Haralick texture features#Haralickref].
 
 ## List of available features 
-The following texture features are available in CERR, as defined in [x]:
+The following texture features are available in CERR, as defined in [1|Editing Haralick texture features#Haralickref]:
 
 **1. Angular second moment**  
 
@@ -114,5 +114,5 @@ Ng    :  Number of distinct gray levels in the quantizedimage.
 <a href="https://www.codecogs.com/eqnedit.php?latex=p_{x-y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{|i-j|=k}&space;P(i,j),&space;\&space;\&space;k&space;=0,1,...,N_g-1" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_{x-y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{|i-j|=k}&space;P(i,j),&space;\&space;\&space;k&space;=0,1,...,N_g-1" title="p_{x-y}(k)= \sum_{i=1}^{N_g} {\sum_{j=1}^{N_g}}_{|i-j|=k} P(i,j), \ \ k =0,1,...,N_g-1" /></a>
 
 
-# References
+# References  <a name="Haralickref"></a> 
 1. Haralick, Robert M., and Karthikeyan Shanmugam. "Textural features for image classification." IEEE Transactions on systems, man, and cybernetics 6 (1973).
