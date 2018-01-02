@@ -108,7 +108,7 @@ Where
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum_{i=1}^{N_g}p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_{i=1}^{N_g}p(i,j)" title="\sum_{i=1}^{N_g}p(i,j)" /></a>
 
-Ng    :  Number of distinct gray levels in the quantizedimage.
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_g" title="N_g" /></a>    :  Number of distinct gray levels in the quantizedimage.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=p_{x&plus;y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{i&plus;j=k}&space;p(i,j),&space;\&space;\&space;k&space;=2,3,...,2N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_{x&plus;y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{i&plus;j=k}&space;p(i,j),&space;\&space;\&space;k&space;=2,3,...,2N_g" title="p_{x+y}(k)= \sum_{i=1}^{N_g} {\sum_{j=1}^{N_g}}_{i+j=k} p(i,j), \ \ k =2,3,...,2N_g" /></a>
 
