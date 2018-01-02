@@ -4,19 +4,19 @@ These features are computed by convolutions with small (typically 5x5) integer c
 
 Law's convolution kernels are generated from the following set of 1-D convolution kernels of lengths 3 and 5, as defined in [ [[2|Law's-textures#Lawsref]] ].
 
-**1. Level (average gray level)**
+**1. Level (average gray level)**  
 L3  =  [ 1,  2,   1],  L5   =  [ 1,   4,   6,   4,   1]
 
-**2. Edge (extract edge features)**
+**2. Edge (extract edge features)**  
 E3  =  [-1,  0,   1],  E5   =  [-1,  -2,   0,   2,   1]
 
-**3. Spot (extract spots)   **      
+**3. Spot (extract spots)**        
 S3  =  [-1,  2,  -1],  S5   =  [-1,   0,   2,   0,  -1]
 
-**4. Wave (extract wave features)**
+**4. Wave (extract wave features)**  
 W5  =  [-1,   2,   0,  -2,   1]
 
-**5. Ripple (extract ripples)**
+**5. Ripple (extract ripples)**  
 R5   = [ 1,  -4,   6,  -4,   1]
 
 From these 1-D convolution kernels, we can generate various 2-D and 3-D convolution kernels by convolving a vertical 1-D kernel with a horizontal 1-D kernel.
