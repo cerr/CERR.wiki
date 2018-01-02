@@ -100,8 +100,8 @@ The following texture features are available in CERR, as defined in [ [[1|Harali
 
 P(i,j)   :   (i,j)<sup>th</sup> entry in a normalized Gray-Level Co-Occurrence Matrix (GLCM). The GLCM records the distribution of co-occurring intensities at a specified offset between pixels.
 
-p<sub>x</sub>(i)  :  <sup>th</sup> entry in the marginal-probability matrix obtained by summing the rows of P(i,j),
-<a href="https://www.codecogs.com/eqnedit.php?latex==&space;\sum_{j=1}^{N_g}&space;P(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?=&space;\sum_{j=1}^{N_g}&space;P(i,j)" title="= \sum_{j=1}^{N_g} P(i,j)" /></a>
+p<sub>x</sub>(i)  : i<sup>th</sup> entry in the marginal-probability matrix obtained by summing the rows of P(i,j),
+<a href="https://www.codecogs.com/eqnedit.php?latex=\hspace*{4}p_{x-y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{|i-j|=k}&space;P(i,j),&space;\&space;\&space;k&space;=0,1,...,N_g-1" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\hspace*{4}p_{x-y}(k)=&space;\sum_{i=1}^{N_g}&space;{\sum_{j=1}^{N_g}}_{|i-j|=k}&space;P(i,j),&space;\&space;\&space;k&space;=0,1,...,N_g-1" title="\hspace*{4}p_{x-y}(k)= \sum_{i=1}^{N_g} {\sum_{j=1}^{N_g}}_{|i-j|=k} P(i,j), \ \ k =0,1,...,N_g-1" /></a>
 
 p<sub>y</sub>(j)  :  
 <a href="https://www.codecogs.com/eqnedit.php?latex=p_y(j)=&space;\sum_{i=1}^{N_g}&space;P(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_y(j)=&space;\sum_{i=1}^{N_g}&space;P(i,j)" title="p_y(j)= \sum_{i=1}^{N_g} P(i,j)" /></a>
