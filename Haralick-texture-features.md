@@ -1,7 +1,7 @@
 These features contain information about image textural characteristics like homogeneity, gray-tone linear dependencies, contrast, number and nature of boundaries present, and the complexity of the image [ [[1|Haralick-texture-features#Haralickref]] ].
 
 ## List of available features 
-The following texture features are available in CERR, as defined in [ [[1|Haralick-texture-features#Haralickref]] ]:
+The following Haralick textures are available in CERR, as defined in [ [[1|Haralick-texture-features#Haralickref]] ]:
 
 **1. Angular second moment**  
 
