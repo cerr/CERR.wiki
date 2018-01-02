@@ -62,8 +62,9 @@ The following texture features are available in CERR, as defined in [x]:
 
 
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=f_{10}&space;=&space;Variance&space;\&space;of\&space;p_{x-y}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_{10}&space;=&space;Variance&space;\&space;of\&space;p_{x-y}" title="f_{10} = Variance \ of\ p_{x-y}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=f_{10}&space;=&space;Variance&space;\&space;of\&space;p_{x-y}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_{10}&space;=&space;Variance&space;\&space;of\&space;p_{x-y}" title="f_{10} = Variance \ of\ p_{x-y}\\" /></a>
 </div>
+
 
 
 11. Difference entropy
@@ -77,6 +78,7 @@ The following texture features are available in CERR, as defined in [x]:
 <a href="https://www.codecogs.com/eqnedit.php?latex=f_{12}&space;=&space;\frac{HXY&space;-&space;HXY1}{\max(HX,HY)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_{12}&space;=&space;\frac{HXY&space;-&space;HXY1}{\max(HX,HY)}" title="f_{12} = \frac{HXY - HXY1}{\max(HX,HY)}\\" /></a>
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=f_{13}&space;=&space;\[1&space;-&space;\exp\{-2(HXY2&space;-&space;HXY)\}\]^{1/2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_{13}&space;=&space;\[1&space;-&space;\exp\{-2(HXY2&space;-&space;HXY)\}\]^{1/2}" title="f_{13} = \[1 - \exp\{-2(HXY2 - HXY)\}\]^{1/2}" /></a>
+
 <a href="https://www.codecogs.com/eqnedit.php?latex=HXY&space;=&space;-\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p(i,j))" target="_blank"><img src="https://latex.codecogs.com/gif.latex?HXY&space;=&space;-\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p(i,j))" title="HXY = -\sum _i \sum_j p(i,j) \log(p(i,j))\\" /></a>
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=HXY1&space;=&space;-\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p_x(i)p_y(j))" target="_blank"><img src="https://latex.codecogs.com/gif.latex?HXY1&space;=&space;-\sum&space;_i&space;\sum_j&space;p(i,j)&space;\log(p_x(i)p_y(j))" title="HXY1 = -\sum _i \sum_j p(i,j) \log(p_x(i)p_y(j))" /></a>
