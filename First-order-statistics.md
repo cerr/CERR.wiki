@@ -37,7 +37,7 @@ _Median , M_ : The sample median of X<sub>gl</sub>.
 <a href="https://www.codecogs.com/eqnedit.php?latex=where&space;\&space;X_{gl,10-90}&space;=&space;\{x\in&space;X_{gl}|P_{10}(X_{gl})\leq&space;x\leq&space;P_{90}(X_{gl})&space;\}&space;\&space;and" target="_blank"><img src="https://latex.codecogs.com/gif.latex?where&space;\&space;X_{gl,10-90}&space;=&space;\{x\in&space;X_{gl}|P_{10}(X_{gl})\leq&space;x\leq&space;P_{90}(X_{gl})&space;\}&space;\&space;and" title="where \ X_{gl,10-90} = \{x\in X_{gl}|P_{10}(X_{gl})\leq x\leq P_{90}(X_{gl}) \} \ and" /></a>
 <a href="https://www.codecogs.com/eqnedit.php?latex=X_{gl,10-90}&space;\&space;denotes&space;\&space;the&space;\&space;sample&space;\&space;mean&space;\&space;of&space;\&space;X_{gl,10-90}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?X_{gl,10-90}&space;\&space;denotes&space;\&space;the&space;\&space;sample&space;\&space;mean&space;\&space;of&space;\&space;X_{gl,10-90}" title="X_{gl,10-90} \ denotes \ the \ sample \ mean \ of \ X_{gl,10-90}" /></a>  
   
-
+  
 <a href="https://www.codecogs.com/eqnedit.php?latex=Inter-Quartile&space;\&space;Range&space;=&space;P_{75}&space;-&space;P_{25}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Inter-Quartile&space;\&space;Range&space;=&space;P_{75}&space;-&space;P_{25}" title="Inter-Quartile \ Range = P_{75} - P_{25}" /></a>  
 where P<sub>25</sub> and P<sub>75</sub> are the  25<sup>th</sup> and 75<sup>th</sup> percentiles of X<sub>gl</sub>, respectively
 
