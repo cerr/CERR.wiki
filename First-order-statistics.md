@@ -41,7 +41,7 @@ the set of grey levels can be restricted to those which lie closer to the center
 
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=Inter-Quartile&space;\&space;Range&space;=&space;P_{75}&space;-&space;P_{25}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Inter-Quartile&space;\&space;Range&space;=&space;P_{75}&space;-&space;P_{25}" title="Inter-Quartile \ Range = P_{75} - P_{25}" /></a>
-<a href="https://www.codecogs.com/eqnedit.php?latex=where&space;\&space;P_{25}&space;\&space;and&space;\&space;P_{75}&space;\&space;are&space;\&space;the&space;\&space;25^{th}&space;\&space;and&space;\&space;75^{th}&space;\&space;percentiles&space;\&space;of&space;\&space;X_{gl},&space;respectively." target="_blank"><img src="https://latex.codecogs.com/gif.latex?where&space;\&space;P_{25}&space;\&space;and&space;\&space;P_{75}&space;\&space;are&space;\&space;the&space;\&space;25^{th}&space;\&space;and&space;\&space;75^{th}&space;\&space;percentiles&space;\&space;of&space;\&space;X_{gl},&space;respectively." title="where \ P_{25} \ and \ P_{75} \ are \ the \ 25^{th} \ and \ 75^{th} \ percentiles \ of \ X_{gl}, respectively." /></a>
+where P<sub>25</sub> and P<sub>75</sub> are the  25<sup>th</sup> and 75<sup>th</sup> percentiles of X<sub>gl</sub>, respectively
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=Quartile&space;\&space;coefficient&space;\&space;of&space;\&space;Dispersion&space;=&space;\frac{P_{75}-P_{25}}{P_{75}&plus;P_{25}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Quartile&space;\&space;coefficient&space;\&space;of&space;\&space;Dispersion&space;=&space;\frac{P_{75}-P_{25}}{P_{75}&plus;P_{25}}" title="Quartile \ coefficient \ of \ Dispersion = \frac{P_{75}-P_{25}}{P_{75}+P_{25}}" /></a>  
 
