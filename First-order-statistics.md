@@ -49,7 +49,7 @@ where P<sub>25</sub> and P<sub>75</sub> are the  25<sup>th</sup> and 75<sup>th</
 <a href="https://www.codecogs.com/eqnedit.php?latex=Coefficient&space;\&space;of&space;\&space;Variation&space;=&space;\frac{\sigma}{\mu}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Coefficient&space;\&space;of&space;\&space;Variation&space;=&space;\frac{\sigma}{\mu}" title="Coefficient \ of \ Variation = \frac{\sigma}{\mu}" /></a>
 
 ## Examples
-1. ROI-based
+1. ROI-based  
 `featureS.firstOrderS = radiomics_first_order_stats(scan3M(mask3M));`
 
 2. Patch-wise within ROI  
