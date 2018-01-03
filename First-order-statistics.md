@@ -13,8 +13,7 @@ For the set of grey levels Xgl = {Xgl,1, Xgl,2, . . . , Xgl,Nv} of _Nv_ neighbou
 
 * Median : The sample median of Xgl.
 
-* 
-<a href="https://www.codecogs.com/eqnedit.php?latex=Mean,&space;\&space;\mu&space;=\frac{\sum_{k=1}^{N_v}&space;X_{gl,k}}{N_v}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Mean,&space;\&space;\mu&space;=\frac{\sum_{k=1}^{N_v}&space;X_{gl,k}}{N_v}" title="Mean, \ \mu =\frac{\sum_{k=1}^{N_v} X_{gl,k}}{N_v}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=*Mean,&space;\&space;\mu&space;=\frac{\sum_{k=1}^{N_v}&space;X_{gl,k}}{N_v}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Mean,&space;\&space;\mu&space;=\frac{\sum_{k=1}^{N_v}&space;X_{gl,k}}{N_v}" title="Mean, \ \mu =\frac{\sum_{k=1}^{N_v} X_{gl,k}}{N_v}" /></a>
 
 * <a href="https://www.codecogs.com/eqnedit.php?latex=Range&space;=&space;\max(X_{gl})&space;-&space;\min(X_{gl})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Range&space;=&space;\max(X_{gl})&space;-&space;\min(X_{gl})" title="Range = \max(X_{gl}) - \min(X_{gl})" /></a>
 
