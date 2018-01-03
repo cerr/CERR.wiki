@@ -1,17 +1,17 @@
 These include local intensity-based statistical measures, computed over the neighbourhood around each voxel, in accordance with the [IBSI](https://arxiv.org/pdf/1612.07003.pdf) standard.
 
 ## List of available features
-For the set of grey levels Xgl = {Xgl,1, Xgl,2, . . . , Xgl,Nv} of _Nv_ neighbouring voxels:
+For the set of grey levels X<sub>gl</sub> = {X<sub>gl,1</sub>, X<sub>gl,2</sub>, . . . , X<sub>gl,Nv</sub>} of _Nv_ neighbouring voxels:
 
-_Min_  :  The lowest grey level in Xgl.
+_Min_  :  The lowest grey level in X<sub>gl</sub>.
 
-_Max_  :  The highest grey level in Xgl. 
+_Max_  :  The highest grey level in X<sub>gl</sub>. 
 
-_10th percentile_  : The 10th percentile of Xgl. This is more robust to grey level outliers than the minimum grey level.
+_10th percentile_  : The 10th percentile of X<sub>gl</sub>. This is more robust to grey level outliers than the minimum grey level.
 
-_90th percentile_  : The 90th percentile of Xgl. This is more robust to grey level outliers than the maximum grey level.
+_90th percentile_  : The 90th percentile of X<sub>gl</sub>. This is more robust to grey level outliers than the maximum grey level.
 
-_Median_ : The sample median of Xgl.
+_Median_ : The sample median of X<sub>gl</sub>.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=*Mean,&space;\&space;\mu&space;=\frac{\sum_{k=1}^{N_v}&space;X_{gl,k}}{N_v}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Mean,&space;\&space;\mu&space;=\frac{\sum_{k=1}^{N_v}&space;X_{gl,k}}{N_v}" title="Mean, \ \mu =\frac{\sum_{k=1}^{N_v} X_{gl,k}}{N_v}" /></a>
 
