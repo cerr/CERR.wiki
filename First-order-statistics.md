@@ -3,7 +3,7 @@ These include local intensity-based statistical measures, computed over the neig
 ## List of available features
 For the set of grey levels X<sub>gl</sub> = {X<sub>gl,1</sub>, X<sub>gl,2</sub>, . . . , X<sub>gl,Nv</sub>} of Nv neighbouring voxels:
 
-**_Min_**  :  The lowest grey level in X<sub>gl</sub>.
+_Min_  :  The lowest grey level in X<sub>gl</sub>.
 
 _Max_  :  The highest grey level in X<sub>gl</sub>. 
 
