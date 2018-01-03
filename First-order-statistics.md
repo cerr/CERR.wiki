@@ -1,7 +1,7 @@
 These include local intensity-based statistical measures, computed over the neighbourhood around each voxel, in accordance with the [IBSI](https://arxiv.org/pdf/1612.07003.pdf) standard.
 
 ## List of available features
-For the set of grey levels X<sub>gl</sub> = {X<sub>gl,1</sub>, X<sub>gl,2</sub>, . . . , X<sub>gl,Nv</sub>} of _Nv_ neighbouring voxels:
+For the set of grey levels X<sub>gl</sub> = {X<sub>gl,1</sub>, X<sub>gl,2</sub>, . . . , X<sub>gl,Nv</sub>} of Nv neighbouring voxels:
 
 _Min_  :  The lowest grey level in X<sub>gl</sub>.
 
