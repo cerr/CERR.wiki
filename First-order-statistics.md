@@ -3,15 +3,15 @@ These include local intensity-based statistical measures, computed over the neig
 ## List of available features
 For the set of grey levels Xgl = {Xgl,1, Xgl,2, . . . , Xgl,Nv} of _Nv_ neighbouring voxels:
 
-Min  :  The lowest grey level in Xgl.
+_Min_  :  The lowest grey level in Xgl.
 
-Max  :  The highest grey level in Xgl. 
+_Max_  :  The highest grey level in Xgl. 
 
-10th percentile  : The 10th percentile of Xgl. This is more robust to grey level outliers than the minimum grey level.
+_10th percentile_  : The 10th percentile of Xgl. This is more robust to grey level outliers than the minimum grey level.
 
-90th percentile  : The 90th percentile of Xgl. This is more robust to grey level outliers than the maximum grey level.
+_90th percentile_  : The 90th percentile of Xgl. This is more robust to grey level outliers than the maximum grey level.
 
-Median : The sample median of Xgl.
+_Median_ : The sample median of Xgl.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=*Mean,&space;\&space;\mu&space;=\frac{\sum_{k=1}^{N_v}&space;X_{gl,k}}{N_v}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Mean,&space;\&space;\mu&space;=\frac{\sum_{k=1}^{N_v}&space;X_{gl,k}}{N_v}" title="Mean, \ \mu =\frac{\sum_{k=1}^{N_v} X_{gl,k}}{N_v}" /></a>
 
@@ -33,7 +33,7 @@ Median : The sample median of Xgl.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=Median&space;\&space;absolute&space;\&space;deviation&space;=&space;\frac{\sum_{k=1}^{N_v}|X_{gl,k}&space;-&space;M|}{N_v}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Median&space;\&space;absolute&space;\&space;deviation&space;=&space;\frac{\sum_{k=1}^{N_v}|X_{gl,k}&space;-&space;M|}{N_v}" title="Median \ absolute \ deviation = \frac{\sum_{k=1}^{N_v}|X_{gl,k} - M|}{N_v}" /></a>
 
-Robust Mean Absolute Deviation  : Mean absolute deviation may be influenced by outliers. To increase robustness,
+_Robust Mean Absolute Deviation_  : Mean absolute deviation may be influenced by outliers. To increase robustness,
 the set of grey levels can be restricted to those which lie closer to the center of the distribution.
 <a href="https://www.codecogs.com/eqnedit.php?latex=Robust&space;\&space;mean&space;\&space;absolute&space;\&space;deviation&space;=&space;\frac{\sum_{k=1}^{N_{v,10-90}}|X_{gl,10-90,k}-\bar{X}_{gl,10-90,k}|}{N_{v,10-90}}\\" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Robust&space;\&space;mean&space;\&space;absolute&space;\&space;deviation&space;=&space;\frac{\sum_{k=1}^{N_{v,10-90}}|X_{gl,10-90,k}-\bar{X}_{gl,10-90,k}|}{N_{v,10-90}}\\" title="Robust \ mean \ absolute \ deviation = \frac{\sum_{k=1}^{N_{v,10-90}}|X_{gl,10-90,k}-\bar{X}_{gl,10-90,k}|}{N_{v,10-90}}\\" /></a>  
 <a href="https://www.codecogs.com/eqnedit.php?latex=where&space;\&space;X_{gl,10-90}&space;=&space;\{x\in&space;X_{gl}|P_{10}(X_{gl})\leq&space;x\leq&space;P_{90}(X_{gl})&space;\}&space;\&space;and&space;\\&space;X_{gl,10-90}&space;\&space;denotes&space;\&space;the&space;\&space;sample&space;\&space;mean&space;\&space;of&space;\&space;X_{gl,10-90}." target="_blank"><img src="https://latex.codecogs.com/gif.latex?where&space;\&space;X_{gl,10-90}&space;=&space;\{x\in&space;X_{gl}|P_{10}(X_{gl})\leq&space;x\leq&space;P_{90}(X_{gl})&space;\}&space;\&space;and&space;\\&space;X_{gl,10-90}&space;\&space;denotes&space;\&space;the&space;\&space;sample&space;\&space;mean&space;\&space;of&space;\&space;X_{gl,10-90}." title="where \ X_{gl,10-90} = \{x\in X_{gl}|P_{10}(X_{gl})\leq x\leq P_{90}(X_{gl}) \} \ and \\ X_{gl,10-90} \ denotes \ the \ sample \ mean \ of \ X_{gl,10-90}." /></a>
