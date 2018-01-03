@@ -11,7 +11,7 @@ _10th percentile_  : The 10th percentile of X<sub>gl</sub>. This is more robust 
 
 _90th percentile_  : The 90th percentile of X<sub>gl</sub>. This is more robust to grey level outliers than the maximum grey level.
 
-_Median_ : The sample median of X<sub>gl</sub>.
+_Median , M_ : The sample median of X<sub>gl</sub>.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=*Mean,&space;\&space;\mu&space;=\frac{\sum_{k=1}^{N_v}&space;X_{gl,k}}{N_v}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Mean,&space;\&space;\mu&space;=\frac{\sum_{k=1}^{N_v}&space;X_{gl,k}}{N_v}" title="Mean, \ \mu =\frac{\sum_{k=1}^{N_v} X_{gl,k}}{N_v}" /></a>
 
