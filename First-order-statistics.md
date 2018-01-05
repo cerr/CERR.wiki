@@ -1,6 +1,6 @@
 First order statistics describe the grey-level intensity distribution within the region of interest (ROI). These features have been implemented in accordance with the [IBSI](https://arxiv.org/pdf/1612.07003.pdf) standard (Sec 4.3).   
 
-*Note: They do not require discretisation. However, intensity-based statistical features are not meaningful if the intensity scale is arbitrary. Hence, normalization of intensities to a standard unit is required for modalities such as MR.
+**Note**: They do not require discretisation. However, intensity-based statistical features are not meaningful if the intensity scale is arbitrary. Hence, normalization of intensities to a standard unit is required for modalities such as MR.
 
 ## List of available features
 For the set of grey levels X<sub>gl</sub> = {X<sub>gl,1</sub>, X<sub>gl,2</sub>, . . . , X<sub>gl,Nv</sub>} of Nv neighbouring voxels:
