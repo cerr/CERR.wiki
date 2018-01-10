@@ -2,7 +2,7 @@
 
 * To create or edit a structure, select `Structures ` (menu) -> `Contouring `.
 <p align="center">
-<img src ="https://cloud.githubusercontent.com/assets/14824313/26599717/8e06f366-4547-11e7-8aa3-62949eec654b.png">
+<img src ="https://github.com/aditiiyer/wiki-images/blob/master/contouringMode.png">
 </p>
 
 _**Please note**: CERR supports contouring only on the transverse view._
