@@ -2,7 +2,7 @@ RT/Image objects imported into CERR are stored in a cell-array type MATLAB varia
 
 > **Index to CERR's `planC` structure**
 <p align="center">
-<img src ="https://cloud.githubusercontent.com/assets/14824313/14504053/1c741162-0181-11e6-8aac-5d5c4379f0b8.png">
+<img src ="https://github.com/aditiiyer/wiki-images/blob/master/indexS_updated.png">
 </p>
 
 The elements of the cell array can then be accessed using the index as:
