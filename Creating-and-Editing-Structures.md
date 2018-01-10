@@ -10,16 +10,16 @@ _**Please note**: CERR supports contouring only on the transverse view._
 
 * From the contouring panel, select `Create ` to create a new structure or select an existing structure to modify from the `Struct ` drop-down list. To (re)name a structure, enter the structure name in the `Rename ` field.
 <p align = "center">
-<img src ="https://cloud.githubusercontent.com/assets/14824313/26599766/c0c46752-4547-11e7-9d53-5a2cae3d55c8.png">
+<img src ="https://github.com/aditiiyer/wiki-images/blob/master/contouringPanel.png">
 </p>
 
 * To begin contouring, use the `Pencil ` tool or the `Brush/eraser ` combination tool.
 >Example
 <p align = "center">
-<img src = "https://cloud.githubusercontent.com/assets/14824313/26600936/eabfb256-454b-11e7-9e9b-4b198e5f343d.png">
+<img src = "https://github.com/aditiiyer/wiki-images/blob/master/contouringTools-pencil.png">
 </p>
 <p align="center">
-<img src = "https://cloud.githubusercontent.com/assets/14824313/26803392/0808b41e-4a12-11e7-9c67-332f0b1d01d4.png">
+<img src = "https://github.com/aditiiyer/wiki-images/blob/master/contouringTools-brush_eraser.png">
 </p>
 
 >Using the brush/eraser tool
@@ -29,7 +29,7 @@ To force brush mode, use the keyboard shortcut `Ctrl+b ` . `Ctrl+e ` forces eras
 
 >Example:
 <p align = "center">
-<img src ="https://cloud.githubusercontent.com/assets/14824313/26803592/bd2296b2-4a12-11e7-889f-552a68ed8062.png">
+<img src ="https://github.com/aditiiyer/wiki-images/blob/master/forceMode.png">
 </p>
 
 * To save the current contours, click the `Save ` button on the contouring panel. To exit contouring mode, click the `Quit ` button. 
@@ -48,7 +48,7 @@ To force brush mode, use the keyboard shortcut `Ctrl+b ` . `Ctrl+e ` forces eras
 ### Deriving new structures
 
 <p align ="center">
-<img src ="https://cloud.githubusercontent.com/assets/14824313/26790366/6f6e1328-49e1-11e7-971d-d3cfbbfc4184.png">
+<img src ="https://github.com/aditiiyer/wiki-images/blob/master/deriveStructure.png">
 </p>
 
 1. Select `Structures ` -> `Derive new structure`
