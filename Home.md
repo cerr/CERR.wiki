@@ -30,7 +30,6 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [Image Fusion](https://github.com/cerr/CERR/wiki)
 * [Batch Scripts for Import and DVH extraction for various outcomes analysis projects](https://github.com/cerr/CERR/wiki)
 * [ROE: Radiotherapy Outcomes Explorer](https://github.com/cerr/CERR/wiki/ROE)
-* [Use cases](https://github.com/cerr/CERR/wiki/Use-cases)
 * [Miscellaneous](https://github.com/cerr/CERR/wiki)
 * [GUI-based metrics extraction and cohort visualization](https://github.com/cerr/CERR/wiki/CERR-Extractor:-Fusing-DVH-data-with-outcomes)
 * [Unit Testing](https://github.com/cerr/CERR/wiki)
