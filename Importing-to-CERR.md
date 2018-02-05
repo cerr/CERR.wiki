@@ -14,11 +14,12 @@ CERR provides the ability to separate MRI scan sets by b-value and acquisition t
 
 
 **Batch-importing to CERR**
+The following code can be used to convert DICOM / RTOG files in a directory (including any files in subdirectories) to CERR format, and place the output in a specified folder
 
 ```matlab  
     % Define data source and destination paths 
     srcDir = 'Path\to\dataFolders';    
-    dstDir = 'Path\to\output';
+    dstDir = 'Path\to\outputFolder';
 
     %Set flags for compression and merging
     zipFlag = 0; %Set to 1 for compression to bz2 zip 
@@ -28,3 +29,4 @@ CERR provides the ability to separate MRI scan sets by b-value and acquisition t
     init_ML_DICOM;
     batchConvert (srcDir,dstDir,zipFlag,mergeFlag);
 ```
+This also generates a spreadsheet listing the conversion status for each file, placed in the output folder.
