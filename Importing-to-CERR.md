@@ -13,7 +13,7 @@ CERR identifies and supports the import of multiple series' contained in the cho
 CERR provides the ability to separate MRI scan sets by b-value and acquisition time, and identifies them as distinct series'.
 
 
-**Batch import**
+**Batch-importing to CERR**
 
 ```matlab  
     % Define data source and destination paths 
