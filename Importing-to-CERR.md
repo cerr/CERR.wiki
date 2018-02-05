@@ -1,6 +1,6 @@
 CERR can import images and radition therapy objects from various formats like DICOM, RTOG, mha. Various DICOM modalities that can be imported include CT, MR, PET, US, SPECT, RTSTRUCT, RTPLAN, RTDOSE, GSPS.
 
-**Instructions**
+## Instructions
 
   + Type 'CERR' into MATLAB's command window to launch the CERR startup screen.
   + Select the appropriate option (e.g. 'DICOM') under 'Import Study' and click Import.
@@ -13,7 +13,7 @@ CERR identifies and supports the import of multiple series' contained in the cho
 CERR provides the ability to separate MRI scan sets by b-value and acquisition time, and identifies them as distinct series'.
 
 
-**Batch-importing to CERR**
+## Batch-importing to CERR
 The following code can be used to convert DICOM / RTOG files in a directory (including any files in subdirectories) to CERR format, and place the output in a specified folder
 
 ```matlab  
