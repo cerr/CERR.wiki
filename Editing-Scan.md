@@ -75,7 +75,7 @@ The coordinates of scan grid can be obtained by using a CERR function as follows
 `>> [xScanVals, yScanVals, zScanVals] = getScanXYZVals(planC{indexS.scan}(scanNum))` 
 
 
-## Extract 3D scan array
+**Extracting a 3D scan array**
 ```matlab
 scan3M  = getScanArray(scanNum,planC);  
 ```
