@@ -72,4 +72,10 @@ Notice that the fieldnames are similar to ones used in RTOG specification. Some 
 
 The coordinates of scan grid can be obtained by using a CERR function as follows:
 
-`>> [xScanVals, yScanVals, zScanVals] = getScanXYZVals(planC{indexS.scan}(scanNum))`  
+`>> [xScanVals, yScanVals, zScanVals] = getScanXYZVals(planC{indexS.scan}(scanNum))` 
+
+
+## Extract 3D scan array
+```matlab
+scan3M  = getScanArray(scanNum,planC);  
+```
