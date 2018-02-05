@@ -22,6 +22,7 @@ Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR for exploring the clin
     [doseBinsV,volHistV] = doseHist(dosesV,volsV,binWidth);
   ```
   *Note: binWidth = .05 by default.*  
+     
    For models with multiple structures, dose and volume bins are passed as cell arrays.
    ```matlab  
      outcome = functionName(paramS, doseBinsC, volBinsC)
