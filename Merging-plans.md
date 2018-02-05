@@ -18,7 +18,7 @@ planD = loadPlanC('path\to\secondplan',tempdir);
 planC = planMerge(planC, planD, scanIndV, doseIndV, structIndV, mergefileName)  
 ```
 
-+ Example
+## Example
 ``` matlab  
 planC = planMerge(planC, planD, 'all', [], [1,2,3], 'path\to\outputFileName');   
 ```
