@@ -60,7 +60,8 @@ optS.ROEModelPath = 'path\to\modelsFolder';
 optS.ROECriteriaPath = 'path\to\criteriaFolder';
 ```
 
-NOTE : To use the sample files distributed with CERR (_CERR\CERR_core\PlanAnalysis\sampleFilesForROE_), these paths shhould be set to:
+*Note : To use the sample files distributed with CERR (_CERR\CERR_core\PlanAnalysis\sampleFilesForROE_), these paths should be set to:*  
+
 ```matlab   
 samplePath = fullfile(getCERRPath,'planAnalysis','sampleFilesForROE');
 optS.ROEProtocolPath = [samplePath,filesep,'Protocols']; 
@@ -68,7 +69,7 @@ optS.ROEModelPath = [samplePath,filesep,'Models'];
 optS.ROECriteriaPath = [samplePath,filesep,'Criteria'];
 ```
 
-##Using ROE
+## Using ROE
 
 * Launch ROE by typing `ROE` into Matlab's Command window.
 
