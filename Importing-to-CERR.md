@@ -9,4 +9,22 @@ CERR can import images and radition therapy objects from various formats like DI
 
 **Support for Multiple series'**
 
-CERR identifies and supports the import of multiple series' contained in the chosen directory. If available, CERR provides an option at the end of import, to merge different scan sets, or store them separately. CERR is also able to separate MRI scan sets by b-value, and identifies them as distinct series'.
+CERR identifies and supports the import of multiple series' contained in the chosen directory. If available, CERR provides an option at the end of import, to merge different scan sets, or store them separately.
+CERR provides the ability to separate MRI scan sets by b-value and acquisition time, and identifies them as distinct series'.
+
+
+**Batch import**
+
+```matlab  
+    % Define data source and destination paths 
+    srcDir = 'Path\to\dataFolders';    
+    dstDir = 'Path\to\output';
+
+    %Set flags for compression and merging
+    zipFlag = 0; %Set to 1 for compression to bz2 zip 
+    mergeFlag = 0; %Set to 1 to merge all scans into a single series
+
+    %Batch import
+    init_ML_DICOM;
+    batchConvert (srcDir,dstDir,zipFlag,mergeFlag);
+```
