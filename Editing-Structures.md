@@ -53,20 +53,20 @@ returns a matrix `coordsM ` containing coordinates of the points in the segment 
 
 * '.strUID' - stores the unique identifier for structure `structureNum`. Note that this field is updated anytime the user changes any data associated with this structure.
 
-* List of available structures
+**Extract list of available structures**
 To extract the names of all available structures:
 
 ```matlab   
 structureListC = {planC{indexS.strctures}.structureName};
 ```
 
-* Identify structure number from name
+**Identify structure number from name**
 ```matlab   
 structureListC = {planC{indexS.strctures}.structureName};
 structNum = getMatchingIndex(lower(structName),lower(structureListC),'exact');
 ```
 
-* Extracting 3D structure masks 
+**Extracting 3D structure masks**
 ```matlab   
 mask3M  =  getUniformStr(structNum, planC);
 ```
@@ -74,7 +74,7 @@ returns the 3D mask corresponding to structure `structNum `.
 `structNum ` may also be a vector of multiple structures, in which case the union of the masks of those structures is returned.
 
 
-* Identify associated scan number
+**Identify associated scan number**
 ```matlab  
 [assocScansV, relStructNumV] = getStructureAssociatedScan(structsV, planC);
 ```
