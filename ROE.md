@@ -35,7 +35,8 @@ Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR for exploring the clin
 * [[Load|Viewer#load_plan]] the CERR archive containing pre-defined structures and dose plan.
 <p align = "center">
 <img src = "https://github.com/aditiiyer/wiki-images/blob/master/ROEplan.png">
-</p>  
+</p>
+  
 > Treatment plan, showing GTV, lung excluding GTV, and esophagus, with prescription dose scaled to 100  
 
  + Note : The prescribed dose and number of fractions must be stored in planC.  
