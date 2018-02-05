@@ -26,7 +26,7 @@ Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR for exploring the clin
 </p>  
 > Treatment plan, showing GTV, lung excluding GTV, and esophagus, with prescription dose scaled to 100  
 
-Note : The prescribed dose and number of fractions must be stored in planC. 
+*Note* : The prescribed dose and number of fractions must be stored in planC. 
 ``` matlab
 planNum = 1;
 indexS = planC{end};
