@@ -1,4 +1,4 @@
-### Merging using the GUI
+## Merging using the GUI
 
 1. [[Launch|Viewer#launch_viewer]] CERR viewer and [[load|Viewer#load_plan]] a plan.
 
@@ -8,7 +8,7 @@
 
 4. To view the new (merged) scan, select it from the the `Scan ` Menu.
 
-### Merging programmatically
+## Merging programmatically
 
 To merge part or all of `planD` into `planC`, use:  
 
@@ -18,7 +18,7 @@ planD = loadPlanC('path\to\secondplan',tempdir);
 planC = planMerge(planC, planD, scanIndV, doseIndV, structIndV, mergefileName)  
 ```
 
-## Example
+### Example
 ``` matlab  
 planC = planMerge(planC, planD, 'all', [], [1,2,3], 'path\to\outputFileName');   
 ```
