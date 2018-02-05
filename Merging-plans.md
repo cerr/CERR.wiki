@@ -18,12 +18,17 @@ planD = loadPlanC('path\to\secondplan',tempdir);
 planC = planMerge(planC, planD, scanIndV, doseIndV, structIndV, mergefileName)  
 ```
 
-If no other parameters beyond the two plans are provided, all doses, scans, structures, and uniformized data from planD are added to planC.  
++ Example
+``` matlab  
+planC = planMerge(planC, planD, 'all', [], [1,2,3], 'path\to\outputFileName');   
+```
+ 
+If no other parameters beyond the two plans are provided, all doses, scans, structures, and uniformized data from `planD` are added to `planC`.  
 
-If it exists, the scan numbers in scanIndV from planD are merged into planC.  If scanIndV = [], no scans are merged.  If scanIndV ='all', all scans are merged.  
+If it exists, the scan numbers in `scanIndV` from `planD` are merged into `planC`.  If `scanIndV` = [], no scans are merged.  If `scanIndV` ='all', all scans are merged.  
 
-If it exists, the dose numbers in doseIndV from planD are mergedinto planC.  If doseIndV = [], no doses are merged.  If doseIndV = 'all', all doses are merged.  
+If it exists, the dose numbers in `doseIndV` from `planD` are merged into `planC`.  If `doseIndV` = [], no doses are merged.  If `doseIndV`= 'all', all doses are merged.  
 
-If it exists, the dose numbers in doseIndV from planD are merged into planC.  If doseIndV = [], no doses are merged.  If doseIndV ='all' all doses are merged.  
+If it exists, the dose numbers in `doseIndV` from `planD` are merged into `planC`.  If `doseIndV` = [], no doses are merged.  If `doseIndV` ='all' all doses are merged.  
  
 
