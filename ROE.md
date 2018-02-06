@@ -1,7 +1,7 @@
-### Purpose
+## Purpose
 Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR for exploring the clinical impact of scaling dose on Tumor Control Probability (TCP) and Normal Tissue Complication Probability (NTCP) in radiotherapy.
 
-### Architecture
+## Architecture
 * Volumetric dose and structures are read from CERR archives.
 * Protocols and model parameters are defined via [JSON](http://www.json.org/).  
   Sample .json files are available in: _CERR\CERR_core\PlanAnalysis\sampleFilesForROE_
@@ -28,9 +28,9 @@ Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR for exploring the clin
      outcome = functionName(paramS, doseBinsC, volBinsC)
    ```
 
-### Using ROE
+## Using ROE
 
-## Load the dose plan
+### Load dose plan
 
 * [[Load|Viewer#load_plan]] the CERR archive containing pre-defined structures and dose plan.
 <p align = "center">
@@ -48,7 +48,7 @@ planC{indexS.dose}(planNum).prescribedDose = 60;
 planC{indexS.dose}(planNum).numFractions = 30;
 ```
 
-## Define the location of the .json files
+### Define location of .json files
 
 * Specify the path to .json files defining the protocols, models, and criteria in CERROptions.m
 ```matlab   
@@ -69,7 +69,7 @@ optS.ROEModelPath = [samplePath,filesep,'Models'];
 optS.ROECriteriaPath = [samplePath,filesep,'Criteria'];
 ```
 
-## Using ROE
+### Using the interface
 
 * Launch ROE by typing `ROE` into Matlab's Command window.
 
