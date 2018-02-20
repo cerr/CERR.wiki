@@ -2,10 +2,35 @@ CERR can import images and radition therapy objects from various formats like DI
 
 ## Instructions
 
-  + Type 'CERR' into MATLAB's command window to launch the CERR startup screen.
-  + Select the appropriate option (e.g. 'DICOM') under 'Import Study' and click Import.
-  + Choose a directory to scan for DICOM files. Once the scan is complete, select the patient you would like to import to CERR. In case the different objects belonging to the same patient have different Study UIDs, select the "Import All" option to combine all associated data into single patient.
+  + Type 'CERR' into MATLAB's command window to launch the CERR startup screen.  
 
+  + Select the appropriate option (e.g. 'DICOM') under 'Import Study' and click Import.
+
+  <p align="center">
+  <img src ="https://github.com/aditiiyer/wiki-images/blob/master/import-dicom-step1.png">
+  </p>
+
+  + Choose a directory to scan for DICOM files.
+
+  <p align="center">
+  <img src ="https://github.com/aditiiyer/wiki-images/blob/master/import-dicom-step2.png">
+  </p>
+
+
+  + Once the scan is complete, select the patient you would like to import to CERR. Then select 'Import Patient'.
+    In case different objects belonging to the same patient have different Study UIDs, select the "Import All" option to combine and import all associated data for a single patient.
+
+  <p align="center">
+  <img src ="https://github.com/aditiiyer/wiki-images/blob/master/import-dicom-step3.png">
+  </p>
+
+  + Where multiple sequences are available, select 'Yes' to merge into a single sequence or "No" to keep store them separately.
+
+  + When prompted, select the output folder and provide a file name, then click 'Save'. Choose to compress ("Yes") the file if required.
+
+    <p align="center">
+  <img src ="https://github.com/aditiiyer/wiki-images/blob/master/import-dicom-step4.png">
+  </p>
 
 **Support for Multiple series'**
 
