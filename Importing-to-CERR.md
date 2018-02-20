@@ -30,7 +30,9 @@ CERR can import images and radition therapy objects from various formats like DI
 
     <p align="center">
   <img src ="https://github.com/aditiiyer/wiki-images/blob/master/import-dicom-step4.png">
-  </p>
+  </p>  
+
+
 
 **Support for Multiple series'**
 
