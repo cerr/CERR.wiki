@@ -19,6 +19,8 @@ shapeParamS = struct;
 peakValleyParamS = struct;
 ivhParamS = struct;
 
+paramS.firstOrderParamS.offsetForEnergy = 1000; % specify an offset to shift intensities while calculating Energy, totalEnergy and RMS features. This ensures that voxels with the lowest gray values contribute the least to Energy, instead of voxels with gray level intensity closest to 0. (adapted from http://pyradiomics.readthedocs.io/en/latest/_modules/radiomics/firstorder.html). For CT scans, a suitable offset would be the value stored under planC{indexS.scan}(scanNum).scanInfo(1).CTOffset;
+
 shapeParamS.rcsV = [100 100 100]; %stateS.optS.shape_rcsV; %[100, 100, 100];
 paramS.shapeParamS = shapeParamS;
 
