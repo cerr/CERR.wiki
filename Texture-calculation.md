@@ -3,6 +3,10 @@
 
 * [Haralick texture](https://github.com/cerr/CERR/wiki/Haralick-texture-features)
 * [Law's texture](https://github.com/cerr/CERR/wiki/Law's-textures)
-* [First-order statistics](https://github.com/cerr/CERR/wiki/First-order-statistics)
+* [Patch-wise First-order statistics](https://github.com/cerr/CERR/wiki/First-order-statistics)
+* Wavelet filter
+* Sobel filter
+* Gabor filter
+* Laplacian Of Gaussian filter
 
 ## Examples
