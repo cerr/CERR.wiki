@@ -5,7 +5,7 @@ area and volume. Delaunay triangulation (as opposed to the IBSI suggested Marchi
 
 ## The following shape features are supported
 * surfArea:
-* volume:
+* Volume: <a href="https://www.codecogs.com/eqnedit.php?latex=Volume&space;=&space;\displaystyle\sum^{N_{voxels}}_{i=1}{v_i}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Volume&space;=&space;\displaystyle\sum^{N_{voxels}}_{i=1}{v_i}" title="Volume = \displaystyle\sum^{N_{voxels}}_{i=1}{v_i}" /></a>
 * filled Volume:
 * Compactness1:
 * Compactness2:
