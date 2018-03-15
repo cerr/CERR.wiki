@@ -1,5 +1,5 @@
 ## Introduction
-"Global" Radiomics features refers to the type of calculation where the entire region of interest (anaotmical structure) gets reduced to a single feature value. This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels.
+Radiomics features refers to reducing the image within the region of interest (anaotmical structure) to features. This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels. The radiomics features can be calculated for the original or the texture images.
 
 ## Feature definitions
 The features are coded as defined by the [Image Biomarker Standardization Initiative (IBSI)](https://arxiv.org/pdf/1612.07003.pdf).  
