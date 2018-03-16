@@ -48,21 +48,11 @@ where P<sub>25</sub> and P<sub>75</sub> are the  25<sup>th</sup> and 75<sup>th</
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=Coefficient&space;\&space;of&space;\&space;Variation&space;=&space;\frac{\sigma}{\mu}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Coefficient&space;\&space;of&space;\&space;Variation&space;=&space;\frac{\sigma}{\mu}" title="Coefficient \ of \ Variation = \frac{\sigma}{\mu}" /></a>
 
-## Examples
+## Examples function call
 
 1. ROI-based  
 First-order statistics are computed over the entire ROI.
 
 ``` matlab
 featureS.firstOrderS = radiomics_first_order_stats(planC,structNum);
-```
-
-2. Patch-wise within ROI  
-First-order statistics are computed over the neighbourhood of each voxel in the ROI.
-
-``` matlab
-scan3M  = getScanArray(scanNum,planC);                                        %Get scan array
-mask3M  =  getUniformStr(structNum, planC);                                   %Get mask of ROI
-[minr, maxr, minc, maxc, mins, maxs] = compute_boundingbox(x3D);              %Get bounds of ROI
-[patchIntM,patchStatM] = firstOrderStatsByPatch(scan3M,bboxDimV,patchSizeV);  %Compute patch-based statistics
 ```
