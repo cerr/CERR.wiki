@@ -2,7 +2,7 @@
 Radiomics features refers to reducing the image within the region of interest (anaotmical structure) to features. This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels. The radiomics features can be calculated for the original or the [texture](https://github.com/cerr/CERR/wiki/Texture-calculation) images.
 
 ## Feature definitions
-The features are coded as defined by the [Image Biomarker Standardization Initiative (IBSI)](https://arxiv.org/pdf/1612.07003.pdf).  
+The features are coded as defined by the [Image Biomarker Standardization Initiative (IBSI)](https://arxiv.org/pdf/1612.07003.pdf).
 
 ## Types of Global Radiomics features:
 * [First order (intensity)](https://github.com/cerr/CERR/wiki/First-order-statistics)
@@ -22,3 +22,19 @@ The features are coded as defined by the [Image Biomarker Standardization Initia
 * [Obtain scan values within an ROI for the patient cohort](https://github.com/adityaapte/CERR/wiki/example-to-obtain-scan-values-within-an-roi-for-the-patient-cohort): This is an example to obtain the scan values from each and every voxel within the region of interest for the cohort of patients. This can be useful to determine the optimal number of discretization levels required for feature calculation.
 * [Batch calculate Global Radiomics features](https://github.com/adityaapte/CERR/wiki/Example1-batch-calculate-global-radiomics-features-for-the-patient-cohort): This is an example to calculate global radiomics for a cohort of patients. It assumes that the anatomical structure is consistently named across the entire cohort.
 * [Convert the output of calcGlobalRadiomicsFeatures.m to an analyzable matrix](https://github.com/adityaapte/CERR/wiki/Convert-the-output-of-calcGlobalRadiomicsFeatures.m-to-analyzable-matrix-format): The `calcGlobalRadiomicsFeatures.m` wrapper outputs the features as a Matlab structure array. This example shows how to convert this output to a matrix suitable for statistical analysis.
+
+## Radiomics signatures
+Feature calculation used to generate radiomics signatures is provided. For example, the following code provides the features used in [Aerts et al](https://www.nature.com/articles/ncomms5006)'s  radiomics signature:
+```` matlab
+% Structure index
+structNum = 1;
+
+% Access the planC object
+global planC
+
+% Calculate the signature features
+featureS = getNcomms5006Feature(structNum,planC)
+````
+
+## Inter-software tests
+The radiomics test suite tests CERR's radiomics feature calculation with open-source software [ITK](https://itk.org/) and  [pyradiomics](https://github.com/Radiomics/pyradiomics). Tests are provided for scalar features as well as pre-processing filters such as Wavelet and Laplacian Of Gaussian.
