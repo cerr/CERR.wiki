@@ -15,11 +15,31 @@ The following IVH features are supported:
 
 ## Example function call
 ```` matlab
-xForIxV: percentage volume
-xAbsForIxV: absolute volume [cc]
-xForVxV: percent intensity cutoff
-xAbsForVxV: absolute intensity cutoff [HU]
+% Vector of absolute intensity cutoffs. Units are image units (e.g. HU or SUV)
+ivhParamS.xAbsForVxV = -140:10:100; % for CT, 0:2:28; % for PET
 
-ivhFeaturesS = getIvhParams(structNum, scanNum, IVHBinWidth,...
+% Vector of percentage volumes
+ivhParamS.xForIxV = 10:10:90;
+
+% Vector of absolute volumes [cc]
+ivhParamS.xAbsForIxV = 10:20:200;
+
+% Vector of percent intensity cutoff
+ivhParamS.xForVxV = 10:10:90;
+
+% Binwidth for the intensity volume histogram
+IVHBinWidth = 20; % image units (e.g. HU or SUV)
+
+% Structure index
+structNum = 1;
+
+% Scan index
+scanNum = 1;
+
+% Access the planC object if the scan is displayed on the viewer
+global planC
+
+% call the feature calculator
+ivhFeatureS = getIvhParams(structNum, scanNum, IVHBinWidth,...
     xForIxV, xAbsForIxV, xForVxV, xAbsForVxV,planC);
 ````
