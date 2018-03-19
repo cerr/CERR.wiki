@@ -1,32 +1,82 @@
-These features are based on [Haralick](http://ieeexplore.ieee.org/abstract/document/1455597/?reload=true)'s paper.
-## Features supported
-Following Gray Level Cooccurrence Matrix (GLCM) features can be computed
-* Energy
-* Joint Entropy
-* Joint Maximum
-* Joint Average
-* Joint Variance
-* Contrast
-* Inverse Difference Moment 
-* Inverse Difference Moment Normalized
-* Inverse Difference 
-* Inverse Difference Normalized
-* Inverse Variance
-* Dissimilarity (same as Difference Average)
-* Difference Entropy
-* Difference Variance
-* Difference Average
-* Sum Average
-* Sum Variance
-* Sum Entropy
-* Correlation
-* Cluster Tendency
-* Cluster Shade
-* Cluster Prominence
-* Haralick Correlation
-* Auto Correlation
-* First measure of information correlation
-* Second measure of information correlation
+The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003.pdf) section 4.6
+
+## List of available features 
+
+**1. Auto-correlation**
+
+**2. JointAverage**
+
+**3. ClusterProminence**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=f_8&space;=&space;\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_8&space;=&space;\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" title="f_8 = \sum_i \sum_j ((i-\mu)+(j-\mu))^4 p(i,j)" /></a>
+</div>
+
+**4. ClusterShade**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=f_7&space;=&space;\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_7&space;=&space;\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" title="f_7 = \sum_i \sum_j ((i-\mu)+(j-\mu))^3 p(i,j)" /></a>
+</div>
+
+**5. ClusterTendency**
+
+**6. Contrast**
+
+**7. Correlation**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=f_3&space;=&space;\frac{\sum_i&space;\sum_j&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_3&space;=&space;\frac{\sum_i&space;\sum_j&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" title="f_3 = \frac{\sum_i \sum_j (i-\mu)(j-\mu) p(i,j)}{\sigma^2}" /></a>
+</div>
+
+**8. DifferenceAverage** 
+
+**9. DifferenceEntropy**
+
+**10. DifferenceVariance**
+
+**11. Dissimilarity (Difference Average)**
+
+**12. JointEnergy**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" title="f_1 = \sum_i\sum_j \{p(i,j)\}^2" /></a>
+</div>
+
+**13. JointEntropy**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=f_2&space;=&space;-\sum_i&space;\sum_j&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_2&space;=&space;-\sum_i&space;\sum_j&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." title="f_2 = -\sum_i \sum_j p(i,j) \log_2(p(i,j)) \ or \ 0 \ if \ p(i,j)=0." /></a>
+</div>
+
+**14. Inverse difference**
+
+**15. Inverse difference moment **
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=f_5&space;=&space;{\frac{p(i,j)}{1&space;&plus;&space;(i-j)^2}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_4&space;=&space;{\frac{p(i,j)}{1&space;&plus;&space;(i-j)^2}}" title="f_5 = {\frac{p(i,j)}{1 + (i-j)^2}}" /></a>
+</div>
+
+**16. Informal Measure of Correlation (IMC) 1**
+
+**17. Informal Measure of Correlation (IMC) 2**
+
+**18. Inverse Difference Moment Normalized**
+
+**19. Inverse Difference Normalized**
+
+**20. Inverse Variance**
+
+**21. Sum Average**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=f_6&space;=&space;\sum&space;_{i=2}^{2N_g}&space;i&space;p_{x&plus;y}(i)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_6&space;=&space;\sum&space;_{i=2}^{2N_g}&space;i&space;p_{x&plus;y}(i)" title="f_6 = \sum _{i=2}^{2N_g} i p_{x+y}(i)" /></a>
+</div>
+
+**22. Sum Entropy**
+
+**23. Sum Variance**
+
+**24. Haralick Correlation**
+
+**25. Joint Maximum**
+
+**26. Joint Variance**
+
+where <a href="https://www.codecogs.com/eqnedit.php?latex=\mu_t" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu_t" title="\mu_t" /></a> and <a href="https://www.codecogs.com/eqnedit.php?latex=\sigma_t" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma_t" title="\sigma_t" /></a> are the mean and standard deviation of the row (or column, due to symmetry) sums.
+
 
 ## Calculation details
 Let `scan3M` be the scan matrix and `mask3M` be the binary mask for the ROI. In order to quantize the scan matrix, the `imquantize_cerr` function is used as follows:
