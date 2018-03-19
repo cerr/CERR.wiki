@@ -12,7 +12,7 @@ The features are coded as defined by the [Image Biomarker Standardization Initia
 * [Higher order (texture)](https://github.com/cerr/CERR/wiki/Higher-order-radiomics-features)
 
 ## Radiomics signatures
-Feature calculation used to generate radiomics signatures is provided. For example, the following code provides the features used in [Aerts et al](https://www.nature.com/articles/ncomms5006)'s  radiomics signature:
+Feature calculation used to generate radiomics signatures is provided. For example, the following code computes the features used in [Aerts et al](https://www.nature.com/articles/ncomms5006)'s  radiomics signature:
 ```` matlab
 % Structure index
 structNum = 1;
