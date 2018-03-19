@@ -1,5 +1,5 @@
 ## Introduction
-Radiomics features refers to reducing the image within the region of interest (anaotmical structure) to features. This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels. The radiomics features can be calculated for the original or the [texture](https://github.com/cerr/CERR/wiki/Texture-calculation) images.
+Radiomics features refers to reducing the image within the region of interest (anaotmical structure) to features. This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels. The radiomics features can be calculated for the original or the [texture](https://github.com/cerr/CERR/wiki/Texture-calculation) (pre-processed) images.
 
 ## Feature definitions
 The features are coded as defined by the [Image Biomarker Standardization Initiative (IBSI)](https://arxiv.org/pdf/1612.07003.pdf).
