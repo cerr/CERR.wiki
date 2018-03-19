@@ -49,9 +49,6 @@ where P<sub>25</sub> and P<sub>75</sub> are the  25<sup>th</sup> and 75<sup>th</
 
 ## Examples function call
 
-1. ROI-based  
-First-order statistics are computed over the entire ROI.
-
 ``` matlab
 % planC object
 global planC
