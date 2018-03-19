@@ -12,7 +12,7 @@ The features are coded as defined by the [Image Biomarker Standardization Initia
 * [Higher order (texture)](https://github.com/cerr/CERR/wiki/Higher-order-radiomics-features)
 
 ## Wrapper function for feature calculation
-[`calcGlobalRadiomicsFeatures`](CERR/CERR_core/PlanMetrics/heterogenity_metrics/calcGlobalRadiomicsFeatures.m) is the wrapper function for calculating all types of global Radiomics features. It requires the follownig input parameters
+[`calcGlobalRadiomicsFeatures`](https://github.com/cerr/CERR/blob/master/CERR_core/PlanMetrics/heterogenity_metrics/calcGlobalRadiomicsFeatures.m) is the wrapper function for calculating all types of global Radiomics features. It requires the follownig input parameters
   * scanNum: The index of the scan or the texture map (stored as pseudo scan).  
   * structNum: The index of the structure number (as in planC{indexS.structures}).  
   * paramS: [The parameters used for feature calculation](https://github.com/adityaapte/CERR/wiki/Global-radiomics-feature-calculation-parameters). 
