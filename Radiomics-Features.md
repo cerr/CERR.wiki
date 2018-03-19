@@ -11,13 +11,6 @@ The features are coded as defined by the [Image Biomarker Standardization Initia
 * [Intensity Volume Histogram (IVH)](https://github.com/cerr/CERR/wiki/Intensity-volume-histogram-(IVH)-features)
 * [Higher order (texture)](https://github.com/cerr/CERR/wiki/Higher-order-radiomics-features)
 
-   The higher order features can be calculated in 2 and 3 dimensional setting. The 2-d calculation might be preferred if the in-plane resolution differs a lot from the slice thickness. For the 2-d calculation, only 2-d neighborhood and/or directionality is considered; whereas 3-d neighborhood and/or directionality is used for the 3-d calculation of higher order matrices (for example GLCM, RLM, NGTDM etc.). These matrices are then reduced into scalar features. This corresponds to the workflow depicted in figures 2.2 (d) and (e) in the [IBSI](https://arxiv.org/pdf/1612.07003.pdf) document. Note that the Gray Level Co-occurrence Matrix (GLCM) and Gray Level Run Length Matrix (GLRLM) based features can be computed in two ways: (i) computing the scalar feature/s separately for each directional offset and then taking the mean/max/std. etc. (ii) adding contributions from all the directional offsets into a GLCM/GLRLM and then computing the scalar feature/s.
-  * [Gray Level Co-occurrence Matrix (GLCM)](https://github.com/cerr/CERR/wiki/GLCM_global_features)
-  * [Gray Level Run Length Matrix (GLRLM)](https://github.com/cerr/CERR/wiki/GLRLM_global_features)
-  * [Gray Level Size Zone Matrix (GLSZM)](https://github.com/cerr/CERR/wiki/GLSZM_global_features)
-  * [Neighborhood Gray Tone Difference Matrix (NGTDM)](https://github.com/cerr/CERR/wiki/NGTDM_global_features)
-  * [Neighborhood Gray Level Dependence Matrix (NGLDM)](https://github.com/cerr/CERR/wiki/NGLDM_global_features)
-
 ## Wrapper function for feature calculation
 `calcGlobalRadiomicsFeatures` is the wrapper function for calculating all types of global Radiomics features. It requires the follownig input parameters
   * scanNum: The index of the scan or the texture map (stored as pseudo scan).  
