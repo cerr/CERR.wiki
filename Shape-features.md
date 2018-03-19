@@ -71,5 +71,5 @@ zValsV = zValsV(mins:maxs);
 maskBoundingBox3M = mask3M(minr:maxr,minc:maxc,mins:maxs);
 
 % call the shape calculator
-featureS.shapeS = getShapeParams(mask3M, {xValsV, yValsV, zValsV});
+shapeS = getShapeParams(mask3M, {xValsV, yValsV, zValsV});
 ````
