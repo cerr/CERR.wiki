@@ -1,6 +1,9 @@
-# Features based on Neighborhood Gray Level Dependence Matrix (NGLDM)
+The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003.pdf) section 4.11
 
-* Low dependence emphasis (lde)
+## List of available features 
+
+**1. Low dependence emphasis (lde)**
+
 * High dependence emphasis (hde)
 * Low grey level count emphasis (lgce)
 * High grey level count emphasis (hgce)
