@@ -1,10 +1,7 @@
 ## Introduction
 Radiomics features refer to reducing the image within the region of interest (anaotmical structure) to scalar features. This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels. The radiomics features can be calculated for the original or the [texture](https://github.com/cerr/CERR/wiki/Texture-calculation) (pre-processed) images.
 
-## Feature definitions
-The features are coded as defined by the [Image Biomarker Standardization Initiative (IBSI)](https://arxiv.org/pdf/1612.07003.pdf).
-
-## Types of Global Radiomics features:
+## Radiomics features
 * [First order (intensity)](https://github.com/cerr/CERR/wiki/First-order-statistics)
 * [Peak and valley](https://github.com/cerr/CERR/wiki/Peak-and-valley-features)
 * [Shape](https://github.com/cerr/CERR/wiki/Shape-features)
@@ -24,7 +21,7 @@ global planC
 featureS = getNcomms5006Feature(structNum,planC)
 ````
 
-## Inter-software tests
+## Inter-software radiomics test suite
 The [radiomics test suite](https://github.com/adityaapte/CERR/wiki/Radiomics-test-suite) tests CERR's radiomics feature calculation with open-source software [ITK](https://itk.org/) and  [pyradiomics](https://github.com/Radiomics/pyradiomics). Tests are provided for scalar features as well as pre-processing filters such as Wavelet and Laplacian Of Gaussian.
 
 ## Wrapper function for feature calculation
