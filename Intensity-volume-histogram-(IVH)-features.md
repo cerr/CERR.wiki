@@ -16,16 +16,16 @@ The following IVH features are supported:
 ## Example function call
 ```` matlab
 % Vector of absolute intensity cutoffs. Units are image units (e.g. HU or SUV)
-ivhParamS.xAbsForVxV = -140:10:100; % for CT, 0:2:28; % for PET
+xAbsForVxV = -140:10:100; % for CT, 0:2:28; % for PET
 
 % Vector of percentage volumes
-ivhParamS.xForIxV = 10:10:90;
+xForIxV = 10:10:90;
 
 % Vector of absolute volumes [cc]
-ivhParamS.xAbsForIxV = 10:20:200;
+xAbsForIxV = 10:20:200;
 
 % Vector of percent intensity cutoff
-ivhParamS.xForVxV = 10:10:90;
+xForVxV = 10:10:90;
 
 % Binwidth for the intensity volume histogram
 IVHBinWidth = 20; % image units (e.g. HU or SUV)
