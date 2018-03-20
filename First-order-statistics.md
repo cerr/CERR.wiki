@@ -1,4 +1,4 @@
-First order statistics describe the grey-level intensity distribution within the region of interest (ROI). These features have been implemented in accordance with the [IBSI](https://arxiv.org/pdf/1612.07003.pdf) standard (Sec 4.3).   
+First order statistics describe the grey-level intensity distribution within the region of interest (ROI). These features have been implemented in accordance with the [IBSI Sec 4.3](https://arxiv.org/pdf/1612.07003.pdf#section.4.3).   
 
 **Note**: They do not require discretisation. However, intensity-based statistical features are not meaningful if the intensity scale is arbitrary. Hence, normalization of intensities to a standard unit is required for modalities such as MR.
 
