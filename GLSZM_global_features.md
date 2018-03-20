@@ -101,7 +101,7 @@ where
 <br>
 <a href="https://www.codecogs.com/eqnedit.php?latex=N_z" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_z" title="N_z" align="middle"/></a> is the number of zones in the image.
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=\textbf{P}(i,j|\theta)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\textbf{P}(i,j|\theta)" title="\textbf{P}(i,j|\theta)" align="middle"/></a> is the size zone matrix.
+<a href="https://www.codecogs.com/eqnedit.php?latex=\textbf{P}(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\textbf{P}(i,j)" title="\textbf{P}(i,j)" /></a> is the size zone matrix.
 <br>
 <a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" title="p(i,j) = \frac{\textbf{P}(i,j)}{N_z}" align="middle"/></a> is the normalized size zone matrix.
 <br>
