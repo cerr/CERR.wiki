@@ -3,84 +3,98 @@ The feature definitions are available in [IBSI section 4.6](https://arxiv.org/pd
 ## List of available features 
 
 **1. Auto-correlation**
+[Aerts et al, 2014](https://www.nature.com/articles/ncomms5006) is a measure of the magnitude of the fineness and coarseness of texture.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ij\&space;p(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ij\&space;p(i,j)}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ij\ p(i,j)}" /></a>
 </div>
 <br>
 
 **2. JointAverage**
+(Unser, 1986) is the grey level weighted sum of joint probabilities.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{ip(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{ip(i,j)}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} {ip(i,j)}" /></a>
 </div>
 <br>
 
 **3. ClusterProminence**
+measure asymmetry of the GLCM. Higher value indicates more asymmetry whereas a lower value indicates peak of the distribution centered around the mean.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} ((i-\mu)+(j-\mu))^4 p(i,j)" /></a>
 </div>
 <br>
 
 **4. ClusterShade**
+measures skewness of the GLCM matrix and is believed to gauge the perceptual concepts of uniformity. Higher value indicates asymmetry.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} ((i-\mu)+(j-\mu))^3 p(i,j)" /></a>
 </div>
 <br>
 
 **5. ClusterTendency**
+is a measure of groupings of voxels with similar gray-level values.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} ((i-\mu)+(j-\mu))^2 p(i,j)" /></a>
 </div>
 <br>
 
 **6. Contrast**
+is a measure of the local variations presented in an image. This measure of contrast favors contributions from p(i, j) away from the diagonal. It is highly correlated with the difference between the highest and the lowest values of a continuous set of pixels, particularly when the value of the displacement vector is 1.36 If there is a large amount of variation in an image, the contrast will be high.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{(i-j)^2p(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{(i-j)^2p(i,j)}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{(i-j)^2p(i,j)}" /></a>
 </div>
 <br>
 
 **7. Correlation**
+measures the linear dependency of gray levels on those of neighboring pixels or specified points. It indicates local gray-level dependency on the texture image; higher values can be obtained for similar gray-level regions.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\frac{\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" title="\frac{\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} (i-\mu)(j-\mu) p(i,j)}{\sigma^2}" /></a>
 </div>
 <br>
 
 **8. Difference Entropy**
+measures the disorder related to the gray level difference distribution of the image.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g-1}_{k=0}{p_{x-y}(k)\log_2\big(p_{x-y}(k)&plus;\epsilon\big)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g-1}_{k=0}{p_{x-y}(k)\log_2\big(p_{x-y}(k)&plus;\epsilon\big)}" title="\sum^{N_g-1}_{k=0}{p_{x-y}(k)\log_2\big(p_{x-y}(k)+\epsilon\big)}" /></a>
 </div>
 <br>
 
 **9. Dissimilarity (Difference Average)**
+measures the mean of the gray level difference distribution of the image
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g-1}_{k=0}{kp_{x-y}(k)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g-1}_{k=0}{kp_{x-y}(k)}" title="\sum^{N_g-1}_{k=0}{kp_{x-y}(k)}" /></a>
 </div>
 <br>
 
 **10. Difference Variance**
+is a measure of heterogeneity that places higher weights on differing intensity level pairs that deviate more from the mean.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g-1}_{k=0}{(k-{Difference\&space;Average})^2p_{x-y}(k)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g-1}_{k=0}{(k-{Difference\&space;Average})^2p_{x-y}(k)}" title="\sum^{N_g-1}_{k=0}{(k-{Difference\ Average})^2p_{x-y}(k)}" /></a>
 </div>
 <br>
 
 **11. JointEnergy**
+is a measure of homogeneity of an image. A homogeneous scene will contain only a few gray levels, so that GLCM will have a few but relatively high values of p(i, j). Thus, the sum of squares will be high. It is the monotonic gray-level transition; higher values indicate textural uniformity. Therefore, when the image is homogeneous, the Energy feature will have high values.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;\{p(i,j)\}^2" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} \{p(i,j)\}^2" /></a>
 </div>
 <br>
 
 **12. JointEntropy**
+measures the randomness of the image texture (intensity distribution). Entropy is the highest when all the probabilities p(i, j) are equal, and smaller when the entries in p(i, j) are unequal. Therefore, a homogeneous image will result in a lower entropy value, while an inhomogeneous (heterogeneous) region will result in a higher entropy value.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." target="_blank"><img src="https://latex.codecogs.com/gif.latex?-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." title="-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} p(i,j) \log_2(p(i,j)) \ or \ 0 \ if \ p(i,j)=0." /></a>
 </div>
 <br>
 
 **13. Inverse difference**
+is a measure of local homogeneity of an image. Higher value indicates more homogeneous image.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|}&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|}&space;}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ \frac{p(i,j)}{1+|i-j|} }" /></a>
 </div>
 <br>
 
 **14. Inverse difference moment**
+measures the local homogeneity of an image. The incidence of co-occurrence of pixel pairs is enhanced when they are close in gray-scale value and thus increases the IDM value. Because of the weighting factor (1 + (i − j)2)−1, it will get small contributions from inhomogeneous areas i ≠ j. The result is a low IDM value for inhomogeneous images, and a relatively higher value for homogeneous images.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|^2}&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|^2}&space;}" title="\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{ \frac{p(i,j)}{1+|i-j|^2} }" /></a>
 </div>
@@ -89,6 +103,7 @@ The feature definitions are available in [IBSI section 4.6](https://arxiv.org/pd
 **15. Informal Measure of Correlation (IMC) 1**
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\frac{HXY-HXY1}{\max\{HX,HY\}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{HXY-HXY1}{\max\{HX,HY\}}" title="\frac{HXY-HXY1}{\max\{HX,HY\}}" /></a></div>
+<br>
 
 **16. Informal Measure of Correlation (IMC) 2**
 <div style="width:100%;text-align:center;">
@@ -97,12 +112,14 @@ The feature definitions are available in [IBSI section 4.6](https://arxiv.org/pd
 <br>
 
 **17. Inverse Difference Moment Normalized**
+Like Inverse Difference Moment, but the difference between the neighboring intensity values is normalized by the total number of discrete intensity values.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{&space;\frac{p(i,j)}{1&plus;\left(\frac{|i-j|^2}{N_g^2}\right)}&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{&space;\frac{p(i,j)}{1&plus;\left(\frac{|i-j|^2}{N_g^2}\right)}&space;}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} { \frac{p(i,j)}{1+\left(\frac{|i-j|^2}{N_g^2}\right)} }" /></a>
 </div>
 <br>
 
 **18. Inverse Difference Normalized**
+Like Inverse Difference, but the difference between the neighboring intensity values is normalized by the total number of discrete intensity values.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{&space;\frac{p(i,j)}{1&plus;\left(\frac{|i-j|}{N_g}\right)}&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{&space;\frac{p(i,j)}{1&plus;\left(\frac{|i-j|}{N_g}\right)}&space;}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} { \frac{p(i,j)}{1+\left(\frac{|i-j|}{N_g}\right)} }" /></a>
 </div>
@@ -115,18 +132,21 @@ The feature definitions are available in [IBSI section 4.6](https://arxiv.org/pd
 <br>
 
 **20. Sum Average**
+measures the mean of the gray level sum distribution of the image.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{2N_g}_{k=2}{p_{x&plus;y}(k)k}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{2N_g}_{k=2}{p_{x&plus;y}(k)k}" title="\sum^{2N_g}_{k=2}{p_{x+y}(k)k}" /></a>
 </div>
 <br>
 
 **21. Sum Entropy**
+measures the disorder related to the gray level sum distribution of the image.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{2N_g}_{k=2}{p_{x&plus;y}(k)\log_2\big(p_{x&plus;y}(k)&plus;\epsilon\big)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{2N_g}_{k=2}{p_{x&plus;y}(k)\log_2\big(p_{x&plus;y}(k)&plus;\epsilon\big)}" title="\sum^{2N_g}_{k=2}{p_{x+y}(k)\log_2\big(p_{x+y}(k)+\epsilon\big)}" /></a>
 </div>
 <br>
 
 **22. Sum Variance**
+measures the dispersion (with regard to the mean) of the gray level sum distribution of the image
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{2N_g}_{k=2}{(k-SA)^2p_{x&plus;y}(k)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{2N_g}_{k=2}{(k-SA)^2p_{x&plus;y}(k)}" title="\sum^{2N_g}_{k=2}{(k-SA)^2p_{x+y}(k)}" /></a>
 </div>
@@ -145,6 +165,7 @@ The feature definitions are available in [IBSI section 4.6](https://arxiv.org/pd
 <br>
 
 **25. Joint Variance**
+refers to the gray-level variability of the pixel pairs and is a measurement of heterogeneity. Variance increases when the gray-scale values differ from their means. Unlike contrast, variance has no spatial frequency. Although a high variance is suggestive of a high contrast value, the converse relationship does not apply.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex={\sum_i&space;\sum_j&space;(i-\mu)^2p(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?{\sum_i&space;\sum_j&space;(i-\mu)^2p(i,j)}" title="{\sum_i \sum_j (i-\mu)^2p(i,j)}" /></a>
 </div>
