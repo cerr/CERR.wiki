@@ -10,25 +10,25 @@ The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003
 
 **2. JointAverage**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_i\sum_j&space;{ip(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_i\sum_j&space;{ip(i,j)}" title="\sum_i\sum_j {ip(i,j)}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{ip(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{ip(i,j)}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} {ip(i,j)}" /></a>
 </div>
 <br>
 
 **3. ClusterProminence**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" title="\sum_i \sum_j ((i-\mu)+(j-\mu))^4 p(i,j)" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} ((i-\mu)+(j-\mu))^4 p(i,j)" /></a>
 </div>
 <br>
 
 **4. ClusterShade**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" title="\sum_i \sum_j ((i-\mu)+(j-\mu))^3 p(i,j)" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} ((i-\mu)+(j-\mu))^3 p(i,j)" /></a>
 </div>
 <br>
 
 **5. ClusterTendency**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" title="\sum_i \sum_j ((i-\mu)+(j-\mu))^2 p(i,j)" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} ((i-\mu)+(j-\mu))^2 p(i,j)" /></a>
 </div>
 <br>
 
@@ -40,7 +40,7 @@ The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003
 
 **7. Correlation**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=\frac{\sum_i&space;\sum_j&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{\sum_i&space;\sum_j&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" title="\frac{\sum_i \sum_j (i-\mu)(j-\mu) p(i,j)}{\sigma^2}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\frac{\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" title="\frac{\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} (i-\mu)(j-\mu) p(i,j)}{\sigma^2}" /></a>
 </div>
 <br>
 
@@ -64,13 +64,13 @@ The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003
 
 **11. JointEnergy**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_i\sum_j&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_i\sum_j&space;\{p(i,j)\}^2" title="\sum_i\sum_j \{p(i,j)\}^2" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;\{p(i,j)\}^2" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} \{p(i,j)\}^2" /></a>
 </div>
 <br>
 
 **12. JointEntropy**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=-\sum_i&space;\sum_j&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." target="_blank"><img src="https://latex.codecogs.com/gif.latex?-\sum_i&space;\sum_j&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." title="-\sum_i \sum_j p(i,j) \log_2(p(i,j)) \ or \ 0 \ if \ p(i,j)=0." /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." target="_blank"><img src="https://latex.codecogs.com/gif.latex?-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." title="-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} p(i,j) \log_2(p(i,j)) \ or \ 0 \ if \ p(i,j)=0." /></a>
 </div>
 <br>
 
@@ -82,7 +82,7 @@ The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003
 
 **14. Inverse difference moment**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex={\frac{p(i,j)}{1&space;&plus;&space;(i-j)^2}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?{\frac{p(i,j)}{1&space;&plus;&space;(i-j)^2}}" title="{\frac{p(i,j)}{1 + (i-j)^2}}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|^2}&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|^2}&space;}" title="\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{ \frac{p(i,j)}{1+|i-j|^2} }" /></a>
 </div>
 <br>
 
