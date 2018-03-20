@@ -9,28 +9,28 @@ The feature definitions are available in [IBSI section 4.6](https://arxiv.org/pd
 </div>
 <br>
 
-**2. JointAverage**
+**2. Joint Average**
 (Unser, 1986) is the grey level weighted sum of joint probabilities.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{ip(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{ip(i,j)}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} {ip(i,j)}" /></a>
 </div>
 <br>
 
-**3. ClusterProminence**
+**3. Cluster Prominence**
 measure asymmetry of the GLCM. Higher value indicates more asymmetry whereas a lower value indicates peak of the distribution centered around the mean.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} ((i-\mu)+(j-\mu))^4 p(i,j)" /></a>
 </div>
 <br>
 
-**4. ClusterShade**
+**4. Cluster Shade**
 measures skewness of the GLCM matrix and is believed to gauge the perceptual concepts of uniformity. Higher value indicates asymmetry.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} ((i-\mu)+(j-\mu))^3 p(i,j)" /></a>
 </div>
 <br>
 
-**5. ClusterTendency**
+**5. Cluster Tendency**
 is a measure of groupings of voxels with similar gray-level values.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} ((i-\mu)+(j-\mu))^2 p(i,j)" /></a>
@@ -72,28 +72,28 @@ is a measure of heterogeneity that places higher weights on differing intensity 
 </div>
 <br>
 
-**11. JointEnergy**
+**11. Joint Energy**
 is a measure of homogeneity of an image. A homogeneous scene will contain only a few gray levels, so that GLCM will have a few but relatively high values of p(i, j). Thus, the sum of squares will be high. It is the monotonic gray-level transition; higher values indicate textural uniformity. Therefore, when the image is homogeneous, the Energy feature will have high values.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;\{p(i,j)\}^2" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} \{p(i,j)\}^2" /></a>
 </div>
 <br>
 
-**12. JointEntropy**
+**12. Joint Entropy**
 measures the randomness of the image texture (intensity distribution). Entropy is the highest when all the probabilities p(i, j) are equal, and smaller when the entries in p(i, j) are unequal. Therefore, a homogeneous image will result in a lower entropy value, while an inhomogeneous (heterogeneous) region will result in a higher entropy value.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." target="_blank"><img src="https://latex.codecogs.com/gif.latex?-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." title="-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} p(i,j) \log_2(p(i,j)) \ or \ 0 \ if \ p(i,j)=0." /></a>
 </div>
 <br>
 
-**13. Inverse difference**
+**13. Inverse Difference**
 is a measure of local homogeneity of an image. Higher value indicates more homogeneous image.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|}&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|}&space;}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ \frac{p(i,j)}{1+|i-j|} }" /></a>
 </div>
 <br>
 
-**14. Inverse difference moment**
+**14. Inverse Difference Moment**
 measures the local homogeneity of an image. The incidence of co-occurrence of pixel pairs is enhanced when they are close in gray-scale value and thus increases the IDM value. Because of the weighting factor (1 + (i − j)2)−1, it will get small contributions from inhomogeneous areas i ≠ j. The result is a low IDM value for inhomogeneous images, and a relatively higher value for homogeneous images.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|^2}&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|^2}&space;}" title="\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{ \frac{p(i,j)}{1+|i-j|^2} }" /></a>
