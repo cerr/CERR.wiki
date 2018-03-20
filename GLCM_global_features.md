@@ -134,6 +134,7 @@ The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003
 
 **23. Haralick Correlation**
 <div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\frac{\sum_i&space;\sum_j&space;(ij)&space;p(i,j)&space;-&space;\mu^2}{\sigma^2}&space;\\" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{\sum_i&space;\sum_j&space;(ij)&space;p(i,j)&space;-&space;\mu^2}{\sigma^2}&space;\\" title="\frac{\sum_i \sum_j (ij) p(i,j) - \mu^2}{\sigma^2} \\" /></a>
 </div>
 <br>
 
