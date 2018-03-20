@@ -152,19 +152,19 @@ The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003
 where 
 
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=\textbf{P}(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\textbf{P}(i,j)" title="\textbf{P}(i,j)" /></a> is the Co-occurrence matrix.
+<a href="https://www.codecogs.com/eqnedit.php?latex=\textbf{P}(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\textbf{P}(i,j)" title="\textbf{P}(i,j)" align="middle"/></a> is the Co-occurrence matrix.
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{\sum{\textbf{P}(i,j)}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{\sum{\textbf{P}(i,j)}}" title="p(i,j) = \frac{\textbf{P}(i,j)}{\sum{\textbf{P}(i,j)}}" /></a> is the normalized co-occurence matrix.
+<a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{\sum{\textbf{P}(i,j)}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{\sum{\textbf{P}(i,j)}}" title="p(i,j) = \frac{\textbf{P}(i,j)}{\sum{\textbf{P}(i,j)}}" align="middle"/></a> is the normalized co-occurence matrix.
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_g" title="N_g" /></a> is the number of gray levels
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_g" title="N_g" align="middle"/></a> is the number of gray levels
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" title="p_x(i) = \sum^{N_g}_{j=1}{P(i,j)}" /></a> is the marginal row probabilities
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" title="p_x(i) = \sum^{N_g}_{j=1}{P(i,j)}" align="middle"/> </a> is the marginal row probabilities
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=p_y(j)&space;=&space;\sum^{N_g}_{i=1}{P(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_y(j)&space;=&space;\sum^{N_g}_{i=1}{P(i,j)}" title="p_y(j) = \sum^{N_g}_{i=1}{P(i,j)}" /></a> is the marginal column probabilities
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_y(j)&space;=&space;\sum^{N_g}_{i=1}{P(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_y(j)&space;=&space;\sum^{N_g}_{i=1}{P(i,j)}" title="p_y(j) = \sum^{N_g}_{i=1}{P(i,j)}" align="middle"/></a> is the marginal column probabilities
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=\mu&space;=&space;\mu_x&space;=&space;\mu_y&space;=&space;\displaystyle\sum^{N_g}_{i=1}{p_x(i)i}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu&space;=&space;\mu_x&space;=&space;\mu_y&space;=&space;\displaystyle\sum^{N_g}_{i=1}{p_x(i)i}" title="\mu = \mu_x = \mu_y = \displaystyle\sum^{N_g}_{i=1}{p_x(i)i}" /></a> is the mean gray level intensity  of <a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" title="p_x(i) = \sum^{N_g}_{j=1}{P(i,j)}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\mu&space;=&space;\mu_x&space;=&space;\mu_y&space;=&space;\displaystyle\sum^{N_g}_{i=1}{p_x(i)i}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu&space;=&space;\mu_x&space;=&space;\mu_y&space;=&space;\displaystyle\sum^{N_g}_{i=1}{p_x(i)i}" title="\mu = \mu_x = \mu_y = \displaystyle\sum^{N_g}_{i=1}{p_x(i)i}" align="middle"/></a> is the mean gray level intensity  of <a href="https://www.codecogs.com/eqnedit.php?latex=p_x" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x" title="p_x" align="middle"/></a>
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=\sigma&space;=&space;\sigma_x&space;=&space;\sigma_y" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma&space;=&space;\sigma_x&space;=&space;\sigma_y" title="\sigma = \sigma_x = \sigma_y" /></a> is the standard deviation of <a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" title="p_x(i) = \sum^{N_g}_{j=1}{P(i,j)}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sigma&space;=&space;\sigma_x&space;=&space;\sigma_y" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma&space;=&space;\sigma_x&space;=&space;\sigma_y" title="\sigma = \sigma_x = \sigma_y" align="middle"/></a> is the standard deviation of <a href="https://www.codecogs.com/eqnedit.php?latex=p_x" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x" title="p_x" align="middle"/></a>
 <br>
 <a href="https://www.codecogs.com/eqnedit.php?latex=p_{x&plus;y}(k)&space;=&space;\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)},\text{&space;where&space;}i&plus;j=k,\text{&space;and&space;}k=2,3,\dots,2N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_{x&plus;y}(k)&space;=&space;\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)},\text{&space;where&space;}i&plus;j=k,\text{&space;and&space;}k=2,3,\dots,2N_g" title="p_{x+y}(k) = \sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)},\text{ where }i+j=k,\text{ and }k=2,3,\dots,2N_g" /></a>
 <br>
@@ -180,9 +180,6 @@ where
 <br>
 <a href="https://www.codecogs.com/eqnedit.php?latex=HXY2&space;=&space;-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p_x(i)p_y(j)\log_2\big(p_x(i)p_y(j)&plus;\epsilon\big)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?HXY2&space;=&space;-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p_x(i)p_y(j)\log_2\big(p_x(i)p_y(j)&plus;\epsilon\big)}" title="HXY2 = -\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p_x(i)p_y(j)\log_2\big(p_x(i)p_y(j)+\epsilon\big)}" /></a>
 <br>
-
-where <a href="https://www.codecogs.com/eqnedit.php?latex=\mu_t" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu_t" title="\mu_t" /></a> and <a href="https://www.codecogs.com/eqnedit.php?latex=\sigma_t" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma_t" title="\sigma_t" /></a> are the mean and standard deviation of the row (or column, due to symmetry) sums.
-
 
 ## Calculation details
 Let `scan3M` be the scan matrix and `mask3M` be the binary mask for the ROI. In order to quantize the scan matrix, the `imquantize_cerr` function is used as follows:
