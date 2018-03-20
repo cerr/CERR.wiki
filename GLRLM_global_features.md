@@ -102,7 +102,7 @@ where
 <br>
 <a href="https://www.codecogs.com/eqnedit.php?latex=N_z" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_z" title="N_z" align="middle"/></a> is the number of runs in the image in a particular direction.
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=\textbf{P}(i,j|\theta)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\textbf{P}(i,j|\theta)" title="\textbf{P}(i,j|\theta)" align="middle"/></a> is the run length matrix for a particular direction.
+<a href="https://www.codecogs.com/eqnedit.php?latex=\textbf{P}(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\textbf{P}(i,j)" title="\textbf{P}(i,j)" /></a> is the run length matrix for a particular direction.
 <br>
 <a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" title="p(i,j) = \frac{\textbf{P}(i,j)}{N_z}" align="middle"/></a> is the normalized run length matrix for a particular direction.
 <br>
