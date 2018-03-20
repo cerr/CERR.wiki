@@ -106,4 +106,5 @@ where
 <br>
 <a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" title="p(i,j) = \frac{\textbf{P}(i,j)}{N_z}" align="middle"/></a> is the normalized run length matrix for a particular direction.
 <br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\mu&space;=&space;\sum^{N_g}_{i=1}\sum^{N_r}_{j=1}{i\&space;p(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu&space;=&space;\sum^{N_g}_{i=1}\sum^{N_r}_{j=1}{i\&space;p(i,j)}" title="\mu = \sum^{N_g}_{i=1}\sum^{N_r}_{j=1}{i\ p(i,j)}" align="middle"/></a>
 <br>
