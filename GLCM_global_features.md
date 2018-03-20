@@ -3,77 +3,183 @@ The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003
 ## List of available features 
 
 **1. Auto-correlation**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ij\&space;p(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ij\&space;p(i,j)}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ij\ p(i,j)}" /></a>
+</div>
+<br>
 
 **2. JointAverage**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_i\sum_j&space;{ip(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_i\sum_j&space;{ip(i,j)}" title="\sum_i\sum_j {ip(i,j)}" /></a>
+</div>
+<br>
 
 **3. ClusterProminence**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=f_8&space;=&space;\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_8&space;=&space;\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" title="f_8 = \sum_i \sum_j ((i-\mu)+(j-\mu))^4 p(i,j)" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^4&space;p(i,j)" title="\sum_i \sum_j ((i-\mu)+(j-\mu))^4 p(i,j)" /></a>
 </div>
+<br>
 
 **4. ClusterShade**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=f_7&space;=&space;\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_7&space;=&space;\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" title="f_7 = \sum_i \sum_j ((i-\mu)+(j-\mu))^3 p(i,j)" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^3&space;p(i,j)" title="\sum_i \sum_j ((i-\mu)+(j-\mu))^3 p(i,j)" /></a>
 </div>
+<br>
 
 **5. ClusterTendency**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_i&space;\sum_j&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" title="\sum_i \sum_j ((i-\mu)+(j-\mu))^2 p(i,j)" /></a>
+</div>
+<br>
 
 **6. Contrast**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{(i-j)^2p(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{(i-j)^2p(i,j)}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{(i-j)^2p(i,j)}" /></a>
+</div>
+<br>
 
 **7. Correlation**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=f_3&space;=&space;\frac{\sum_i&space;\sum_j&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_3&space;=&space;\frac{\sum_i&space;\sum_j&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" title="f_3 = \frac{\sum_i \sum_j (i-\mu)(j-\mu) p(i,j)}{\sigma^2}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\frac{\sum_i&space;\sum_j&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{\sum_i&space;\sum_j&space;(i-\mu)(j-\mu)&space;p(i,j)}{\sigma^2}" title="\frac{\sum_i \sum_j (i-\mu)(j-\mu) p(i,j)}{\sigma^2}" /></a>
 </div>
+<br>
 
-**8. DifferenceAverage** 
-
-**9. DifferenceEntropy**
-
-**10. DifferenceVariance**
-
-**11. Dissimilarity (Difference Average)**
-
-**12. JointEnergy**
+**8. Difference Entropy**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_1&space;=&space;\sum_i\sum_j&space;\{p(i,j)\}^2" title="f_1 = \sum_i\sum_j \{p(i,j)\}^2" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g-1}_{k=0}{p_{x-y}(k)\log_2\big(p_{x-y}(k)&plus;\epsilon\big)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g-1}_{k=0}{p_{x-y}(k)\log_2\big(p_{x-y}(k)&plus;\epsilon\big)}" title="\sum^{N_g-1}_{k=0}{p_{x-y}(k)\log_2\big(p_{x-y}(k)+\epsilon\big)}" /></a>
 </div>
+<br>
 
-**13. JointEntropy**
+**9. Dissimilarity (Difference Average)**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=f_2&space;=&space;-\sum_i&space;\sum_j&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_2&space;=&space;-\sum_i&space;\sum_j&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." title="f_2 = -\sum_i \sum_j p(i,j) \log_2(p(i,j)) \ or \ 0 \ if \ p(i,j)=0." /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g-1}_{k=0}{kp_{x-y}(k)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g-1}_{k=0}{kp_{x-y}(k)}" title="\sum^{N_g-1}_{k=0}{kp_{x-y}(k)}" /></a>
 </div>
+<br>
 
-**14. Inverse difference**
-
-**15. Inverse difference moment **
+**10. Difference Variance**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=f_5&space;=&space;{\frac{p(i,j)}{1&space;&plus;&space;(i-j)^2}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_4&space;=&space;{\frac{p(i,j)}{1&space;&plus;&space;(i-j)^2}}" title="f_5 = {\frac{p(i,j)}{1 + (i-j)^2}}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g-1}_{k=0}{(k-{Difference\&space;Average})^2p_{x-y}(k)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g-1}_{k=0}{(k-{Difference\&space;Average})^2p_{x-y}(k)}" title="\sum^{N_g-1}_{k=0}{(k-{Difference\ Average})^2p_{x-y}(k)}" /></a>
 </div>
+<br>
 
-**16. Informal Measure of Correlation (IMC) 1**
-
-**17. Informal Measure of Correlation (IMC) 2**
-
-**18. Inverse Difference Moment Normalized**
-
-**19. Inverse Difference Normalized**
-
-**20. Inverse Variance**
-
-**21. Sum Average**
+**11. JointEnergy**
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=f_6&space;=&space;\sum&space;_{i=2}^{2N_g}&space;i&space;p_{x&plus;y}(i)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f_6&space;=&space;\sum&space;_{i=2}^{2N_g}&space;i&space;p_{x&plus;y}(i)" title="f_6 = \sum _{i=2}^{2N_g} i p_{x+y}(i)" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum_i\sum_j&space;\{p(i,j)\}^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum_i\sum_j&space;\{p(i,j)\}^2" title="\sum_i\sum_j \{p(i,j)\}^2" /></a>
 </div>
+<br>
 
-**22. Sum Entropy**
+**12. JointEntropy**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=-\sum_i&space;\sum_j&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." target="_blank"><img src="https://latex.codecogs.com/gif.latex?-\sum_i&space;\sum_j&space;p(i,j)&space;\log_2(p(i,j))&space;\&space;or&space;\&space;0&space;\&space;if&space;\&space;p(i,j)=0." title="-\sum_i \sum_j p(i,j) \log_2(p(i,j)) \ or \ 0 \ if \ p(i,j)=0." /></a>
+</div>
+<br>
 
-**23. Sum Variance**
+**13. Inverse difference**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|}&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|}&space;}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ \frac{p(i,j)}{1+|i-j|} }" /></a>
+</div>
+<br>
 
-**24. Haralick Correlation**
+**14. Inverse difference moment**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex={\frac{p(i,j)}{1&space;&plus;&space;(i-j)^2}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?{\frac{p(i,j)}{1&space;&plus;&space;(i-j)^2}}" title="{\frac{p(i,j)}{1 + (i-j)^2}}" /></a>
+</div>
+<br>
 
-**25. Joint Maximum**
+**15. Informal Measure of Correlation (IMC) 1**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\frac{HXY-HXY1}{\max\{HX,HY\}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{HXY-HXY1}{\max\{HX,HY\}}" title="\frac{HXY-HXY1}{\max\{HX,HY\}}" /></a></div>
 
-**26. Joint Variance**
+**16. Informal Measure of Correlation (IMC) 2**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sqrt{1-e^{-2(HXY2-HXY)}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sqrt{1-e^{-2(HXY2-HXY)}}" title="\sqrt{1-e^{-2(HXY2-HXY)}}" /></a>
+</div>
+<br>
+
+**17. Inverse Difference Moment Normalized**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{&space;\frac{p(i,j)}{1&plus;\left(\frac{|i-j|^2}{N_g^2}\right)}&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{&space;\frac{p(i,j)}{1&plus;\left(\frac{|i-j|^2}{N_g^2}\right)}&space;}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} { \frac{p(i,j)}{1+\left(\frac{|i-j|^2}{N_g^2}\right)} }" /></a>
+</div>
+<br>
+
+**18. Inverse Difference Normalized**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{&space;\frac{p(i,j)}{1&plus;\left(\frac{|i-j|}{N_g}\right)}&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;{&space;\frac{p(i,j)}{1&plus;\left(\frac{|i-j|}{N_g}\right)}&space;}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} { \frac{p(i,j)}{1+\left(\frac{|i-j|}{N_g}\right)} }" /></a>
+</div>
+<br>
+
+**19. Inverse Variance**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{\frac{p(i,j)}{|i-j|^2}},&space;i&space;\neq&space;j" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{\frac{p(i,j)}{|i-j|^2}},&space;i&space;\neq&space;j" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{\frac{p(i,j)}{|i-j|^2}}, i \neq j" /></a>
+</div>
+<br>
+
+**20. Sum Average**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{2N_g}_{k=2}{p_{x&plus;y}(k)k}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{2N_g}_{k=2}{p_{x&plus;y}(k)k}" title="\sum^{2N_g}_{k=2}{p_{x+y}(k)k}" /></a>
+</div>
+<br>
+
+**21. Sum Entropy**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{2N_g}_{k=2}{p_{x&plus;y}(k)\log_2\big(p_{x&plus;y}(k)&plus;\epsilon\big)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{2N_g}_{k=2}{p_{x&plus;y}(k)\log_2\big(p_{x&plus;y}(k)&plus;\epsilon\big)}" title="\sum^{2N_g}_{k=2}{p_{x+y}(k)\log_2\big(p_{x+y}(k)+\epsilon\big)}" /></a>
+</div>
+<br>
+
+**22. Sum Variance**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{2N_g}_{k=2}{(k-SA)^2p_{x&plus;y}(k)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{2N_g}_{k=2}{(k-SA)^2p_{x&plus;y}(k)}" title="\sum^{2N_g}_{k=2}{(k-SA)^2p_{x+y}(k)}" /></a>
+</div>
+<br>
+
+**23. Haralick Correlation**
+<div style="width:100%;text-align:center;">
+</div>
+<br>
+
+**24. Joint Maximum**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex=max(p(i,j))" target="_blank"><img src="https://latex.codecogs.com/gif.latex?max(p(i,j))" title="max(p(i,j))" /></a>
+</div>
+<br>
+
+**25. Joint Variance**
+<div style="width:100%;text-align:center;">
+<a href="https://www.codecogs.com/eqnedit.php?latex={\sum_i&space;\sum_j&space;(i-\mu)^2p(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?{\sum_i&space;\sum_j&space;(i-\mu)^2p(i,j)}" title="{\sum_i \sum_j (i-\mu)^2p(i,j)}" /></a>
+</div>
+<br>
+
+where 
+
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\textbf{P}(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\textbf{P}(i,j)" title="\textbf{P}(i,j)" /></a> is the Co-occurrence matrix.
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{\sum{\textbf{P}(i,j)}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{\sum{\textbf{P}(i,j)}}" title="p(i,j) = \frac{\textbf{P}(i,j)}{\sum{\textbf{P}(i,j)}}" /></a> is the normalized co-occurence matrix.
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_g" title="N_g" /></a> is the number of gray levels
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" title="p_x(i) = \sum^{N_g}_{j=1}{P(i,j)}" /></a> is the marginal row probabilities
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_y(j)&space;=&space;\sum^{N_g}_{i=1}{P(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_y(j)&space;=&space;\sum^{N_g}_{i=1}{P(i,j)}" title="p_y(j) = \sum^{N_g}_{i=1}{P(i,j)}" /></a> is the marginal column probabilities
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\mu&space;=&space;\mu_x&space;=&space;\mu_y&space;=&space;\displaystyle\sum^{N_g}_{i=1}{p_x(i)i}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu&space;=&space;\mu_x&space;=&space;\mu_y&space;=&space;\displaystyle\sum^{N_g}_{i=1}{p_x(i)i}" title="\mu = \mu_x = \mu_y = \displaystyle\sum^{N_g}_{i=1}{p_x(i)i}" /></a> is the mean gray level intensity  of <a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" title="p_x(i) = \sum^{N_g}_{j=1}{P(i,j)}" /></a>
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sigma&space;=&space;\sigma_x&space;=&space;\sigma_y" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma&space;=&space;\sigma_x&space;=&space;\sigma_y" title="\sigma = \sigma_x = \sigma_y" /></a> is the standard deviation of <a href="https://www.codecogs.com/eqnedit.php?latex=p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_x(i)&space;=&space;\sum^{N_g}_{j=1}{P(i,j)}" title="p_x(i) = \sum^{N_g}_{j=1}{P(i,j)}" /></a>
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_{x&plus;y}(k)&space;=&space;\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)},\text{&space;where&space;}i&plus;j=k,\text{&space;and&space;}k=2,3,\dots,2N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_{x&plus;y}(k)&space;=&space;\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)},\text{&space;where&space;}i&plus;j=k,\text{&space;and&space;}k=2,3,\dots,2N_g" title="p_{x+y}(k) = \sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)},\text{ where }i+j=k,\text{ and }k=2,3,\dots,2N_g" /></a>
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_{x-y}(k)&space;=&space;\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)},\text{&space;where&space;}|i-j|=k,\text{&space;and&space;}k=0,1,\dots,N_g-1" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_{x-y}(k)&space;=&space;\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)},\text{&space;where&space;}|i-j|=k,\text{&space;and&space;}k=0,1,\dots,N_g-1" title="p_{x-y}(k) = \sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)},\text{ where }|i-j|=k,\text{ and }k=0,1,\dots,N_g-1" /></a>
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=HX&space;=&space;-\sum^{N_g}_{i=1}{p_x(i)\log_2\big(p_x(i)&plus;\epsilon\big)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?HX&space;=&space;-\sum^{N_g}_{i=1}{p_x(i)\log_2\big(p_x(i)&plus;\epsilon\big)}" title="HX = -\sum^{N_g}_{i=1}{p_x(i)\log_2\big(p_x(i)+\epsilon\big)}" /></a>
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=HY&space;=&space;-\sum^{N_g}_{j=1}{p_y(j)\log_2\big(p_y(j)&plus;\epsilon\big)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?HY&space;=&space;-\sum^{N_g}_{j=1}{p_y(j)\log_2\big(p_y(j)&plus;\epsilon\big)}" title="HY = -\sum^{N_g}_{j=1}{p_y(j)\log_2\big(p_y(j)+\epsilon\big)}" /></a>
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=HXY&space;=&space;-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)\log_2\big(p(i,j)&plus;\epsilon\big)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?HXY&space;=&space;-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)\log_2\big(p(i,j)&plus;\epsilon\big)}" title="HXY = -\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)\log_2\big(p(i,j)+\epsilon\big)}" /></a>
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=HXY1&space;=&space;-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)\log_2\big(p_x(i)p_y(j)&plus;\epsilon\big)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?HXY1&space;=&space;-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)\log_2\big(p_x(i)p_y(j)&plus;\epsilon\big)}" title="HXY1 = -\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p(i,j)\log_2\big(p_x(i)p_y(j)+\epsilon\big)}" /></a>
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=HXY2&space;=&space;-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p_x(i)p_y(j)\log_2\big(p_x(i)p_y(j)&plus;\epsilon\big)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?HXY2&space;=&space;-\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p_x(i)p_y(j)\log_2\big(p_x(i)p_y(j)&plus;\epsilon\big)}" title="HXY2 = -\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{p_x(i)p_y(j)\log_2\big(p_x(i)p_y(j)+\epsilon\big)}" /></a>
+<br>
 
 where <a href="https://www.codecogs.com/eqnedit.php?latex=\mu_t" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu_t" title="\mu_t" /></a> and <a href="https://www.codecogs.com/eqnedit.php?latex=\sigma_t" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma_t" title="\sigma_t" /></a> are the mean and standard deviation of the row (or column, due to symmetry) sums.
 
