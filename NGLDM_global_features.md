@@ -103,3 +103,15 @@ The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003
 <a href="https://www.codecogs.com/eqnedit.php?latex=-\displaystyle\sum^{N_g}_{i=1}\sum^{N_d}_{j=1}{p(i,j)^2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?-\displaystyle\sum^{N_g}_{i=1}\sum^{N_d}_{j=1}{p(i,j)^2}" title="-\displaystyle\sum^{N_g}_{i=1}\sum^{N_d}_{j=1}{p(i,j)^2}" /></a>
 </div>
 <br>
+
+where
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_g" title="N_g" align="middle"/></a> is the total number of gray levels in the image.
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_d" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_d" title="N_d" align="middle"/></a> is the number of dependency sizes in the image.
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_z" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_z" title="N_z" align="middle"/></a> is the number of dependency zones in the image.
+<br>
+<a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" title="p(i,j) = \frac{\textbf{P}(i,j)}{N_z}" align="middle"/></a> is the normalized dependence matrix.
+
+
