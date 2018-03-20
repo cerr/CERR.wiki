@@ -3,32 +3,37 @@ The feature definitions are available in [IBSI section 4.10](https://arxiv.org/p
 ## List of available features 
 
 **1. Coarseness**
+is an inverse measure of the level of the spatial rate of change in intensity (Amadasun and King, 1989). A higher value indicates a lower spatial change rate and a locally more uniform texture.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\frac{1}{\sum^{N_g}_{i=1}{p_{i}s_{i}}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{1}{\sum^{N_g}_{i=1}{p_{i}s_{i}}}" title="\frac{1}{\sum^{N_g}_{i=1}{p_{i}s_{i}}}" /></a>
 </div>
 <br>
 
 **2. Contrast**
+depends on the dynamic range of the grey levels as well as the spatial frequency of intensity changes (Amadasun and King, 1989). Higher value indicates large changes between voxels and their neighborhood.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\small&space;\left(\frac{1}{N_{g,p}(N_{g,p}-1)}\displaystyle\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{p_{i}p_{j}(i-j)^2}\right)&space;\left(\frac{1}{N_{v,p}}\displaystyle\sum^{N_g}_{i=1}{s_i}\right)\text{,&space;where&space;}p_i&space;\neq&space;0,&space;p_j&space;\neq&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\small&space;\left(\frac{1}{N_{g,p}(N_{g,p}-1)}\displaystyle\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{p_{i}p_{j}(i-j)^2}\right)&space;\left(\frac{1}{N_{v,p}}\displaystyle\sum^{N_g}_{i=1}{s_i}\right)\text{,&space;where&space;}p_i&space;\neq&space;0,&space;p_j&space;\neq&space;0" title="\small \left(\frac{1}{N_{g,p}(N_{g,p}-1)}\displaystyle\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{p_{i}p_{j}(i-j)^2}\right) \left(\frac{1}{N_{v,p}}\displaystyle\sum^{N_g}_{i=1}{s_i}\right)\text{, where }p_i \neq 0, p_j \neq 0" /></a>
 </div>
 <br>
 
 **3. Busyness**
+measures changes in grey levels between neighboring voxels. A higher value indicates rapid changes of intensity between pixels and its neighborhood.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\frac{\sum^{N_g}_{i&space;=&space;1}{p_{i}s_{i}}}{\sum^{N_g}_{i&space;=&space;1}\sum^{N_g}_{j&space;=&space;1}{|ip_i&space;-&space;jp_j|}}\text{,&space;where&space;}p_i&space;\neq&space;0,&space;p_j&space;\neq&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{\sum^{N_g}_{i&space;=&space;1}{p_{i}s_{i}}}{\sum^{N_g}_{i&space;=&space;1}\sum^{N_g}_{j&space;=&space;1}{|ip_i&space;-&space;jp_j|}}\text{,&space;where&space;}p_i&space;\neq&space;0,&space;p_j&space;\neq&space;0" title="\frac{\sum^{N_g}_{i = 1}{p_{i}s_{i}}}{\sum^{N_g}_{i = 1}\sum^{N_g}_{j = 1}{|ip_i - jp_j|}}\text{, where }p_i \neq 0, p_j \neq 0" /></a>
 </div>
 <br>
 
 **4. Complexity**
+measures non-uniformity and rapid changes in grey levels. A higher value indicates non-uniform and rapid changes in grey levels.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\frac{1}{N_{v,p}}\displaystyle\sum^{N_g}_{i&space;=&space;1}\displaystyle\sum^{N_g}_{j&space;=&space;1}{|i&space;-&space;j|&space;\frac{p_{i}s_{i}&space;&plus;&space;p_{j}s_{j}}{p_i&space;&plus;&space;p_j}}\text{,&space;where&space;}p_i&space;\neq&space;0,&space;p_j&space;\neq&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{1}{N_{v,p}}\displaystyle\sum^{N_g}_{i&space;=&space;1}\displaystyle\sum^{N_g}_{j&space;=&space;1}{|i&space;-&space;j|&space;\frac{p_{i}s_{i}&space;&plus;&space;p_{j}s_{j}}{p_i&space;&plus;&space;p_j}}\text{,&space;where&space;}p_i&space;\neq&space;0,&space;p_j&space;\neq&space;0" title="\frac{1}{N_{v,p}}\displaystyle\sum^{N_g}_{i = 1}\displaystyle\sum^{N_g}_{j = 1}{|i - j| \frac{p_{i}s_{i} + p_{j}s_{j}}{p_i + p_j}}\text{, where }p_i \neq 0, p_j \neq 0" /></a>
 </div>
 <br>
 
 **5. Strength**
+[Aetrs et al 2014] measures the primitives in an image. Its value is high when the primitives are easily defined and visible, i.e. an image with slow change in intensity but more large coarse differences in gray level intensities.
 <div style="width:100%;text-align:center;">
-<a href="https://www.codecogs.com/eqnedit.php?latex=\frac{1}{N_{v,p}}\displaystyle\sum^{N_g}_{i&space;=&space;1}\displaystyle\sum^{N_g}_{j&space;=&space;1}{|i&space;-&space;j|\frac{p_{i}s_{i}&space;&plus;&space;p_{j}s_{j}}{p_i&space;&plus;&space;p_j}}\text{,&space;where&space;}p_i&space;\neq&space;0,&space;p_j&space;\neq&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{1}{N_{v,p}}\displaystyle\sum^{N_g}_{i&space;=&space;1}\displaystyle\sum^{N_g}_{j&space;=&space;1}{|i&space;-&space;j|\frac{p_{i}s_{i}&space;&plus;&space;p_{j}s_{j}}{p_i&space;&plus;&space;p_j}}\text{,&space;where&space;}p_i&space;\neq&space;0,&space;p_j&space;\neq&space;0" title="\frac{1}{N_{v,p}}\displaystyle\sum^{N_g}_{i = 1}\displaystyle\sum^{N_g}_{j = 1}{|i - j|\frac{p_{i}s_{i} + p_{j}s_{j}}{p_i + p_j}}\text{, where }p_i \neq 0, p_j \neq 0" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\frac{\sum^{N_g}_{i&space;=&space;1}\sum^{N_g}_{j&space;=&space;1}{(p_i&space;&plus;&space;p_j)(i-j)^2}}{\sum^{N_g}_{i&space;=&space;1}{s_i}}\text{,&space;where&space;}p_i&space;\neq&space;0,&space;p_j&space;\neq&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{\sum^{N_g}_{i&space;=&space;1}\sum^{N_g}_{j&space;=&space;1}{(p_i&space;&plus;&space;p_j)(i-j)^2}}{\sum^{N_g}_{i&space;=&space;1}{s_i}}\text{,&space;where&space;}p_i&space;\neq&space;0,&space;p_j&space;\neq&space;0" title="\frac{\sum^{N_g}_{i = 1}\sum^{N_g}_{j = 1}{(p_i + p_j)(i-j)^2}}{\sum^{N_g}_{i = 1}{s_i}}\text{, where }p_i \neq 0, p_j \neq 0" /></a>
 </div>
 <br>
 
