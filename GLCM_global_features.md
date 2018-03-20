@@ -3,7 +3,7 @@ The feature definitions are available in [IBSI section 4.6](https://arxiv.org/pd
 ## List of available features 
 
 **1. Auto-correlation**
-[Aerts et al, 2014](https://www.nature.com/articles/ncomms5006) is a measure of the magnitude of the fineness and coarseness of texture.
+([Aerts et al, 2014](https://www.nature.com/articles/ncomms5006)) is a measure of the magnitude of the fineness and coarseness of texture.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ij\&space;p(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ij\&space;p(i,j)}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{ij\ p(i,j)}" /></a>
 </div>
