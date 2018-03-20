@@ -34,17 +34,17 @@ The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003
 
 where
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=n_i" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n_i" title="n_i" /></a> is the number of voxels with gray level i.
+<a href="https://www.codecogs.com/eqnedit.php?latex=n_i" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n_i" title="n_i" align="middle"/></a> is the number of voxels with gray level i.
 <br>
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=N_{v,p}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_{v,p}" title="N_{v,p}" /></a> is the number of voxels with a valid region; at least 1 neighbor.
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_{v,p}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_{v,p}" title="N_{v,p}" align="middle"/></a> is the number of voxels with a valid region; at least 1 neighbor.
 <br>
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=p_i" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_i" title="p_i" /></a> is the the gray level probability.
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_i" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_i" title="p_i" align="middle"/></a> is the the gray level probability.
 <br>
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=s_i&space;=&space;\left\{&space;{\begin{array}&space;{rcl}&space;\sum^{n_i}{|i-\bar{A}_i|}&space;&&space;\mbox{for}&space;&&space;n_i&space;\neq&space;0&space;\\&space;0&space;&&space;\mbox{for}&space;&&space;n_i&space;=&space;0&space;\end{array}}\right." target="_blank"><img src="https://latex.codecogs.com/gif.latex?s_i&space;=&space;\left\{&space;{\begin{array}&space;{rcl}&space;\sum^{n_i}{|i-\bar{A}_i|}&space;&&space;\mbox{for}&space;&&space;n_i&space;\neq&space;0&space;\\&space;0&space;&&space;\mbox{for}&space;&&space;n_i&space;=&space;0&space;\end{array}}\right." title="s_i = \left\{ {\begin{array} {rcl} \sum^{n_i}{|i-\bar{A}_i|} & \mbox{for} & n_i \neq 0 \\ 0 & \mbox{for} & n_i = 0 \end{array}}\right." /></a> is the sum of absolute differences for gray level i.
+<a href="https://www.codecogs.com/eqnedit.php?latex=s_i&space;=&space;\left\{&space;{\begin{array}&space;{rcl}&space;\sum^{n_i}{|i-\bar{A}_i|}&space;&&space;\mbox{for}&space;&&space;n_i&space;\neq&space;0&space;\\&space;0&space;&&space;\mbox{for}&space;&&space;n_i&space;=&space;0&space;\end{array}}\right." target="_blank"><img src="https://latex.codecogs.com/gif.latex?s_i&space;=&space;\left\{&space;{\begin{array}&space;{rcl}&space;\sum^{n_i}{|i-\bar{A}_i|}&space;&&space;\mbox{for}&space;&&space;n_i&space;\neq&space;0&space;\\&space;0&space;&&space;\mbox{for}&space;&&space;n_i&space;=&space;0&space;\end{array}}\right." title="s_i = \left\{ {\begin{array} {rcl} \sum^{n_i}{|i-\bar{A}_i|} & \mbox{for} & n_i \neq 0 \\ 0 & \mbox{for} & n_i = 0 \end{array}}\right." align="middle"/></a> is the sum of absolute differences for gray level i.
 <br>
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=N_{g,p}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_{g,p}" title="N_{g,p}" /></a> is the number of gray levels where <a href="https://www.codecogs.com/eqnedit.php?latex=p_i&space;\neq&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_i&space;\neq&space;0" title="p_i \neq 0" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_{g,p}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_{g,p}" title="N_{g,p}" align="middle"/></a> is the number of gray levels where <a href="https://www.codecogs.com/eqnedit.php?latex=p_i&space;\neq&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_i&space;\neq&space;0" title="p_i \neq 0" /></a>
 
