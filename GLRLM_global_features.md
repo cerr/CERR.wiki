@@ -94,16 +94,16 @@ The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003
 
 where
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_g" title="N_g" /></a> is the total number of gray levels in the image.
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_g" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_g" title="N_g" align="middle"/></a> is the total number of gray levels in the image.
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=N_r" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_r" title="N_r" /></a> is the total number of run lengths in the image.
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_r" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_r" title="N_r" align="middle"/></a> is the total number of run lengths in the image.
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=N_p" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_p" title="N_p" /></a> is the total number of voxels in the image.
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_p" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_p" title="N_p" align="middle"/></a> is the total number of voxels in the image.
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=N_z" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_z" title="N_z" /></a> is the number of runs in the image in a particular direction.
+<a href="https://www.codecogs.com/eqnedit.php?latex=N_z" target="_blank"><img src="https://latex.codecogs.com/gif.latex?N_z" title="N_z" align="middle"/></a> is the number of runs in the image in a particular direction.
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=\textbf{P}(i,j|\theta)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\textbf{P}(i,j|\theta)" title="\textbf{P}(i,j|\theta)" /></a> is the run length matrix for a particular direction.
+<a href="https://www.codecogs.com/eqnedit.php?latex=\textbf{P}(i,j|\theta)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\textbf{P}(i,j|\theta)" title="\textbf{P}(i,j|\theta)" align="middle"/></a> is the run length matrix for a particular direction.
 <br>
-<a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" title="p(i,j) = \frac{\textbf{P}(i,j)}{N_z}" /></a> is the normalized run length matrix for a particular direction.
+<a href="https://www.codecogs.com/eqnedit.php?latex=p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?p(i,j)&space;=&space;\frac{\textbf{P}(i,j)}{N_z}" title="p(i,j) = \frac{\textbf{P}(i,j)}{N_z}" align="middle"/></a> is the normalized run length matrix for a particular direction.
 <br>
 <br>
