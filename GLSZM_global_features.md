@@ -1,4 +1,6 @@
-# Features based on Gray Level Size Zone Matrix
+The feature definitions are available in [IBSI](https://arxiv.org/pdf/1612.07003.pdf) section 4.8
+
+## List of available features 
 
 **1. Small Area Emphasis (SAE)**
 <div style="width:100%;text-align:center;">
