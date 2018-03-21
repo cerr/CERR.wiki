@@ -1,4 +1,4 @@
-Patch-wise First-order statistics are computed over the neighbourhood of each voxel in the ROI.
+Patch-wise [first-order statistics](https://github.com/cerr/CERR/wiki/First-order-statistics) are computed over the neighbourhood of each voxel in the ROI.
 
 ``` matlab
 global planC
