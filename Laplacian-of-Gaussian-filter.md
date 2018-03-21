@@ -17,3 +17,5 @@ The _NxN_ LoG kernel is given by
 <a href="https://www.codecogs.com/eqnedit.php?latex=x&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}&space;\&space;,&space;\&space;\&space;y&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?x&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}&space;\&space;,&space;\&space;\&space;y&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}" title="x = -\frac{N-1}{2},...\frac{N-1}{2} \ , \ \ y = -\frac{N-1}{2},...\frac{N-1}{2}" /></a>
 
 
+## References
+1. [Mathworks documentation] (https://www.mathworks.com/help/images/ref/fspecial.html#f2-294801)
