@@ -57,7 +57,7 @@ returns a matrix `coordsM ` containing coordinates of the points in the segment 
 To extract the names of all available structures:
 
 ```matlab   
-structureListC = {planC{indexS.strctures}.structureName};
+structureListC = {planC{indexS.structures}.structureName};
 ```
 
 **Identify structure number from name**
