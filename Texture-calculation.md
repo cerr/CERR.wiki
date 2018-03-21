@@ -5,7 +5,7 @@
 * [Law's texture](https://github.com/cerr/CERR/wiki/Law's-textures)
 * [Patch-wise First-order statistics](https://github.com/cerr/CERR/wiki/Patch-wise-First-order-statistics)
 * Wavelet filter
-* Sobel filter
+* [Sobel filter](https://github.com/cerr/CERR/wiki/Sobel-filter)
 * Gabor filter
 * Laplacian Of Gaussian filter
 
