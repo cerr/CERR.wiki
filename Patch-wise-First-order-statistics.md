@@ -1,5 +1,7 @@
 Patch-wise [first-order statistics](https://github.com/cerr/CERR/wiki/First-order-statistics) are computed over the neighbourhood of each voxel in the ROI.
 
+## Example
+
 ``` matlab
 global planC
 
