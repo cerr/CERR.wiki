@@ -18,4 +18,4 @@ The _NxN_ LoG kernel is given by
 
 
 ## References
-1. [Mathworks documentation] (https://www.mathworks.com/help/images/ref/fspecial.html#f2-294801)
+1. [Mathworks documentation](https://www.mathworks.com/help/images/ref/fspecial.html#f2-294801)
