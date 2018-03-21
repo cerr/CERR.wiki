@@ -85,3 +85,10 @@ The coordinates of dose grid can be obtained by using a CERR function as follows
 ```matlab
 [xDoseVals, yDoseVals, zDoseVals] = getDoseXYZVals(planC{indexS.dose}(doseNum))
 ```
+```matlab
+%two methods to get dose3D from planC
+%method one
+dose3M  = getDoseArray(doseNum,planC);
+%method2
+doseArray=planC{indexS.dose}(doseNum).doseArray;
+```
