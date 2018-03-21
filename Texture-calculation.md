@@ -7,6 +7,6 @@
 * Wavelet filter
 * [Sobel filter](https://github.com/cerr/CERR/wiki/Sobel-filter)
 * Gabor filter
-* Laplacian Of Gaussian filter
+* [Laplacian of Gaussian filter](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter)
 
 ## Examples
