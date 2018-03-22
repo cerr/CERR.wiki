@@ -124,17 +124,7 @@ where
 <br>
 
 ## Calculation details
-Let `scan3M` be the scan matrix and `mask3M` be the binary mask for the ROI. In order to quantize the scan matrix, the `imquantize_cerr` function is used as follows:
-```` matlab
-quantizedM = imquantize_cerr(scan3M,numGrLevels, minIntensity,maxIntensity);
-````
-where `numGrLevels`, `minIntensity`, `maxIntensity` are the number of gray levels, minimum and maximum intensity respectively. `scan3M` can be 3-d or 2-d matrix. 
-
-`NaN` values are assigned to the voxels that are outside the region of interest (ROI) to exclude them from calculation.
-```` matlab
-quantizedM (~mask3M) = NaN;
-````
-Number of voxels (required for run percentage calculation)
+Let quantizedM be the [discretized](https://github.com/cerr/CERR/wiki/Quantize-scan-matrix) scan matrix. The number of voxels in the region of interest is calculated as
 ````
 numVoxels = sum(~isnan(quantizedM(:)));
 ````
@@ -160,27 +150,4 @@ Finally, the scalar features from the SZM matrix are obtained as follows:
 
 ```` matlab
 featureS = szmToScalarFeatures(szmM,numVoxels,szmFlagS);
-````
-
-
-## Example
-The Run-length (RLM) features can be computed from (i) Scan and Structure stored within CERR's planC data structure and  (ii) Scan and Mask (binary) defining the ROI. Following example demonstrate accessing the scan and the label masks from CERR's planC object:
-
-````
-% Access the planC object
-global planC
-
-% Define the structure index
-structNum = 1;
-
-% Define the scan index
-scanNum = 1;
-
-% Get scan and binary label mask
-[rasterSegments, planC, isError] = getRasterSegments(structNum,planC);
-[mask3M, uniqueSlices] = rasterToMask(rasterSegments, scanNum, planC);
-scan3M = getScanArray(planC{indexS.scan}(scanNum));
-scan3M = double(scan3M) - ...
-    planC{indexS.scan}(scanNum).scanInfo(1).CTOffset;
-
 ````
