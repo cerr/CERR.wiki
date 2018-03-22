@@ -204,15 +204,9 @@ where
 <br>
 
 ## Calculation details
-Let `scan3M` be the scan matrix and `mask3M` be the binary mask for the ROI. In order to quantize the scan matrix, the `imquantize_cerr` function is used as follows:
-```` matlab
-quantizedM = imquantize_cerr(scan3M,numGrLevels, minIntensity,maxIntensity);
+Let quantizedM be the [discretized](https://github.com/cerr/CERR/wiki/Quantize-scan-matrix) scan matrix. The number of voxels in the region of interest is calculated as
 ````
-where `numGrLevels`, `minIntensity`, `maxIntensity` are the number of gray levels, minimum and maximum intensity respectively. `scan3M` can be 3-d or 2-d matrix. 
-
-`NaN` values are assigned to the voxels that are outside the region of interest (ROI) to exclude them from calculation.
-```` matlab
-quantizedM (~mask3M) = NaN;
+numVoxels = sum(~isnan(quantizedM(:)));
 ````
 Now, let's build the co-occurrence matrix. The directional offsets can be obtained using the `getOffsets` function. The input argument to this function tells it to return 3-d or 2-d directional offsets. 13 offsets are computed for 3-d whereas 4 offsets are computed for the 2-d directionality based on the distance criteria of 1 voxel. Currently, the `getOffsets` function returns the directional offsets only for the distance criteria of 1 (immediate neighbors). In order to use the distance criteria other than 1, the user will have to provide the appropriate offsets.
 ```` matlab
@@ -253,24 +247,3 @@ featureReduceType = 'avg';
 featureAvgS = reduceDirFeatures(featureS ,featureReduceType );
 ````
 
-## Example
-The Haralick (GLCM) features can be computed from (i) Scan and Structure stored within CERR's planC data structure and  (ii) Scan and Mask (binary) defining the ROI. Following examples demonstrate accessing the scan and the label masks from CERR's planC object:
-
-````
-% Access the planC object
-global planC
-
-% Define the structure index
-structNum = 1;
-
-% Define the scan index
-scanNum = 1;
-
-% Get scan and binary label mask
-[rasterSegments, planC, isError] = getRasterSegments(structNum,planC);
-[mask3M, uniqueSlices] = rasterToMask(rasterSegments, scanNum, planC);
-scan3M = getScanArray(planC{indexS.scan}(scanNum));
-scan3M = double(scan3M) - ...
-    planC{indexS.scan}(scanNum).scanInfo(1).CTOffset;
-
-````
