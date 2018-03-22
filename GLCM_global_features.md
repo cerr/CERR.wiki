@@ -38,7 +38,7 @@ is a measure of groupings of voxels with similar gray-level values.
 <br>
 
 **6. Contrast**
-is a measure of the local variations presented in an image. This measure of contrast favors contributions from p(i, j) away from the diagonal. It is highly correlated with the difference between the highest and the lowest values of a continuous set of pixels, particularly when the value of the displacement vector is 1.36 If there is a large amount of variation in an image, the contrast will be high.
+is a measure of the local variations presented in an image. This measure of contrast favors contributions from p(i, j) away from the diagonal. It is highly correlated with the difference between the highest and the lowest values of a continuous set of pixels. If there is a large amount of variation in an image, the contrast will be high.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{(i-j)^2p(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{(i-j)^2p(i,j)}" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}{(i-j)^2p(i,j)}" /></a>
 </div>
