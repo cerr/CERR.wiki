@@ -9,4 +9,6 @@
 * Gabor filter
 * [Laplacian of Gaussian filter](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter)
 
-## Examples
+## Graphical user interface
+
+## Batch calculation
