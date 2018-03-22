@@ -94,7 +94,7 @@ is a measure of local homogeneity of an image. Higher value indicates more homog
 <br>
 
 **14. Inverse Difference Moment**
-measures the local homogeneity of an image. The incidence of co-occurrence of pixel pairs is enhanced when they are close in gray-scale value and thus increases the IDM value. Because of the weighting factor (1 + (i − j)2)−1, it will get small contributions from inhomogeneous areas i ≠ j. The result is a low IDM value for inhomogeneous images, and a relatively higher value for homogeneous images.
+measures the local homogeneity of an image. The incidence of co-occurrence of pixel pairs is enhanced when they are close in gray-scale value and thus increases the IDM value. Because of the weighting factor 1/(1 + (i − j)^2), it will get small contributions from inhomogeneous areas i ≠ j. The result is a low IDM value for inhomogeneous images, and a relatively higher value for homogeneous images.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|^2}&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{&space;\frac{p(i,j)}{1&plus;|i-j|^2}&space;}" title="\sum^{N_g}_{i=1}\displaystyle\sum^{N_g}_{j=1}{ \frac{p(i,j)}{1+|i-j|^2} }" /></a>
 </div>
