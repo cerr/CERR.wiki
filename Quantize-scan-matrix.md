@@ -1,4 +1,4 @@
-Let `scan3M` be the scan matrix and `mask3M` be the binary mask for the ROI. In order to quantize the scan matrix, the `imquantize_cerr` function is used as follows:
+Let `scan3M` be the scan matrix and `mask3M` be the binary mask for the ROI. It can be [accessed](https://github.com/cerr/CERR/wiki/access-scan-and-label-mask-from-planC) from CERR's planC object or input via another application. In order to quantize the scan matrix, the `imquantize_cerr` function is used as follows:
 ```` matlab
 quantizedM = imquantize_cerr(scan3M,numGrLevels, minIntensity,maxIntensity);
 ````
