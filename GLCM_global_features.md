@@ -243,11 +243,24 @@ featureReduceType = 'avg';
 featureAvgS = reduceDirFeatures(featureS ,featureReduceType );
 ````
 
-## Examples
-The Haralick (GLCM) features can be computed from (i) Scan and Structure stored within CERR's planC data structure and  (ii) Scan and Mask (binary) defining the ROI. Following examples demonstrate both these types of calculations:
-* GLCM features for Scan and Structure stored in CERR's planC
+## Example
+The Haralick (GLCM) features can be computed from (i) Scan and Structure stored within CERR's planC data structure and  (ii) Scan and Mask (binary) defining the ROI. Following examples demonstrate accessing the scan and the label masks from CERR's planC object:
+
 ````
-````
-* GLCM features for a scan matrix and a binary mask defining the ROI
-````
+% Access the planC object
+global planC
+
+% Define the structure index
+structNum = 1;
+
+% Define the scan index
+scanNum = 1;
+
+% Get scan and binary label mask
+[rasterSegments, planC, isError] = getRasterSegments(structNum,planC);
+[mask3M, uniqueSlices] = rasterToMask(rasterSegments, scanNum, planC);
+scan3M = getScanArray(planC{indexS.scan}(scanNum));
+scan3M = double(scan3M) - ...
+    planC{indexS.scan}(scanNum).scanInfo(1).CTOffset;
+
 ````
