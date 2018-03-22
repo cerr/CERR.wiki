@@ -204,11 +204,7 @@ where
 <br>
 
 ## Calculation details
-Let quantizedM be the [discretized](https://github.com/cerr/CERR/wiki/Quantize-scan-matrix) scan matrix. The number of voxels in the region of interest is calculated as
-````
-numVoxels = sum(~isnan(quantizedM(:)));
-````
-Now, let's build the co-occurrence matrix. The directional offsets can be obtained using the `getOffsets` function. The input argument to this function tells it to return 3-d or 2-d directional offsets. 13 offsets are computed for 3-d whereas 4 offsets are computed for the 2-d directionality based on the distance criteria of 1 voxel. Currently, the `getOffsets` function returns the directional offsets only for the distance criteria of 1 (immediate neighbors). In order to use the distance criteria other than 1, the user will have to provide the appropriate offsets.
+Let quantizedM be the [discretized](https://github.com/cerr/CERR/wiki/Quantize-scan-matrix) scan matrix. Now, let's build the co-occurrence matrix. The directional offsets can be obtained using the `getOffsets` function. The input argument to this function tells it to return 3-d or 2-d directional offsets. 13 offsets are computed for 3-d whereas 4 offsets are computed for the 2-d directionality based on the distance criteria of 1 voxel. Currently, the `getOffsets` function returns the directional offsets only for the distance criteria of 1 (immediate neighbors). In order to use the distance criteria other than 1, the user will have to provide the appropriate offsets.
 ```` matlab
 dirFlag = 1; % 1: 3-d, 2: 2-d
 offsetsM = getOffsets(dirFlag);
