@@ -230,6 +230,16 @@ cooccurM = calcCooccur(quantizedM, offsetsM, numGrLevels, cooccurType);
 cooccurM is of size `(numGrLevels*numGrLevels) x 1` for `cooccurType = 1`,
 or `(numGrLevels*numGrLevels) x size(offsetsM,1)` for `cooccurType = 2`, i.e. each column containing cooccurrence matrix for a row of offsetsM. Note that in both the cases, vectorized co-occurrence matrix is returned.
 
+Generate flags for individual features
+````
+glcmFeatC = {'energy',    'jointEntropy',    'jointMax',    'jointAvg',    'jointVar',    'contrast',...
+    'invDiffMoment',    'sumAvg',   'corr',    'clustShade',    'clustProm',...
+    'haralickCorr',    'invDiffMomNorm',    'invDiff',    'invDiffNorm',    'invVar',...
+    'dissimilarity',    'diffEntropy',    'diffVar',    'diffAvg',    'sumVar',...
+    'sumEntropy',    'clustTendency',    'autoCorr',    'firstInfCorr',    'secondInfCorr'};
+glcmFlagS = cell2struct(num2cell(ones(size(glcmFeatC))),glcmFeatC,2);
+````
+
 Finally, the scalar features from the GLCM matrix are obtained as follows:
 
 ```` matlab
