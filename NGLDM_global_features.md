@@ -130,21 +130,12 @@ where
 
 
 ## Calculation details
-Let `scan3M` be the scan matrix and `mask3M` be the binary mask for the ROI. In order to quantize the scan matrix, the `imquantize_cerr` function is used as follows:
-```` matlab
-quantizedM = imquantize_cerr(scan3M,numGrLevels, minIntensity,maxIntensity);
-````
-where `numGrLevels`, `minIntensity`, `maxIntensity` are the number of gray levels, minimum and maximum intensity respectively. `scan3M` can be 3-d or 2-d matrix. 
-
-`NaN` values are assigned to the voxels that are outside the region of interest (ROI) to exclude them from calculation.
-```` matlab
-quantizedM (~mask3M) = NaN;
-````
-Number of voxels (required for run percentage calculation)
+Let quantizedM be the [discretized](https://github.com/cerr/CERR/wiki/Quantize-scan-matrix) scan matrix. The number of voxels in the region of interest is calculated as
 ````
 numVoxels = sum(~isnan(quantizedM(:)));
 ````
-Now, let's build the neighborhood gray level dependence matrix (NGLDM). The NGLDM can be built using 2-d or 3-d neighborhoods and with various intensity difference thresholds. The `patchRadius3dV` and `imgDiffThresh` argument to the `calcNGLDM` function controls this.
+
+The NGLDM can be built using 2-d or 3-d neighborhoods and with various intensity difference thresholds. The `patchRadius3dV` and `imgDiffThresh` argument to the `calcNGLDM` function controls this.
 ```` matlab
 patchRadius3dV = [1 1 1]; % [1 1 1]: 3d, [1 1 0]: 2d
 imgDiffThresh = 1; 
@@ -154,32 +145,8 @@ The NGLDM is computed as follows:
 ngldmM = calcNGLDM(quantizedM, patchRadius3dV, numGrLevels, imgDiffThresh);
 ````
 
-Finally, the scalar features from the NGLDM matrix are obtained as follows:
+The scalar features from the NGLDM matrix are obtained as follows:
 
 ```` matlab
 featureS = ngldmToScalarFeatures(ngldmM,numVoxels);
 ````
-
-
-## Example
-The Run-length (RLM) features can be computed from (i) Scan and Structure stored within CERR's planC data structure and  (ii) Scan and Mask (binary) defining the ROI. Following example demonstrate accessing the scan and the label masks from CERR's planC object:
-
-````
-% Access the planC object
-global planC
-
-% Define the structure index
-structNum = 1;
-
-% Define the scan index
-scanNum = 1;
-
-% Get scan and binary label mask
-[rasterSegments, planC, isError] = getRasterSegments(structNum,planC);
-[mask3M, uniqueSlices] = rasterToMask(rasterSegments, scanNum, planC);
-scan3M = getScanArray(planC{indexS.scan}(scanNum));
-scan3M = double(scan3M) - ...
-    planC{indexS.scan}(scanNum).scanInfo(1).CTOffset;
-
-````
-
