@@ -1,6 +1,6 @@
 The feature definitions are available in [IBSI section 4.7](https://arxiv.org/pdf/1612.07003.pdf#section.4.7)
 
-## List of available features 
+## Available Run-length features 
 
 **1. Short Run Emphasis (SRE)**
 measures the distribution of short runs. Higher value indicates fine textures.
@@ -122,3 +122,77 @@ where
 <br>
 <a href="https://www.codecogs.com/eqnedit.php?latex=\mu&space;=&space;\sum^{N_g}_{i=1}\sum^{N_r}_{j=1}{i\&space;p(i,j)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu&space;=&space;\sum^{N_g}_{i=1}\sum^{N_r}_{j=1}{i\&space;p(i,j)}" title="\mu = \sum^{N_g}_{i=1}\sum^{N_r}_{j=1}{i\ p(i,j)}" align="middle"/></a>
 <br>
+
+## Calculation details
+Let `scan3M` be the scan matrix and `mask3M` be the binary mask for the ROI. In order to quantize the scan matrix, the `imquantize_cerr` function is used as follows:
+```` matlab
+quantizedM = imquantize_cerr(scan3M,numGrLevels, minIntensity,maxIntensity);
+````
+where `numGrLevels`, `minIntensity`, `maxIntensity` are the number of gray levels, minimum and maximum intensity respectively. `scan3M` can be 3-d or 2-d matrix. 
+
+`NaN` values are assigned to the voxels that are outside the region of interest (ROI) to exclude them from calculation.
+```` matlab
+quantizedM (~mask3M) = NaN;
+````
+Number of voxels (required for run percentage calculation)
+````
+numVoxels = sum(~isnan(quantizedM(:)));
+````
+Now, let's build the run length matrix. The directional offsets can be obtained using the `getOffsets` function. The input argument to this function tells it to return 3-d or 2-d directional offsets. 13 offsets are computed for 3-d whereas 4 offsets are computed for the 2-d directionality based on the distance criteria of 1 voxel. Currently, the `getOffsets` function returns the directional offsets only for the distance criteria of 1 (immediate neighbors). In order to use the distance criteria other than 1, the user will have to provide the appropriate offsets.
+```` matlab
+dirFlag = 1; % 1: 3-d, 2: 2-d
+offsetsM = getOffsets(dirFlag);
+````
+The run length matrix can be built separately or combined for each directional offset. The `rlmType` argument to the `calcRLM` function controls this.
+```` matlab
+rlmType= 2; % 1: combine, 2: separate GLCMs
+````
+The run length matrix is computed as follows:
+```` matlab
+rlmM = calcRLM(quantizedM, offsetsM, numGrLevels, rlmType);
+````
+rlmM is of size `(numGrLevels*numRuns) x 1` for `rlmType = 1`,
+or a cell arrray of length `size(offsetsM,1)` containing the RLMs of size `(numGrLevels*numRuns)` for `rlmType = 2`, i.e. each element of cell array containing run length matrix for a row of offsetsM.
+
+Generate flags for individual features
+````
+rlmFeatC = {'sre',    'lre',    'gln',    'glnNorm',    'rln',    'rlnNorm',    'rp',    'lglre',...
+    'hglre',    'srlgle',    'srhgle',    'lrlgle',    'lrhgle',    'glv',    'rlv'};
+rlmFlagS = cell2struct(num2cell(ones(size(rlmFeatC))),rlmFeatC,2);
+
+````
+
+Finally, the scalar features from the RLM matrix are obtained as follows:
+
+```` matlab
+featureS = rlmToScalarFeatures(rlmM, numVoxels, rlmFlagS);
+````
+
+For `rlmType = 2;`, i.e. separate feature calculation per direction, the final feature can be obtained by combining the directional features using the following: average, maximum, minimum, standard deviation and mean absolute deviation. For example, to use the average from all directions:
+
+```` matlab
+featureReduceType = 'avg';
+featureAvgS = reduceDirFeatures(featureS ,featureReduceType );
+````
+
+## Example
+The Run-length (RLM) features can be computed from (i) Scan and Structure stored within CERR's planC data structure and  (ii) Scan and Mask (binary) defining the ROI. Following example demonstrate accessing the scan and the label masks from CERR's planC object:
+
+````
+% Access the planC object
+global planC
+
+% Define the structure index
+structNum = 1;
+
+% Define the scan index
+scanNum = 1;
+
+% Get scan and binary label mask
+[rasterSegments, planC, isError] = getRasterSegments(structNum,planC);
+[mask3M, uniqueSlices] = rasterToMask(rasterSegments, scanNum, planC);
+scan3M = getScanArray(planC{indexS.scan}(scanNum));
+scan3M = double(scan3M) - ...
+    planC{indexS.scan}(scanNum).scanInfo(1).CTOffset;
+
+````
