@@ -123,3 +123,64 @@ where
 <a href="https://www.codecogs.com/eqnedit.php?latex=\mu&space;=&space;\displaystyle\sum^{N_g}_{i=1}\displaystyle\sum^{N_s}_{j=1}{p(i,j)i}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu&space;=&space;\displaystyle\sum^{N_g}_{i=1}\displaystyle\sum^{N_s}_{j=1}{p(i,j)i}" title="\mu = \displaystyle\sum^{N_g}_{i=1}\displaystyle\sum^{N_s}_{j=1}{p(i,j)i}" /></a>
 <br>
 
+## Calculation details
+Let `scan3M` be the scan matrix and `mask3M` be the binary mask for the ROI. In order to quantize the scan matrix, the `imquantize_cerr` function is used as follows:
+```` matlab
+quantizedM = imquantize_cerr(scan3M,numGrLevels, minIntensity,maxIntensity);
+````
+where `numGrLevels`, `minIntensity`, `maxIntensity` are the number of gray levels, minimum and maximum intensity respectively. `scan3M` can be 3-d or 2-d matrix. 
+
+`NaN` values are assigned to the voxels that are outside the region of interest (ROI) to exclude them from calculation.
+```` matlab
+quantizedM (~mask3M) = NaN;
+````
+Number of voxels (required for run percentage calculation)
+````
+numVoxels = sum(~isnan(quantizedM(:)));
+````
+Now, let's build the size zone matrix. The size zone matrix can be built using 2-d or 3-d zones. The `szmType` argument to the `calcSZM` function controls this.
+```` matlab
+szmType = 1; % 1: 3d, 2: 2d
+````
+The size zone matrix is computed as follows:
+```` matlab
+szmM = calcSZM(quantizedM, numGrLevels, szmType);
+````
+
+szmM is of size `(numGrLevels x numZoneSizes)
+
+Generate flags for individual features
+````
+szmFeatC = {'sae',    'lae',    'gln',    'glv',    'szv',    'glnNorm',    'szn',    'sznNorm',...
+    'zp',    'lglze',    'hglze',    'salgle',    'sahgle',    'lalgle',    'larhgle'};
+szmFlagS = cell2struct(num2cell(ones(size(szmFeatC ))),szmFeatC,2);
+````
+
+Finally, the scalar features from the SZM matrix are obtained as follows:
+
+```` matlab
+featureS = szmToScalarFeatures(szmM,numVoxels,szmFlagS);
+````
+
+
+## Example
+The Run-length (RLM) features can be computed from (i) Scan and Structure stored within CERR's planC data structure and  (ii) Scan and Mask (binary) defining the ROI. Following example demonstrate accessing the scan and the label masks from CERR's planC object:
+
+````
+% Access the planC object
+global planC
+
+% Define the structure index
+structNum = 1;
+
+% Define the scan index
+scanNum = 1;
+
+% Get scan and binary label mask
+[rasterSegments, planC, isError] = getRasterSegments(structNum,planC);
+[mask3M, uniqueSlices] = rasterToMask(rasterSegments, scanNum, planC);
+scan3M = getScanArray(planC{indexS.scan}(scanNum));
+scan3M = double(scan3M) - ...
+    planC{indexS.scan}(scanNum).scanInfo(1).CTOffset;
+
+````
