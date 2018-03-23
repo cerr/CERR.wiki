@@ -4,7 +4,7 @@
 * [Haralick texture](https://github.com/cerr/CERR/wiki/Haralick-texture-features)
 * [Law's texture](https://github.com/cerr/CERR/wiki/Law's-textures)
 * [Patch-wise First-order statistics](https://github.com/cerr/CERR/wiki/Patch-wise-First-order-statistics)
-* Wavelet filter
+* [Wavelet filter](https://github.com/cerr/CERR/wiki/wavelet-filter)
 * [Sobel filter](https://github.com/cerr/CERR/wiki/Sobel-filter)
 * Gabor filter
 * [Laplacian of Gaussian filter](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter)
