@@ -13,7 +13,12 @@ whichFeatS = struct;
 
 The next task is to populate the data structures defined above with parameter fields and values.  
 
-* First order feature parameters: No parameters are required for the first order features; hence no need to add to it.  
+* First order feature parameters: 
+
+The only parameter required is the offset to calculate the rms, energy and total energy features. The image intensities are offset by this value before computing the RMS, Energy and TotalEnergy features. Typically, set to 1000 for CT scans and 0 for other modalities with (+)ve image intensities.
+````matlab
+paramS.firstOrderParamS.offsetForEnergy = 1000; % 0 for PET SUVs.
+````
 
 * Higher order feature parameters:  
 ```matlab
