@@ -7,9 +7,9 @@ The pyradiomics parameter file pyradParams.yamml contains basic settings that wi
 The test suite covers the following:
 
 ## Pre-processing filters 
-#### Wavelet features between CERR and pyradiomics
+#### [Wavelet](https://github.com/cerr/CERR/wiki/Wavelet-filter) filtered image features between CERR and pyradiomics
 
-#### LOG features between CERR and pyradiomics
+#### [Laplacian Of Gaussian](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter) filtered image features between CERR and pyradiomics
 
 ## Scalar radiomics features
 #### [First order statistics](https://github.com/cerr/CERR/wiki/First-order-statistics) between CERR and pyradiomics
