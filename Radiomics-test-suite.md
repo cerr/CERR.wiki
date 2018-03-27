@@ -20,7 +20,7 @@ test1stOrderStatsWithPyrad.m
 testShapeParamsWithPyrad.m 
 
 
-#### GLCM features between CERR and pyradiomics
+#### [GLCM features](https://github.com/cerr/CERR/wiki/GLCM_global_features) between CERR and pyradiomics
 testGLCMWithPyrad.m 
 
 
