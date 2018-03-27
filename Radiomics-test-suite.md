@@ -24,26 +24,26 @@ testShapeParamsWithPyrad.m
 testGLCMWithPyrad.m 
 
 
-#### GLRLM features between CERR and ITK
+#### [GLRLM features](https://github.com/cerr/CERR/wiki/GLRLM_global_features) between CERR and ITK
 [testRunLength.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testRunLength.m) 
 
 
-#### GLRLM features between CERR and pyradiomics
+#### [GLRLM features](https://github.com/cerr/CERR/wiki/GLRLM_global_features) between CERR and pyradiomics
 testRLMWithPyrad.m 
 
 
-#### GLSZM features between CERR and pyradiomics
+#### [GLSZM features](https://github.com/cerr/CERR/wiki/GLSZM_global_features) between CERR and pyradiomics
 testSizeZoneWithPyrad.m 
 
 
-#### NGTDM features between CERR and pyradiomics
+#### [NGTDM features](https://github.com/cerr/CERR/wiki/NGTDM_global_features) between CERR and pyradiomics
 testNGTDMWithPyrad.m 
 
 
-#### NGLDM features between CERR and pyradiomics
+#### [NGLDM features](https://github.com/cerr/CERR/wiki/NGLDM_global_features) between CERR and pyradiomics
 testNGLDMWithPyrad.m 
 
 
 ## Patch-wise radiomics features
-#### Haralick features between CERR and ITK
+#### [Haralick features](https://github.com/cerr/CERR/wiki/Haralick-texture-features) between CERR and ITK
 
