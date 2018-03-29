@@ -6,44 +6,33 @@ The pyradiomics parameter file pyradParams.yamml contains basic settings that wi
 
 The test suite covers the following:
 
-## Pre-processing filters 
-#### [Wavelet](https://github.com/cerr/CERR/wiki/Wavelet-filter) filtered image features between CERR and pyradiomics
-
-#### [Laplacian Of Gaussian](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter) filtered image features between CERR and pyradiomics
-
-## Scalar radiomics features
-#### [First order statistics](https://github.com/cerr/CERR/wiki/First-order-statistics) between CERR and pyradiomics
-test1stOrderStatsWithPyrad.m 
+### Scalar radiomics features between CERR and ITK
+| Feature Class | Test  |
+|---------|-------|
+| [GLCM](https://github.com/cerr/CERR/wiki/GLCM_global_features)   | testGLCMWithPyrad.m |
+| [GLRLM](https://github.com/cerr/CERR/wiki/GLRLM_global_features)   | [testRunLength.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testRunLength.m)|
 
 
-#### [Shape features](https://github.com/cerr/CERR/wiki/Shape-features) between CERR and pyradiomics
-testShapeParamsWithPyrad.m 
+### Scalar radiomics features between CERR and pyradiomics
+| Feature Class | Test  |
+|---------|-------|
+| [First order statistics](https://github.com/cerr/CERR/wiki/First-order-statistics)   | test1stOrderStatsWithPyrad.m |
+| [Shape](https://github.com/cerr/CERR/wiki/Shape-features)   | testShapeParamsWithPyrad.m|
+| [GLCM](https://github.com/cerr/CERR/wiki/GLCM_global_features)   | testGLCMWithPyrad.m |
+| [GLRLM](https://github.com/cerr/CERR/wiki/GLRLM_global_features)   | testRLMWithPyrad.m|
+| [GLSZM](https://github.com/cerr/CERR/wiki/GLSZM_global_features)   | testSizeZoneWithPyrad.m|
+| [NGTDM](https://github.com/cerr/CERR/wiki/NGTDM_global_features)   | testNGTDMWithPyrad.m|
+| [NGLDM](https://github.com/cerr/CERR/wiki/NGLDM_global_features)   | testNGLDMWithPyrad.m|
 
+### Patch-wise radiomics features between CERR and ITK
+| Feature Class | Test  |
+|---------|-------|
+| [GLCM](https://github.com/cerr/CERR/wiki/Haralick-texture-features) |  | 
 
-#### [GLCM features](https://github.com/cerr/CERR/wiki/GLCM_global_features) between CERR and pyradiomics
-testGLCMWithPyrad.m 
+### Pre-processing filters between CERR and pyradiomics
+| Feature Class | Test  |
+|---------|-------|
+|[Wavelet](https://github.com/cerr/CERR/wiki/Wavelet-filter) |   |
+|[Laplacian Of Gaussian](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter) |   |
 
-
-#### [GLRLM features](https://github.com/cerr/CERR/wiki/GLRLM_global_features) between CERR and ITK
-[testRunLength.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testRunLength.m) 
-
-
-#### [GLRLM features](https://github.com/cerr/CERR/wiki/GLRLM_global_features) between CERR and pyradiomics
-testRLMWithPyrad.m 
-
-
-#### [GLSZM features](https://github.com/cerr/CERR/wiki/GLSZM_global_features) between CERR and pyradiomics
-testSizeZoneWithPyrad.m 
-
-
-#### [NGTDM features](https://github.com/cerr/CERR/wiki/NGTDM_global_features) between CERR and pyradiomics
-testNGTDMWithPyrad.m 
-
-
-#### [NGLDM features](https://github.com/cerr/CERR/wiki/NGLDM_global_features) between CERR and pyradiomics
-testNGLDMWithPyrad.m 
-
-
-## Patch-wise radiomics features
-#### [Haralick features](https://github.com/cerr/CERR/wiki/Haralick-texture-features) between CERR and ITK
 
