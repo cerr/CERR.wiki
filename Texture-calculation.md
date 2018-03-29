@@ -6,7 +6,7 @@
 * [Patch-wise First-order statistics](https://github.com/cerr/CERR/wiki/Patch-wise-First-order-statistics)
 * [Wavelet filter](https://github.com/cerr/CERR/wiki/Wavelet-filter)
 * [Sobel filter](https://github.com/cerr/CERR/wiki/Sobel-filter)
-* Gabor filter
+* [Gabor filter](https://github.com/cerr/CERR/wiki/Gabor-filter)
 * [Laplacian of Gaussian filter](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter)
 
 ## Graphical user interface
