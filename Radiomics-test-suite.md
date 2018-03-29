@@ -9,7 +9,7 @@ The test suite covers the following:
 ### Scalar radiomics features between CERR and ITK
 | Feature Class | Test  |
 |---------|-------|
-| [GLCM](https://github.com/cerr/CERR/wiki/GLCM_global_features)   | [testGLCMWithPyrad.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testGLCMWithPyrad.m) |
+| [GLCM](https://github.com/cerr/CERR/wiki/GLCM_global_features)   | [testGlobalGLCM.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testGlobalGLCM.m) |
 | [GLRLM](https://github.com/cerr/CERR/wiki/GLRLM_global_features)   | [testRunLength.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testRunLength.m)|
 
 
@@ -27,7 +27,7 @@ The test suite covers the following:
 ### Patch-wise radiomics features between CERR and ITK
 | Feature Class | Test  |
 |---------|-------|
-| [GLCM](https://github.com/cerr/CERR/wiki/Haralick-texture-features) |  | 
+| [GLCM](https://github.com/cerr/CERR/wiki/Haralick-texture-features) | [testPatchwiseGLCM.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testPatchwiseGLCM.m) | 
 
 ### Pre-processing filters between CERR and pyradiomics
 | Feature Class | Test  |
