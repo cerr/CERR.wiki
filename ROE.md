@@ -3,9 +3,9 @@ Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR for exploring the clin
 
 ## Architecture
 * Volumetric dose and structures are read from CERR archives.
-* Protocols and model parameters are defined via [JSON](http://www.json.org/).  
+* Protocols, model parameters, and clinical limits are defined via [JSON](http://www.json.org/).  
   Sample .json files are available in: _CERR\CERR_core\PlanAnalysis\sampleFilesForROE_
-* Predicted outcomes (TCP/NTCP) are calculated using user-defined Matlab functions. User-defined functions follow the signature:  
+* Predicted outcomes (TCP/BED and NTCP) are calculated using user-defined Matlab functions. User-defined functions follow the signature:  
   ```matlab  
      outcome = functionName(paramS, doseBinsV, volBinsV)
   ```
@@ -14,9 +14,9 @@ Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR for exploring the clin
   ```matlab  
    paramVal = paramS.parameterName.val;
   ```
-  *For further reference, see `logitFn.m`*.
+  *Eg: See `logitFn.m` in CERR_core/PlanAnalysis/*.
 
-  +  Dose and volume bins
+  +  Dose and volume bins are obtained using the following CERR functions:
   ```matlab 
     [dosesV,volsV] = getDVH(structNum,planNum,planC);
     [doseBinsV,volHistV] = doseHist(dosesV,volsV,binWidth);
@@ -39,8 +39,8 @@ Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR for exploring the clin
   
 > Treatment plan, showing GTV, lung excluding GTV, and esophagus, with prescription dose scaled to 100  
 
- + Note : The prescribed dose and number of fractions must be stored in planC.  
- 
+ + **Note** : The prescribed dose and number of fractions must be stored in planC.   
+> Example**
 ``` matlab
 planNum = 1;
 indexS = planC{end};
@@ -48,9 +48,9 @@ planC{indexS.dose}(planNum).prescribedDose = 60;
 planC{indexS.dose}(planNum).numFractions = 30;
 ```
 
-### Define location of .json files
+### Specify locations of .json files
 
-* Specify the path to .json files defining the protocols, models, and criteria in CERROptions.m
+* Specify the path to the .json files defining protocols, models, and criteria in CERROptions.m
 ```matlab   
 edit CERROptions.m
 
@@ -84,8 +84,20 @@ optS.ROECriteriaPath = [samplePath,filesep,'Criteria'];
 <img src = "https://github.com/aditiiyer/wiki-images/blob/master/ROEUsage.png">
 </p>
 
-*  Click `Plot` to evaluate the available models and generate a plot of outcomes versus dose scale factor.
-<p align = "center">
-<img src = "https://github.com/aditiiyer/wiki-images/blob/master/ROEPlot.png">
-</p>
+*  Click `Plot` to evaluate the available models 
 
+### Plotting outcomes as a function of fraction size or fraction number  
+
+Select between "Vary fraction size" and "Vary no. fractions" to view plots of outcomes vs. fraction size and number, respectively.
+</p>
+<div>
+  <img src="https://github.com/aditiiyer/wiki-images/blob/master/ROEPlotByFrxsize.png" height="400" width="400">
+  <img src="https://github.com/aditiiyer/wiki-images/blob/master/ROEPlotByNfrx.png" height="400" width="400">
+</div>
+
+## Displaying clinical limits
+ROE incorporates user-defined limits on NTCP and dose-volume constraints. The first operative clinical limit for each protocol is displayed by default, with an additional interface to view selected constraints or to cycle through available constraints in their order of violation. Expandable tool-tips provide information on the violated constraints, scaled fraction size or fraction number resulting in the violation, and the corresponding NTCP and tumor BED. 
+
+<p align = "center">
+<img src="https://github.com/aditiiyer/wiki-images/blob/master/constraints.png">
+</p>
