@@ -91,8 +91,8 @@ optS.ROECriteriaPath = [samplePath,filesep,'Criteria'];
 Select between "Vary fraction size" and "Vary no. fractions" to view plots of outcomes vs. fraction size and number, respectively.
 </p>
 <div>
-  <img src="https://github.com/aditiiyer/wiki-images/blob/master/ROEPlotByFrxsize.png" height="400" width="400">
-  <img src="https://github.com/aditiiyer/wiki-images/blob/master/ROEPlotByNfrx.png" height="400" width="400">
+  <img src="https://github.com/aditiiyer/wiki-images/blob/master/ROEPlotByFrxsize.png" height="300" width="300">
+  <img src="https://github.com/aditiiyer/wiki-images/blob/master/ROEPlotByNfrx.png" height="300" width="300">
 </div>
 
 ## Displaying clinical limits
