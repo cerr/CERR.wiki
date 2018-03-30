@@ -1,6 +1,6 @@
 ## Merging using the GUI
 
-1. [[Launch|Viewer#launch_viewer]] CERR viewer and [[load|Viewer#load_plan]] a plan.
+1. [[Launch|Viewer#launch_viewer]] CERR's Viewer and [[load|Viewer#load_plan]] a plan.
 
 2. Select `File ` --> `Merge Plans ` --> Click the `Browse ` button in the pop-up window to select the plan(.mat,.bz2) to be merged.
 
