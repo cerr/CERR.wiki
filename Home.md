@@ -24,7 +24,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [Dose Volume Histograms](https://github.com/cerr/CERR/wiki)
 * [Radiomics](https://github.com/cerr/CERR/wiki/Radiomics)
 * [Texture Calculation](https://github.com/cerr/CERR/wiki/Texture-calculation)
-* [Command Line Tools](https://github.com/cerr/CERR/wiki)
+* [Command Line Tools](https://github.com/cerr/CERR/wiki/Command-line-tools)
 * [IMRTP: Intensity Modulated Radiation Therapy Planning](https://github.com/cerr/CERR/wiki/IMRT-optimization-interfacing-with-an-external-solver)
 * [Metrics](https://github.com/cerr/CERR/wiki)
 * [Merging Plans](https://github.com/cerr/CERR/wiki/Merging-plans)
