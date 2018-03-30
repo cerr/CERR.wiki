@@ -1,6 +1,6 @@
 **Modifying scan display through the GUI**
 
--   The scan set to be displayed can be selected from CERR's menu bar located at the top (Scan --&gt;) .
+-   The scanset to be displayed can be selected from CERR's menu bar located at the top (Scan --&gt;) .
 -   Scan display can be turned-off by selecting View --&gt; Scan
 -   Scan sets displayed on individual panels can be selected by right-clicking the panel (view) and then selecting the desired scan set.
 -   Scan transparency can be adjusted by moving the scan/dose slider located on the left side of the Viewer.
