@@ -1,13 +1,13 @@
-**Editing Scan display via GUI**
+**Modifying scan display through the GUI**
 
--   Scan to view can be seleced from CERR menubar located at the top. Scan --&gt; .
--   Scan display can be turned-off by selectine View --&gt; Scan
--   Scan display for an individual view can be selected by right-clicking on that view and then setting the desired scanSet.
--   Scan transparency can be adjusted by moving the scan-dose slider located next to the left-panel.
+-   The scan set to be displayed can be selected from CERR's menu bar located at the top (Scan --&gt;) .
+-   Scan display can be turned-off by selecting View --&gt; Scan
+-   Scan sets displayed on individual panels can be selected by right-clicking the panel (view) and then selecting the desired scan set.
+-   Scan transparency can be adjusted by moving the scan/dose slider located on the left side of the Viewer.
 
-**Editing Scan programatically**
+**Editing scans programatically**
 
-Scans are stored in planC cell array and can be accessed as follows:
+Scans are stored in the planC cell array and can be accessed as follows:
 
 `>> scanNum = 1;`  
 `>> planC{indexS.scan}(scanNum)`  
@@ -70,7 +70,7 @@ Notice that the fieldnames are similar to ones used in RTOG specification. Some 
 `      transferProtocol: `  
 `          DICOMHeaders:`  
 
-The coordinates of scan grid can be obtained by using a CERR function as follows:
+The coordinates of the scan grid can be obtained by using the `getScanXYZVals` CERR function as follows:
 
 `>> [xScanVals, yScanVals, zScanVals] = getScanXYZVals(planC{indexS.scan}(scanNum))` 
 
