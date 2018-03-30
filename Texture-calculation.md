@@ -11,4 +11,13 @@
 
 ## Graphical user interface
 
+<p align="center">
+<img src="https://github.com/aditiiyer/wiki-images/blob/master/TextureGUI.png" alt>  
+
+<em> Graphical user interface to select from the available pre-processing filters and textures and define associated parameters.  
+Eg.: 3-D wavelets filter.</em>
+</p>
+
+
+
 ## Batch calculation
