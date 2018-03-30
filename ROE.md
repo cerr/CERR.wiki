@@ -86,7 +86,7 @@ optS.ROECriteriaPath = [samplePath,filesep,'Criteria'];
 
 *  Click `Plot` to evaluate the available models 
 
-### Plotting outcomes as a function of fraction size or fraction number  
+* ### Plotting outcomes as a function of fraction size or fraction number  
 
 Select between "Vary fraction size" and "Vary no. fractions" to view plots of outcomes vs. fraction size and number, respectively.
 </p>
@@ -95,7 +95,7 @@ Select between "Vary fraction size" and "Vary no. fractions" to view plots of ou
   <img src="https://github.com/aditiiyer/wiki-images/blob/master/ROEPlotByNfrx.png" height="300" width="300">
 </div>
 
-## Displaying clinical limits
+* ### Displaying clinical limits
 ROE incorporates user-defined limits on NTCP and dose-volume constraints. The first operative clinical limit for each protocol is displayed by default, with an additional interface to view selected constraints or to cycle through available constraints in their order of violation. Expandable tool-tips provide information on the violated constraints, scaled fraction size or fraction number resulting in the violation, and the corresponding NTCP and tumor BED. 
 
 <p align = "center">
