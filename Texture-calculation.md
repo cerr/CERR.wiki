@@ -3,7 +3,7 @@
 
 * [Haralick texture](https://github.com/cerr/CERR/wiki/Haralick-texture-features)
 * [Law's texture](https://github.com/cerr/CERR/wiki/Law's-textures)
-* [Patch-wise First-order statistics](https://github.com/cerr/CERR/wiki/Patch-wise-First-order-statistics)
+* [Patch-wise First-order statistics](https://github.com/cerr/CERR/wiki/Patch-wise-first-order-statistics)
 * [Wavelet filter](https://github.com/cerr/CERR/wiki/Wavelet-filter)
 * [Sobel filter](https://github.com/cerr/CERR/wiki/Sobel-filter)
 * [Gabor filter](https://github.com/cerr/CERR/wiki/Gabor-filter)
