@@ -17,6 +17,7 @@ mask3M  =  getUniformStr(structNum, planC);
 
 % Get bounds of ROI
 [minr, maxr, minc, maxc, mins, maxs] = compute_boundingbox(x3D);
+bboxDimV = [minr, maxr, minc, maxc, mins, maxs];
 
 % Compute patch-based statistics
 [patchIntM,patchStatM] = firstOrderStatsByPatch(scan3M,bboxDimV,patchSizeV);
