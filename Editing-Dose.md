@@ -9,7 +9,7 @@
 
 
 <p align="center">
-<img src ="https://github.com/aditiiyer/wiki-images/blob/master/doseColorBar.png">
+<img src ="https://github.com/aditiiyer/wiki-images/blob/a5b02f4f7153d8b582523323037b4df8fc0d7ad3/doseColorBar.png">
 </p>
 
 
