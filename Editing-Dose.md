@@ -4,7 +4,7 @@
 * Dose display can be turned-off by selectine View --> Dose
 * Dose display for an individual view can be selected by right-clicking on that view and then setting the desired doseSet.
 * Dose transparency can be adjusted by moving the scan-dose slider located next to the left-panel.
-* Dose display ranges can be adjusted by setting the colorbar options. These can be set by (i) double-clicking the colorbar  (ii) dragging the triangles at the edges of the colorbar or (iii) selecting View -> Colorbar options as shown below.
+* Dose display ranges can be adjusted by setting the colorbar options. These can be set by (i) double-clicking the colorbar  (ii) dragging the triangles at the edges of the colorbar or (iii) selecting View -> Colorbar options to manually enter colorbar ranges as shown below.
 
 
 
