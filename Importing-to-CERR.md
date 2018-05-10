@@ -17,7 +17,7 @@ CERR can import images and radiation therapy objects from various formats like D
   </p>
 
 
-  + Once the scan is complete, select the patient you would like to import to CERR. Then select 'Import Patient'.
+  + Once the scan is complete, select the patient data to be imported to CERR. Then select 'Import Patient'.
     In case different objects belonging to the same patient have different Study UIDs, select the "Import All" option to combine and import all associated data for a single patient.
 
   <p align="center">
