@@ -11,8 +11,10 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [CERR Google group](https://groups.google.com/forum/#!forum/cerr-forum)
 
 ### Tutorials
-* [Importing DICOM](https://github.com/cerr/CERR/wiki/Importing-to-CERR)
-* [Importing Mha](https://github.com/cerr/CERR/wiki/Importing-Mha)
+* Data import
+  * [Importing DICOM](https://github.com/cerr/CERR/wiki/Importing-to-CERR)
+  * [Importing Mha](https://github.com/cerr/CERR/wiki/Importing-Mha)
+  * [Vendor Specific data](https://github.com/cerr/CERR/wiki/Importing-vendor-specific-data)
 * [Coordinate system](https://github.com/cerr/CERR/wiki/Coordinate-system)
 * [Data Structure (the planC object)](https://github.com/cerr/CERR/wiki/Data-Structure-(The-planC-object))
 * [Directory Structure for the source code](https://github.com/cerr/CERR/wiki/Directory-Structure)
