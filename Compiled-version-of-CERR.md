@@ -1,14 +1,14 @@
 ### Compiling on your own
 
-Compilable files for CERR are distributed at the "compiled" branch on gitHub. Hence, the first step is to download the "compiled" branch of CERR. This can be done using the git bash. After going to the directory where you want to download the files, use the following command to download the "compiled" branch of CERR:
+The first step is to download the "master" branch of CERR. This can be done using the git bash. After switching to the directory where you want to download the files, use the following command to download the "master" branch:
 
-` git clone git@github.com:cerr/CERR.git --branch compiled --single-branch `
+` git clone git@github.com:cerr/CERR.git --branch master --single-branch `
 
-After downloading the "compiled" branch to (say) /home/.../.../linux_compile/, follow the steps listed below to generate the CERR Exceutable file.
+After downloading the "compiled" branch to (say) /home/.../.../linux_master/, follow the steps listed below to generate the CERR Exceutable file.
 
-1. Fire up Matlab. Go to Home --> Set Path. Set the path to "Default". Add /home/.../.../linux_compile/ with sub-directories to the Matlab path.
+1. Fire up Matlab. Go to Home --> Set Path. Set the path to "Default". Add /home/.../.../linux_master/ with sub-directories to the Matlab path.
 2. Issue the following command on Matlab command line:
-`compile_CERR('/home/.../.../linux_compile/CERR', '/home/.../.../target_executable_dir')`
+`compile_CERR('/home/.../.../linux_master/CERR', '/home/.../.../target_executable_dir')`
 3. To test if CERR compiled correctly, change Matlab current directory to `/home/.../.../target_executable_dir` and issue the following command on Matlab command line:
 `!CERR `
 
