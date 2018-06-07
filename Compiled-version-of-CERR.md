@@ -4,7 +4,7 @@ The first step is to download the "master" branch of CERR. This can be done usin
 
 ` git clone git@github.com:cerr/CERR.git --branch master --single-branch `
 
-After downloading the "compiled" branch to (say) /home/.../.../linux_master/, follow the steps listed below to generate the CERR Exceutable file.
+After downloading the "master" branch to (say) /home/.../.../linux_master/, follow the steps listed below to generate the CERR Exceutable file.
 
 1. Fire up Matlab. Go to Home --> Set Path. Set the path to "Default". Add /home/.../.../linux_master/ with sub-directories to the Matlab path.
 2. Issue the following command on Matlab command line:
@@ -15,7 +15,7 @@ After downloading the "compiled" branch to (say) /home/.../.../linux_master/, fo
 Note that it might take couple of minutes for the CERR GUI to load, if this is the first time you are invoking `!CERR`. Subsequent calls to the executable should be fast to load the GUI.
 
 
-### Using the compiled version
-1. Install the [Matlab Component Runtime](http://www.mathworks.com/supportfiles/downloads/R2015b/deployment_files/R2015b/installers/win64/MCR_R2015b_win64_installer.exe). This needs to be installed just once.
-2. Download the Executable version for 64-bit Windows 7 operating system at [CERR binaries](http://www.cerr.info/files/compiled_cerr_win7_64bit_Feb_25_2016.zip).
+### Deploying the compiled version
+1. Install the [Matlab Component Runtime](https://www.mathworks.com/products/compiler/matlab-runtime.html). This needs to be installed just once.
+2. Copy the compiled directory (e.g. '/home/.../.../target_executable_dir' created above) to the computer where CERR is to be deployed.
 
