@@ -1,0 +1,1 @@
+Various parameters for import and display can be set via CERROptions.json. The corresponding CERROptions.m file explains these parameters.
