@@ -48,7 +48,7 @@ where P<sub>25</sub> and P<sub>75</sub> are the  25<sup>th</sup> and 75<sup>th</
 20.  <a href="https://www.codecogs.com/eqnedit.php?latex=Coefficient&space;\&space;of&space;\&space;Variation&space;=&space;\frac{\sigma}{\mu}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Coefficient&space;\&space;of&space;\&space;Variation&space;=&space;\frac{\sigma}{\mu}" title="Coefficient \ of \ Variation = \frac{\sigma}{\mu}" align="middle"/></a>
 
 21. <a href="https://www.codecogs.com/eqnedit.php?latex=Entropy&space;=&space;-&space;\sum_{k=1}^{N_g_l}&space;p_{gl}\times&space;log2(p_{gl})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Entropy&space;=&space;-&space;\sum_{k=1}^{N_g_l}&space;p_{gl}\times&space;log2(p_{gl})" title="Entropy = - \sum_{k=1}^{N_g_l} p_{gl}\times log2(p_{gl})" align="middle"/></a>
-for the set of grey levels X<sub>gl</sub> = {X<sub>gl,1</sub>, X<sub>gl,2</sub>, . . . , X<sub>gl,Nv</sub>} of Nv voxels in the region of interest
+for the set of grey levels X<sub>gl</sub> = {X<sub>gl,1</sub>, X<sub>gl,2</sub>, . . . , X<sub>gl,Nv</sub>} of Nv voxels in the region of interest. X is discretized into bins of uniform width specified by the `binWidth` parameter. The smallest bin is 0 and the largest bin includes X<sub>max</sub>.
 
 ## Examples function call
 
