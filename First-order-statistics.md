@@ -40,7 +40,7 @@ Let X<sub>k</sub> be the intensity of k<sup>th</sup> voxel within the region of 
 17.  <a href="https://www.codecogs.com/eqnedit.php?latex=Robust&space;\&space;mean&space;\&space;absolute&space;\&space;deviation&space;=&space;\frac{\sum_{k=1}^{N_{v,10-90}}|X_{10-90,k}-\bar{X}_{10-90,k}|}{N_{v,10-90}}\\" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Robust&space;\&space;mean&space;\&space;absolute&space;\&space;deviation&space;=&space;\frac{\sum_{k=1}^{N_{v,10-90}}|X_{10-90,k}-\bar{X}_{10-90,k}|}{N_{v,10-90}}\\" title="Robust \ mean \ absolute \ deviation = \frac{\sum_{k=1}^{N_{v,10-90}}|X_{10-90,k}-\bar{X}_{10-90,k}|}{N_{v,10-90}}\\" align="middle"/></a> 
   
 18.  <a href="https://www.codecogs.com/eqnedit.php?latex=Inter-Quartile&space;\&space;Range&space;=&space;P_{75}&space;-&space;P_{25}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Inter-Quartile&space;\&space;Range&space;=&space;P_{75}&space;-&space;P_{25}" title="Inter-Quartile \ Range = P_{75} - P_{25}" align="middle"/></a>  
-where P<sub>25</sub> and P<sub>75</sub> are the  25<sup>th</sup> and 75<sup>th</sup> percentiles of X<sub>gl</sub>, respectively
+where P<sub>25</sub> and P<sub>75</sub> are the  25<sup>th</sup> and 75<sup>th</sup> percentiles of X, respectively
 
 19.  <a href="https://www.codecogs.com/eqnedit.php?latex=Quartile&space;\&space;coefficient&space;\&space;of&space;\&space;Dispersion&space;=&space;\frac{P_{75}-P_{25}}{P_{75}&plus;P_{25}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Quartile&space;\&space;coefficient&space;\&space;of&space;\&space;Dispersion&space;=&space;\frac{P_{75}-P_{25}}{P_{75}&plus;P_{25}}" title="Quartile \ coefficient \ of \ Dispersion = \frac{P_{75}-P_{25}}{P_{75}+P_{25}}" align="middle"/></a>  
 
