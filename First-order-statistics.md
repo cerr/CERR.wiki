@@ -59,6 +59,9 @@ structNum = 1;
 % Intensity offset for the Energy feature. For example, 1000 for CT scans, 0 for PET SUVs.
 ctOffset = 1000;
 
+% Bin-width for Entropy feature. For example, 25 HU for CT scans, 0.2 for PET SUVs.
+binWidth = 25; 
+
 % Call the first order feature calculation function
-statsFeatureS = radiomics_first_order_stats(planC,structNum,ctOffset);
+statsFeatureS = radiomics_first_order_stats(planC,structNum,ctOffset,binWidth);
 ```
