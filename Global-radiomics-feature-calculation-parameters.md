@@ -18,26 +18,32 @@ The next task is to populate the data structures defined above with parameter fi
 The only parameter required is the offset to calculate the rms, energy and total energy features. The image intensities are offset by this value before computing the RMS, Energy and TotalEnergy features. Typically, set to 1000 for CT scans and 0 for other modalities with (+)ve image intensities.
 ````matlab
 paramS.firstOrderParamS.offsetForEnergy = 1000; % 0 for PET SUVs.
+firstOrderParamS.binWidthEntropy = 5; % binwidth to calculate entropy. Typically, the same value is used for discretizing image for higher order (texture) calculation.
 ````
 
 * Higher order feature parameters:  
 ```matlab
-higherOrderParamS.minIntensity = -140; % minimum clipping intensity. Values less than this are clipped to this value.
-higherOrderParamS.maxIntensity = 195; % maximum clipping intensity. Values greater than this are clipped to this value.
-higherOrderParamS.numGrLevels = 32; % number of gray levels
-higherOrderParamS.patchRadius2dV = [1 1 0]; % neighborhood patch radius [rows,cols,slcs]. Note that the third parameter (slices) is 0 for 2-d calculation.
-higherOrderParamS.patchRadius3dV = [1 1 1]; % neighborhood patch radius [rows,cols,slcs]. For this example, the patch will extend 3x3x3 rows/cols/slices.
-higherOrderParamS.imgDiffThresh = 0; % The threshold for similarity (the paramater "a" in the original paper) as defined in NGTDM.
+higherOrderParamS.minIntensity = []; % minimum clipping intensity. Values less than this are clipped to this value.
+higherOrderParamS.maxIntensity = []; % maximum clipping intensity. Values greater than this are clipped to this value.
+higherOrderParamS.minIntensityCutoff = -50; % voxels with intensity lower than this value are ignored. 
+higherOrderParamS.maxIntensityCutoff = 200; % voxels with intensity greater than this value are ignored. 
+higherOrderParamS.numGrLevels = []; % number of gray levels to use. Leave empty to use a fixed binwidth.
+higherOrderParamS.binwidth = 5; % binwidth to discretize an image.
+higherOrderParamS.neighborVoxelOffset = 5; % voxel neighbor distance for Haralick texture calculation.
+higherOrderParamS.patchRadius2dV = [2 2 0]; % patch radius for NGTDM and NGLDM features.
+higherOrderParamS.imgDiffThresh = 0; % difference threshold for NGTDM and NGLDM features.
+higherOrderParamS.patchRadius3dV = [1 1 1]; % patch radius for NGTDM and NGLDM features.
 paramS.higherOrderParamS = higherOrderParamS;
+
 ````
 * Shape feature parameters:  
 ````matlab
-shapeParamS.rcsV = [100 100 100]; % [numRows, numCols, numSlics] to resample the scan. This should be chosen to create a fine enough mesh without too much computational overload.
+shapeParamS.rcsV = []; % [numRows, numCols, numSlics] to resample scan for shape calculation.. This should be chosen to create a fine enough mesh without too much computational overload. Leave empty to use the resolution same as that of the image.
 paramS.shapeParamS = shapeParamS;
 ````
 * Peak/valley feature parameters:  
 ```matlab
-peakValleyParamS.peakRadius = [2 2 0]; % the neighborhood patch radius for averaging intensities.
+peakValleyParamS.peakRadius = [2 2 0]; % neighborhood patch radius for averaging intensities.
 paramS.peakValleyParamS = peakValleyParamS;
 ````
 * IVH feature parameters:  
@@ -50,24 +56,25 @@ paramS.ivhParamS = ivhParamS;
 ````
 
 * Types of features to calculate:
+These are samlpe flags for feature calculation using the 2d neighborhood.
 ````matlab
 whichFeatS.shape = 1;
 whichFeatS.harFeat2Ddir = 1;
-whichFeatS.harFeat2Dcomb = 1;
-whichFeatS.harFeat3Ddir = 1;
-whichFeatS.harFeat3Dcomb = 1;
+whichFeatS.harFeat2Dcomb = 0;
+whichFeatS.harFeat3Ddir = 0;
+whichFeatS.harFeat3Dcomb = 0;
 whichFeatS.rlmFeat2Ddir = 1;
-whichFeatS.rlmFeat2Dcomb = 1;
-whichFeatS.rlmFeat3Ddir = 1;
-whichFeatS.rlmFeat3Dcomb = 1;
+whichFeatS.rlmFeat2Dcomb = 0;
+whichFeatS.rlmFeat3Ddir = 0;
+whichFeatS.rlmFeat3Dcomb = 0;
 whichFeatS.ngtdmFeatures2d = 1;
-whichFeatS.ngtdmFeatures3d = 1;
+whichFeatS.ngtdmFeatures3d = 0;
 whichFeatS.ngldmFeatures2d = 1;
-whichFeatS.ngldmFeatures3d = 1;
+whichFeatS.ngldmFeatures3d = 0;
 whichFeatS.szmFeature2d = 1;
-whichFeatS.szmFeature3d = 1;
+whichFeatS.szmFeature3d = 0;
 whichFeatS.firstOrder = 1;
-whichFeatS.ivh = 1;
+whichFeatS.ivh = 0;
 whichFeatS.peakValley = 1;
 paramS.whichFeatS = whichFeatS;
 ````
