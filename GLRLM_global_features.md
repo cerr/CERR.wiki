@@ -1,4 +1,4 @@
-The feature definitions are available in [IBSI section 4.7](https://arxiv.org/pdf/1612.07003.pdf#section.4.7)
+The feature definitions are available in [IBSI section 3.7](https://arxiv.org/pdf/1612.07003.pdf#section.3.7)
 
 ## Available Run-length features 
 
