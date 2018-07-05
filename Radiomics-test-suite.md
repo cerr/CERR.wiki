@@ -2,7 +2,7 @@ Inter-software tests are written to match CERR's radiomics calculation with ITK 
 
 Test functions use a randomly generated matrix as the input image and a bounded mask. The same matrix and mask are passed to pyradiomics/ITK. Each feature value is compared between with CERR and a percentage value of difference is calculated and displayed. 
 
-The pyradiomics parameter file pyradParams.yamml contains basic settings that will return the features listed below. Customizing these settings is possible by modifying this file following the [pyradiomics documentation](http://pyradiomics.readthedocs.io/en/latest/customization.html?highlight=yaml). The wrapper for pyradiomics is [pyFeatureExtraction.py] which calculates radiomics features using pyradiomics. 
+The pyradiomics parameter file pyradParams.yaml contains basic settings that will return the features listed below. Customizing these settings is possible by modifying this file following the [pyradiomics documentation](http://pyradiomics.readthedocs.io/en/latest/customization.html?highlight=yaml). The wrapper for pyradiomics is [pyFeatureExtraction.py] which calculates radiomics features using pyradiomics. 
 
 The test suite covers the following:
 
