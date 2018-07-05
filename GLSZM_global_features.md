@@ -1,4 +1,4 @@
-The feature definitions are available in [IBSI section 4.8](https://arxiv.org/pdf/1612.07003.pdf#section.4.8)
+The feature definitions are available in [IBSI section 3.8](https://arxiv.org/pdf/1612.07003.pdf#section.3.8)
 
 ## List of available features 
 
