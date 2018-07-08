@@ -25,8 +25,8 @@ paramS.firstOrderParamS.binWidthEntropy = 5; % binwidth to calculate entropy. Ty
 ```matlab
 higherOrderParamS.minIntensity = []; % minimum clipping intensity. Values less than this are clipped to this value.
 higherOrderParamS.maxIntensity = []; % maximum clipping intensity. Values greater than this are clipped to this value.
-higherOrderParamS.minIntensityCutoff = -50; % voxels with intensity lower than this value are ignored. 
-higherOrderParamS.maxIntensityCutoff = 200; % voxels with intensity greater than this value are ignored. 
+higherOrderParamS.minIntensityCutoff = -50; % voxels with intensity lower than this value are ignored. Leave empty to use minimum within the ROI.
+higherOrderParamS.maxIntensityCutoff = 200; % voxels with intensity greater than this value are ignored. Leave empty to use maximum within the ROI. 
 higherOrderParamS.numGrLevels = []; % number of gray levels to use. Leave empty to use a fixed binwidth.
 higherOrderParamS.binwidth = 5; % binwidth to discretize an image.
 higherOrderParamS.neighborVoxelOffset = 5; % voxel neighbor distance for Haralick texture calculation.
@@ -81,5 +81,5 @@ paramS.whichFeatS = whichFeatS;
 
 * The `toQuantizeFlag` flag specifies whether to quantize the input scan 
 ````matlab
-paramS.toQuantizeFlag = 1; % 1: yes quantize, 0: don't quantize, the input scan is already quantized.
+paramS.toQuantizeFlag = 1; % 1: quantize the input scan, 0: don't quantize (the input scan must already be quantized).
 ````
