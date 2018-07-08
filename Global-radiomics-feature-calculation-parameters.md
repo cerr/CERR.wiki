@@ -18,7 +18,7 @@ The next task is to populate the data structures defined above with parameter fi
 The only parameter required is the offset to calculate the rms, energy and total energy features. The image intensities are offset by this value before computing the RMS, Energy and TotalEnergy features. Typically, set to 1000 for CT scans and 0 for other modalities with (+)ve image intensities.
 ````matlab
 paramS.firstOrderParamS.offsetForEnergy = 1000; % 0 for PET SUVs.
-firstOrderParamS.binWidthEntropy = 5; % binwidth to calculate entropy. Typically, the same value is used for discretizing image for higher order (texture) calculation.
+paramS.firstOrderParamS.binWidthEntropy = 5; % binwidth to calculate entropy. Typically, the same value is used for discretizing image for higher order (texture) calculation.
 ````
 
 * Higher order feature parameters:  
