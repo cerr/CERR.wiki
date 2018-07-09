@@ -41,3 +41,5 @@ featS = calcGlobalRadiomicsFeatures(scanNum, structNum, paramS, planC);
 #### [Batch calculate Global Radiomics features](https://github.com/adityaapte/CERR/wiki/Example1-batch-calculate-global-radiomics-features-for-the-patient-cohort): This is an example to calculate global radiomics for a cohort of patients. It assumes that the anatomical structure is consistently named across the entire cohort.
 #### [Convert the output of calcGlobalRadiomicsFeatures.m to an analyzable matrix](https://github.com/adityaapte/CERR/wiki/Convert-the-output-of-calcGlobalRadiomicsFeatures.m-to-analyzable-matrix-format): The `calcGlobalRadiomicsFeatures.m` wrapper outputs the features as a Matlab structure array. This example shows how to convert this output to a matrix suitable for statistical analysis.
 
+## Citing CERR radiomics:  
+Apte AP, Iyer A, Crispin-Ortuzar M, Pandya R, V.van Dijk L, Spezi E, Thor M, Um H, Veeraraghavan H, Oh JH, Shukla-Dave A, Deasy JO (2018). Technical Note: Extension of CERR for computational radiomics: a comprehensive MATLAB platform for reproducible radiomics research. Medical Physics, In Press. PMID: 29896896
