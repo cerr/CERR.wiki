@@ -18,7 +18,7 @@ The next task is to populate the data structures defined above with parameter fi
 The only parameter required is the offset to calculate the rms, energy and total energy features. The image intensities are offset by this value before computing the RMS, Energy and TotalEnergy features. Typically, set to 1000 for CT scans and 0 for other modalities with (+)ve image intensities.
 ````matlab
 paramS.firstOrderParamS.offsetForEnergy = 1000; % 0 for PET SUVs.
-paramS.firstOrderParamS.binWidthEntropy = 5; % binwidth to calculate entropy. Typically, the same value is used for discretizing image for higher order (texture) calculation.
+paramS.firstOrderParamS.binWidthEntropy = 25; % binwidth to calculate entropy. Typically, the same value is used for discretizing image for higher order (texture) calculation.
 ````
 
 * Higher order feature parameters:  
@@ -28,7 +28,7 @@ higherOrderParamS.maxIntensity = []; % maximum clipping intensity. Values greate
 higherOrderParamS.minIntensityCutoff = -50; % voxels with intensity lower than this value are ignored. Leave empty to use minimum within the ROI.
 higherOrderParamS.maxIntensityCutoff = 200; % voxels with intensity greater than this value are ignored. Leave empty to use maximum within the ROI. 
 higherOrderParamS.numGrLevels = []; % number of gray levels to use. Leave empty to use a fixed binwidth.
-higherOrderParamS.binwidth = 5; % binwidth to discretize an image.
+higherOrderParamS.binwidth = 25; % binwidth to discretize an image.
 higherOrderParamS.neighborVoxelOffset = 5; % voxel neighbor distance for Haralick texture calculation.
 higherOrderParamS.patchRadius2dV = [2 2 0]; % patch radius for NGTDM and NGLDM features.
 higherOrderParamS.imgDiffThresh = 0; % difference threshold for NGTDM and NGLDM features.
