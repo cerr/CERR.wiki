@@ -13,41 +13,49 @@ featureFileName = fullfile(saveDir,'FEATURES.mat');
 
 
 % Define the calculation Parameters
-firstOrderParamS = struct;
+
+firstOrderParamsS = struct;  
 higherOrderParamS = struct;
 shapeParamS = struct;
 peakValleyParamS = struct;
 ivhParamS = struct;
+whichFeatS = struct;
 
-firstOrderParamS.offsetForEnergy = 1000;
-firstOrderParamS.binWidthEntropy = 5;
-paramS.firstOrderParamS = firstOrderParamS;
+% populate the data structures defined above with parameter fields and values.  
 
-shapeParamS.rcsV = [];
-paramS.shapeParamS = shapeParamS;
+% First order feature parameters: 
+paramS.firstOrderParamS.offsetForEnergy = 1000; % 0 for PET SUVs.
+paramS.firstOrderParamS.binWidthEntropy = 25; % binwidth to calculate entropy. Typically, the same value is used for discretizing image for higher order (texture) calculation.
 
-higherOrderParamS.minIntensity = [];
-higherOrderParamS.maxIntensity = [];
-higherOrderParamS.minIntensityCutoff = -38;
-higherOrderParamS.maxIntensityCutoff = 195;
-higherOrderParamS.numGrLevels = [];
-higherOrderParamS.binwidth = 5;
-higherOrderParamS.neighborVoxelOffset = 5;
-higherOrderParamS.patchRadius2dV = [2 2 0];
-higherOrderParamS.imgDiffThresh = 0;
-higherOrderParamS.patchRadius3dV = [1 1 1]; 
+% Higher order feature parameters:  
+higherOrderParamS.minIntensity = []; % minimum clipping intensity. Values less than this are clipped to this value.
+higherOrderParamS.maxIntensity = []; % maximum clipping intensity. Values greater than this are clipped to this value.
+higherOrderParamS.minIntensityCutoff = -50; % voxels with intensity lower than this value are ignored. Leave empty to use minimum within the ROI.
+higherOrderParamS.maxIntensityCutoff = 200; % voxels with intensity greater than this value are ignored. Leave empty to use maximum within the ROI. 
+higherOrderParamS.numGrLevels = []; % number of gray levels to use. Leave empty to use a fixed binwidth.
+higherOrderParamS.binwidth = 25; % binwidth to discretize an image.
+higherOrderParamS.neighborVoxelOffset = 5; % voxel neighbor distance for Haralick texture calculation.
+higherOrderParamS.patchRadius2dV = [2 2 0]; % patch radius for NGTDM and NGLDM features.
+higherOrderParamS.imgDiffThresh = 0; % difference threshold for NGTDM and NGLDM features.
+higherOrderParamS.patchRadius3dV = [1 1 1]; % patch radius for NGTDM and NGLDM features.
 paramS.higherOrderParamS = higherOrderParamS;
 
-peakValleyParamS.peakRadius = [2 2 0];
+% Shape feature parameters:  
+shapeParamS.rcsV = []; % [numRows, numCols, numSlics] to resample scan for shape calculation.. This should be chosen to create a fine enough mesh without too much computational overload. Leave empty to use the resolution same as that of the image.
+paramS.shapeParamS = shapeParamS;
+
+% Peak/valley feature parameters
+peakValleyParamS.peakRadius = [2 2 0]; % neighborhood patch radius for averaging intensities.
 paramS.peakValleyParamS = peakValleyParamS;
 
-ivhParamS.xAbsForVxV =  -38:10:195;
-ivhParamS.xForIxV = 10:10:90; % percentage volume
-ivhParamS.xAbsForIxV = 5:10:200; % absolute volume [cc]
-ivhParamS.xForVxV = 10:10:90; % percent intensity cutoff
+% IVH feature parameters:  
+ivhParamS.xAbsForVxV = -140:10:100; % CT, 0:2:28; % PET. Vector of absolute intensities.
+ivhParamS.xForIxV = 10:10:90; % Vector of percentage volumes
+ivhParamS.xAbsForIxV = 10:20:200; % Vector of absolute volumes [cc]
+ivhParamS.xForVxV = 10:10:90; % Vector of percent intensity cutoff
 paramS.ivhParamS = ivhParamS;
 
-whichFeatS = struct;
+% Types of features to calculate (for example, 2d neighborhood)
 whichFeatS.shape = 1;
 whichFeatS.harFeat2Ddir = 1;
 whichFeatS.harFeat2Dcomb = 0;
@@ -76,9 +84,7 @@ dirS(1:2) = [];
 
 % Extract radiomics features
 for iFile = 1:length(dirS)
-    
-    %try
-       
+           
     fname = dirS(i).name;
     
     fullFname = fullfile(dirName,fname);
