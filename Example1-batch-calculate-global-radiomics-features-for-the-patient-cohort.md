@@ -85,7 +85,7 @@ dirS(1:2) = [];
 % Extract radiomics features
 for iFile = 1:length(dirS)
            
-    fname = dirS(i).name;
+    fname = dirS(iFile).name;
     
     fullFname = fullfile(dirName,fname);
     
