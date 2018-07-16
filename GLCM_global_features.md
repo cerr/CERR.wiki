@@ -31,7 +31,7 @@ measures skewness of the GLCM matrix and is believed to gauge the perceptual con
 <br>
 
 **5. Cluster Tendency**
-is a measure of groupings of voxels with similar gray-level values.
+is a measure of groupings of voxels with similar gray-level values. It has been shown by [Aerts et al](http://pyradiomics.readthedocs.io/en/latest/removedfeatures.html) that this features is equivalent to sum variance. Hence, it is a measure of heterogeneity that places higher weights on neighboring intensity level pairs that deviate more from the mean [Aerts et al](http://pyradiomics.readthedocs.io/en/latest/removedfeatures.html).
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g}_{i=1}\sum^{N_g}_{j=1}&space;((i-\mu)&plus;(j-\mu))^2&space;p(i,j)" title="\sum^{N_g}_{i=1}\sum^{N_g}_{j=1} ((i-\mu)+(j-\mu))^2 p(i,j)" /></a>
 </div>
@@ -59,7 +59,7 @@ measures the disorder related to the gray level difference distribution of the i
 <br>
 
 **9. Dissimilarity (Difference Average)**
-measures the mean of the gray level difference distribution of the image
+measures the mean of the gray level difference distribution of the image. A larger value implies greater disparity in intensity values among neighboring voxels.
 <div style="width:100%;text-align:center;">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sum^{N_g-1}_{k=0}{kp_{x-y}(k)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sum^{N_g-1}_{k=0}{kp_{x-y}(k)}" title="\sum^{N_g-1}_{k=0}{kp_{x-y}(k)}" /></a>
 </div>
