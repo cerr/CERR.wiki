@@ -1,4 +1,4 @@
-Quantizing a scan matrix refers to binning the continuous intensities into bins. The bins can be created by fixing the total number of bins or the bin width.
+Quantizing a scan matrix refers to binning the continuous intensities into bins. The bins can be created by fixing the **_number of bins_** or the **_bin width_**.
 
 ## Fixed number of bins
 
