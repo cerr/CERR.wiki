@@ -147,7 +147,7 @@ or a cell arrray of length `size(offsetsM,1)` containing the RLMs of size `(numG
 Generate flags for individual features
 ````
 rlmFeatC = {'sre',    'lre',    'gln',    'glnNorm',    'rln',    'rlnNorm',    'rp',    'lglre',...
-    'hglre',    'srlgle',    'srhgle',    'lrlgle',    'lrhgle',    'glv',    'rlv'};
+    'hglre',    'srlgle',    'srhgle',    'lrlgle',    'lrhgle',    'glv',    'rlv', 're'};
 rlmFlagS = cell2struct(num2cell(ones(size(rlmFeatC))),rlmFeatC,2);
 
 ````
