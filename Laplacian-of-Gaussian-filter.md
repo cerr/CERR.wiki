@@ -8,11 +8,11 @@ CERR provides a recursive implementation of the LoG filter for improved speed.
 log3M = recursiveLOG(img3M,sigma,PixelSizeV)
 ````
 
-img3M      : 3D image
-sigma      : Gaussian smoothing width in physical units (mm).
-PixelSizeV : 3-element vector containing physical sizes of voxels along y, x and z dimensions. 
-             Note: Must be in mm to match DICOM/ITK.
-
+* *img3M*: 3D image  
+* *sigma*: Gaussian smoothing width in physical units (mm).  
+* *PixelSizeV* : 3-element vector containing physical sizes of voxels along y, x and z dimensions.   
+             Note: Must be in mm to match DICOM/ITK.  
+  
 ## Example
 ```` matlab
 %Get scan array
@@ -41,4 +41,4 @@ log3M = recursiveLOG(scan3M,sigma,PixelSizeV);
 
 ## References
 1. [Improving Deriche-style recursive Gaussian filters](https://www.mathworks.com/help/images/ref/fspecial.html#f2-294801)
-2. [ITK]
+2. [ITK](https://itk.org/Doxygen/html/classitk_1_1LaplacianRecursiveGaussianImageFilter.html)
