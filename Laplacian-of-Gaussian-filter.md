@@ -1,21 +1,44 @@
-The Laplacian is a measure of the second spatial derivative of an image, that captures rapid intensity change. To reduce the noise-sensitivity in approximating a second derivative measurement, smoothing is first performed using a Gaussian filter. These two operations are combined in the Laplacian of Gaussian (LoG) filter.
+The Laplacian is a measure of the second spatial derivative of an image, that captures rapid changes in intensity. To reduce the noise-sensitivity in approximating a second derivative measurement, smoothing is first performed using a Gaussian filter. These two operations are combined in the Laplacian of Gaussian (LoG) filter.
 
-## Gaussian filter  
+## Recursive LoG
+CERR provides a recursive implementation of the LoG filter for improved speed.
 
-A Gaussian filter of size _NxN_ is approximated by the kernel:
+## Usage
+```` matlab
+log3M = recursiveLOG(img3M,sigma,PixelSizeV)
+````
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=h_g(x,y)&space;=&space;e^{-\frac{(x^2&plus;y^2)}{2\sigma^2}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?h_g(x,y)&space;=&space;e^{-\frac{(x^2&plus;y^2)}{2\sigma^2}}" title="h_g(x,y) = e^{-\frac{(x^2+y^2)}{2\sigma^2}}" /></a>  
+img3M      : 3D image
+sigma      : Gaussian smoothing width in physical units (mm).
+PixelSizeV : 3-element vector containing physical sizes of voxels along y, x and z dimensions. 
+             Note: Must be in mm to match DICOM/ITK.
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=x&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}&space;\&space;,&space;\&space;\&space;y&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?x&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}&space;\&space;,&space;\&space;\&space;y&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}" title="x = -\frac{N-1}{2},...\frac{N-1}{2} \ , \ \ y = -\frac{N-1}{2},...\frac{N-1}{2}" /></a>
+## Example
+```` matlab
+%Get scan array
+global planC
+indexS = planC{end};
+scanNum = 1;
+scan3M = single(planC{indexS.scan}(scanNum).scanArray) - ...
+        planC{indexS.scan}(scanNum).scanInfo(1).CTOffset;
 
-## Laplacian of Gaussian filter
+%Define sigma (mm)
+sigma = 3;
 
-The _NxN_ LoG kernel is given by
+%Get voxel size (mm)
+dy = planC{indexS.scan}(scanNum).scanInfo(1).grid1Units;
+dx = planC{indexS.scan}(scanNum).scanInfo(1).grid2Units;
+dz = planC{indexS.scan}(scanNum).scanInfo(2).zValue - ...
+     planC{indexS.scan}(scanNum).scanInfo(1).zValue;
+dx = abs(dx);
+dy = abs(dy);
+dz = abs(dz);
+PixelSizeV = [dy, dx, dz]*10; % convert from cm to mm
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=h(x,y)&space;=&space;\frac{(x^2&space;&plus;&space;y^2&space;-&space;2\sigma^2)&space;h_g(x,y)}{\sigma^4\sum_x\sum_y&space;h_g(x,y)}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?h(x,y)&space;=&space;\frac{(x^2&space;&plus;&space;y^2&space;-&space;2\sigma^2)&space;h_g(x,y)}{\sigma^4\sum_x\sum_y&space;h_g(x,y)}" title="h(x,y) = \frac{(x^2 + y^2 - 2\sigma^2) h_g(x,y)}{\sigma^4\sum_x\sum_y h_g(x,y)}" /></a>
-
-<a href="https://www.codecogs.com/eqnedit.php?latex=x&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}&space;\&space;,&space;\&space;\&space;y&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?x&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}&space;\&space;,&space;\&space;\&space;y&space;=&space;-\frac{N-1}{2},...\frac{N-1}{2}" title="x = -\frac{N-1}{2},...\frac{N-1}{2} \ , \ \ y = -\frac{N-1}{2},...\frac{N-1}{2}" /></a>
-
+%LoG filter
+log3M = recursiveLOG(scan3M,sigma,PixelSizeV);
+````
 
 ## References
-1. [Mathworks documentation](https://www.mathworks.com/help/images/ref/fspecial.html#f2-294801)
+1. [Improving Deriche-style recursive Gaussian filters](https://www.mathworks.com/help/images/ref/fspecial.html#f2-294801)
+2. [ITK]
