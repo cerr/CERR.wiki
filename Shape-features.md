@@ -50,6 +50,13 @@ shapeS = getShapeParams(structNum,planC)
 
 ```
 
+Mesh calculation might run out of memory in case of very fine resolution. Downsampling helps in such situations. Just provide the additional input which specifies the number of rows/columns/slices to downsample the region of interest. For example,
+
+````
+rcsV = [30,30,20];
+shapeS = getShapeParams(structNum,planC,rcsV);
+````
+
 Shape calculation also accepts binary matrix containing the structure segmentation. The following example demonstrates such a calculation. 
 
 ```` matlab
