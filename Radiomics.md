@@ -26,20 +26,23 @@ The [radiomics test suite](https://github.com/adityaapte/CERR/wiki/Radiomics-tes
 
 ## Examples
 #### Wrapper function for feature calculation
-```` matlab
-global planC
-scanNum = 1;
-structNum = 1;
-featS = calcGlobalRadiomicsFeatures(scanNum, structNum, paramS, planC);
-````
 `calcGlobalRadiomicsFeatures` is the wrapper function for calculating all types of global Radiomics features. It requires the follownig input parameters:
   * scanNum: The index of the scan or the texture map (stored as pseudo scan).  
   * structNum: The index of the structure number (as in planC{indexS.structures}).  
   * paramS: [The parameters used for feature calculation](https://github.com/adityaapte/CERR/wiki/Global-radiomics-feature-calculation-parameters). 
-  * planC: CERR's planC object. Can be accessed by `global planC` or by loading the CERR file in Matlab.  
+  * planC: CERR's planC object. Can be accessed by `global planC` or by loading the CERR file in Matlab.
+```` matlab
+paramFileName = 'path/to/json/file/containing/radiomics_settings.json';
+paramS = getRadiomicsParamTemplate(paramFileName);
+global planC
+indexS = planC{end};
+strC = {planC{indexS.structures}.structureName};
+structNum = getMatchingIndex(paramS.structuresC{1},strC,'exact');
+scanNum = getStructureAssociatedScan(structNum,planC);
+featS = calcGlobalRadiomicsFeatures(scanNum, structNum, paramS, planC);
+````
 #### [Obtain scan values within an ROI for the patient cohort](https://github.com/adityaapte/CERR/wiki/example-to-obtain-scan-values-within-an-roi-for-the-patient-cohort): This is an example to obtain the scan values from each and every voxel within the region of interest for the cohort of patients. This can be useful to determine the optimal number of discretization levels required for feature calculation.
 #### [Batch calculate Global Radiomics features](https://github.com/adityaapte/CERR/wiki/Example1-batch-calculate-global-radiomics-features-for-the-patient-cohort): This is an example to calculate global radiomics for a cohort of patients. It assumes that the anatomical structure is consistently named across the entire cohort.
-#### [Convert the output of calcGlobalRadiomicsFeatures.m to an analyzable matrix](https://github.com/adityaapte/CERR/wiki/Convert-the-output-of-calcGlobalRadiomicsFeatures.m-to-analyzable-matrix-format): The `calcGlobalRadiomicsFeatures.m` wrapper outputs the features as a Matlab structure array. This example shows how to convert this output to a matrix suitable for statistical analysis.
 
 ## Citing CERR radiomics:  
 Apte AP, Iyer A, Crispin-Ortuzar M, Pandya R, V.van Dijk L, Spezi E, Thor M, Um H, Veeraraghavan H, Oh JH, Shukla-Dave A, Deasy JO (2018). Technical Note: Extension of CERR for computational radiomics: a comprehensive MATLAB platform for reproducible radiomics research, Med. Phys., 45 (8), pp. 3713–3720, August 2018. PMID: 29896896
