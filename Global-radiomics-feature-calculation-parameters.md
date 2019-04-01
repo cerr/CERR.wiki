@@ -1,3 +1,124 @@
+Parameters used for radiomics calculation are supplied via user-defined .json file. Users can create a copy of the [template .json file](https://github.com/cerr/CERR/blob/master/CERR_core/PlanMetrics/heterogenity_metrics/sample_radiomics_extraction_settings.json) and modify as per the dataset. Following sections describe various elements of radiomics settings in details.
+
+## Structure names:
+Names of structures to extract radiomics are specified via the ````structures```` field. Users can standardize structure names by using [this](https://github.com/cerr/CERR/wiki/CERR-Extractor:-Fusing-DVH-data-with-outcomes) tool. An example definition of ````structures```` field with two structures, ````roi1```` and ````roi2```` is as shown below:
+````
+"structures": ["roi1","roi2"]
+````
+
+## Image types:
+Radiomics can be calculated for the original and the derived images. All derived images under the [texture calculation](https://github.com/cerr/CERR/wiki/Texture-calculation) are supported. An example definition of ````imageType```` field with ````original```` and ````wavelet```` filtered images is as shown below:
+````
+"imageType": {
+  		  "Original": {},
+		  "Wavelets": {
+				"Wavelets": "Haar",
+				"Index": "",
+				"Direction": "HLH"
+			      }
+
+              }
+````
+
+## Settings for various features:
+Settings for various types of radiomics features are specified within the ````settings```` dictionary. Additionally, the ````perturbation```` dictionary specifies the sequence of perturbation chains ([Zwanenburg et al](https://www.nature.com/articles/s41598-018-36938-4)) to be applied before feature extraction. This dictionary can be left empty in case no perturbation is to be applied. Note this dictionary will be left empty for radiomics extraction for outcomes modeling.
+
+````
+"settings": {		   
+
+		   "resample": {
+				 "resolutionXCm": 0.1, # resampling resolution in L-R
+				 "resolutionYCm": 0.1, # resampling resolution in A-P
+				 "resolutionZCm": 0.1, # resampling resolution in S-I
+				 "interpMethod": "sinc" # "linear" or "sinc"
+			       },
+
+		   "perturbation": {
+				      "sequence": "RV",
+				      "angle2DStdDeg": 7,
+				      "volScaleStdFraction": 0.1,
+				      "superPixVol": 0.005
+			           },
+
+		   "firstOrder" :{ 
+				   "binWidthEntropy": 25,
+				   "offsetForEnergy": 0
+                                 },
+
+		   "texture" :{ 
+				"binwidth": 25,
+				"minIntensity": 0,
+				"maxIntensity": 500,
+                                "directionality": "2D",
+				"avgType": "feature",
+				"voxelOffset": 1,
+				"patchRadiusVox": [3, 3, 3],
+				"imgDiffThresh": 10
+                              },
+
+		   "shape" :{ 
+			       "rcs": []
+                            },
+
+		  "peakValley" :{ 
+				   "peakRadius": [2, 2, 0],
+				   "units": "vox"	
+                                },
+
+		  "ivh" :{ 
+			    "binwidth": 0.1,
+			    "xForIxPct": [20, 30, 40],
+			    "xForIxCc": [200,300,400],
+			    "xForVxPct": [10, 30, 30],
+			    "xForVxAbs": [0, 10, 30]		
+                         }		   	
+
+}
+
+````
+
+## Features
+Extraction of features belonging to a particular class is specified via ````featureClass```` dictionary. The dictionary for each feature class contains the ````featureList```` field which lists the features required for that class. If ````featureList```` contains ````all````, then all features will be generated for that class.
+
+````
+"featureClass":{
+			
+
+        "shape": {
+			    	   "featureList": ["compactness","sphericity"]
+                 },
+
+        "firstOrder": {
+			    	  "featureList": ["totalEnergy"]
+	              },
+
+	"glcm": {
+			    	  "featureList": ["all"]
+                },
+
+	"glrlm": {
+			    	  "featureList": ["RLN"]
+                                 
+	         },
+
+	"glszm": {
+			          
+                 },
+
+	"gldm": {
+			    
+                },
+
+	"gtdm": {			    	
+                                  
+	         }
+
+               }
+
+````
+
+
+
 The parameters supplied to the global radiomics feature calculation are supplied via the `paramS` Matlab data structure. `paramS` has 5 fields containing the parameters required for calculating the first order, higher order, shape, peak/valley and IVH based features.  
 
 First, initialize Matlab data structures for each type of global radiomics feature 
