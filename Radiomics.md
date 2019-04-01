@@ -25,7 +25,7 @@ featureS = getNcomms5006Feature(structNum,planC)
 The [radiomics test suite](https://github.com/adityaapte/CERR/wiki/Radiomics-test-suite) tests CERR's radiomics feature calculation with open-source software [ITK](https://itk.org/) and  [pyradiomics](https://github.com/Radiomics/pyradiomics). Tests are provided for scalar features as well as pre-processing filters such as Wavelet and Laplacian Of Gaussian.
 
 ## Examples
-#### Wrapper function for feature calculation
+#### [Wrapper function for radiomics calculation](https://github.com/adityaapte/CERR/wiki/example-wrapper_function_for_radiomics_calculation): This is an example to demonstrate using the `calcGlobalRadiomicsFeatures` wrapper function to extract radiomics features.
 `calcGlobalRadiomicsFeatures` is the wrapper function for calculating all types of global Radiomics features. It requires the follownig input parameters:
   * scanNum: The index of the scan or the texture map (stored as pseudo scan).  
   * structNum: The index of the structure number (as in planC{indexS.structures}).  
