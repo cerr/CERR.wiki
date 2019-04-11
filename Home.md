@@ -14,7 +14,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * Data import
   * [Importing DICOM](https://github.com/cerr/CERR/wiki/Importing-to-CERR)
   * [Importing Mha](https://github.com/cerr/CERR/wiki/Importing-Mha)
-  * [Importing NIfTI data](https://github.com/cerr/CERR/wiki/Importing-nifti)
+  * [Importing NIfTI data](https://github.com/cerr/CERR/wiki/Importing-NIfTI-data)
   * [Vendor Specific data](https://github.com/cerr/CERR/wiki/Importing-vendor-specific-data)
 * [Coordinate system](https://github.com/cerr/CERR/wiki/Coordinate-system)
 * [Data Structure (the planC object)](https://github.com/cerr/CERR/wiki/Data-Structure-(The-planC-object))
