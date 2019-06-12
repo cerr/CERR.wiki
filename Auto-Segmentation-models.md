@@ -1,6 +1,6 @@
 ## Classes of available models 
 
-| SITE          | ORGAN         | Model  |  Reference    | Container  |
+| SITE          | ORGAN/S         | Model  |  Reference    | Container  |
 | ------------- |:-------------:| -----: |:-------------:|:-------------:|
 |   LUNG    |       |     |               |      |
 |   LUNG    |       |     |               |      |
