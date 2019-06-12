@@ -16,4 +16,6 @@ The following dependencies are required to run deep-learning auto-segmentation m
 If you are using Windows operating system, here are instructions to set-up Singularity over Vagrant.
 
 ## Example
+* Starting from DICOM
+* Starting from CERR planC
 
