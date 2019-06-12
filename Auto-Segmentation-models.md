@@ -1,11 +1,8 @@
 ## Classes of available models 
 
-| SITE          | ORGAN/S         | Model  |  Reference    |
-| ------------- |:-------------:| -----: |:-------------:|
-|   LUNG    |       |     |               |
-|   LUNG    |       |     |               |
-|   LUNG    |       |     |               |
-|   LUNG    |       |     |               |
-|   LUNG    |       |     |               |
-|   Head & Neck    |       |     |           |
-|   Prostate    |       |     |               |
+| SITE          | Modality    | ORGAN/S         | Model  |  Reference    |
+| ------------- |:-------------:|:-------------:| -----: |:-------------:|
+|   LUNG    |  CT  | Heart,...,...      |     |               |
+|   LUNG    |  MRI  |  Nodules     |     |               |
+|   Head & Neck    |  CT  |       |     |           |
+|   Prostate    |  MRI  |       |     |               |
