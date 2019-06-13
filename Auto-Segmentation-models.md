@@ -13,8 +13,8 @@ The following dependencies are required to run deep-learning auto-segmentation m
 * Singularity 3.0 or above
 * CUDA-capable driver
 
-If you are using Windows operating system, [here]() are instructions to set-up Singularity over Vagrant.
+If you are using Windows operating system, [here](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) are instructions to set-up Singularity over Vagrant.
 
 ## Example
-* [Starting from DICOM]()
-* [Starting from CERR planC]()
+* [Starting from DICOM](https://github.com/cerr/CERR/wiki/Starting-DL-Segmentation-from-DICOM)
+* [Starting from CERR planC](https://github.com/cerr/CERR/wiki/Starting-DL-Segmentation-from-planC)
