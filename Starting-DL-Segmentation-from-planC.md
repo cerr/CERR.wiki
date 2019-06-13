@@ -30,7 +30,6 @@ The Linux Server must have Singularity 3.0 or above installed: [https://www.syla
 `}`
 
 
-
 3. Load a planC CERR on the windows client machine
 
 
