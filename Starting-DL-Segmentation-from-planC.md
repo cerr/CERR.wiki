@@ -1,0 +1,1 @@
+Follow the steps below to execute the container for segmentation starting from planC file. It requires Matlab and Singularity to be installed on the Linux machine.
