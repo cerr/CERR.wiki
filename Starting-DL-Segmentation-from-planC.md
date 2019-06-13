@@ -42,11 +42,11 @@ Ex.:
 
 `global planC`
 
-`sessionPath = 'W:\Rutu\UPenn Heart Singularity Container\ClientSessionDir';`
+`sessionPath = 'W:\ClientSessionDir';`
 
 `algorithm = 'CT_Heart_DeepLab';`
 
-`sshConfigFile = 'W:\Rutu\UPenn Heart Singularity Container\ServerJsonConfig\serverConfig.json';`
+`sshConfigFile = 'W:\ServerJsonConfig\serverConfig.json';`
 
 `containerPath = ''; %defined in serverConfig.json for Client-Server Configuration `
 
