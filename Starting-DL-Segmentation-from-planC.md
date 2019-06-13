@@ -50,6 +50,5 @@ Ex.:
 
 `containerPath = ''; %defined in serverConfig.json for Client-Server Configuration `
 
-
 `planC = runSegForPlanC(planC,sessionPath,algorithm,sshConfigFile,containerPath)`
  
