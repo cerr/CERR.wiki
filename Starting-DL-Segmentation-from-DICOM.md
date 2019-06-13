@@ -1,4 +1,4 @@
-Follow the steps below to execute the container for segmentation starting from DICOM images. It requires Matlab and Singularity to be installed on the Linux machine. 
+Follow the steps below to execute the container for segmentation starting from DICOM images. In this example the container is executed on Linux host machine and requires Matlab and Singularity installed. 
 
 * Install Singularity 3.0 or higher on your Linux machine
 (https://www.sylabs.io/guides/3.0/user-guide/quick_start.html)
