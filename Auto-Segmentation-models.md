@@ -4,7 +4,6 @@
 | ------------- |:-------------:|:-------------:| -----: |:-------------:|
 |   LUNG    |  CT  | Heart, Heart Structures, Pericardium, Atria, Ventricles      |DeepLab, Pytorch     |               |
 |   LUNG    |  CT|  Nodules     |incremental MRRN, Keras, Tensorflow     |               |
-|   Head & Neck    |  CT  |       |     |           |
 |   Prostate    |  MRI  | Bladder, Prostate and Seminal Vesicles (CTV), Penile Bulb, Rectum, Urethra and Rectal Spacer     |DeepLabV3+, Tensorflow-GPU     |               |
 
 
