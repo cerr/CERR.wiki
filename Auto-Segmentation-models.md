@@ -2,8 +2,8 @@
 
 | SITE          | Modality    | ORGAN/S         | Model  |  Reference    |
 | ------------- |:-------------:|:-------------:| -----: |:-------------:|
-|   LUNG    |  CT  | Heart,...,...      |     |               |
-|   LUNG    |  MRI  |  Nodules     |     |               |
+|   LUNG    |  CT  | Heart, Heart Structures, Pericardium, Atria, Ventricles      |DeepLab, Pytorch     |               |
+|   LUNG    |  CT|  Nodules     |incremental MRRN, Keras, Tensorflow     |               |
 |   Head & Neck    |  CT  |       |     |           |
 |   Prostate    |  MRI  |       |     |               |
 
@@ -16,6 +16,5 @@ The following dependencies are required to run deep-learning auto-segmentation m
 If you are using Windows operating system, here are instructions to set-up Singularity over Vagrant.
 
 ## Example
-* Starting from DICOM
-* Starting from CERR planC
-
+* [Starting from DICOM]()
+* [Starting from CERR planC]()
