@@ -1,5 +1,5 @@
 ## Introduction
- Patch-wise texture features are derived from the local neighborhoods around each voxel in an image. The resulting "filtered" image can be used for [radiomics feature extraction](https://github.com/cerr/CERR/wiki/Radiomics) or image segmentation. CERR can be used to compute the following categories of textures:
+ Patch-wise texture features are derived from the local neighborhoods around each voxel in an image. The resulting "filtered" image can be used for [radiomics feature extraction](https://github.com/cerr/CERR/wiki/Radiomics), image segmentation etc. CERR supports the following categories of textures:
 
 * [Haralick texture](https://github.com/cerr/CERR/wiki/Haralick-texture-features)
 * [Law's texture](https://github.com/cerr/CERR/wiki/Law's-textures)
@@ -8,6 +8,7 @@
 * [Sobel filter](https://github.com/cerr/CERR/wiki/Sobel-filter)
 * [Gabor filter](https://github.com/cerr/CERR/wiki/Gabor-filter)
 * [Laplacian of Gaussian filter](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter)
+* CoLlage
 
 ## Computing texture maps
 
@@ -33,12 +34,12 @@ planC = createTextureMaps(scanNum,structNum,ftype,paramS,label,planC);
 
 **1. Haralick co-occurrence**
  
-Optional parameters
+Optional parameters (for image quantization)
       
 * paramS.minIntensity.val   
 * paramS.maxIntensity.val   
 * paramS.binWidth.val   
-          
+         
 Required parameters:  
   
 * paramS.NumLevels.val       :  No. gray levels
