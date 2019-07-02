@@ -9,7 +9,9 @@
 * [Gabor filter](https://github.com/cerr/CERR/wiki/Gabor-filter)
 * [Laplacian of Gaussian filter](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter)
 
-## Graphical user interface
+## Computing texture maps
+
+### A. Graphical interface
 
 <p align="center">
 <img src="https://github.com/aditiiyer/wiki-images/blob/master/TextureGUI.png" alt>  
@@ -20,4 +22,91 @@ Eg.: 3-D wavelets filter.</em>
 
 
 
-## Batch calculation
+### B. Code
+
+``` matlab
+planC = createTextureMaps(scanNum,structNum,ftype,paramS,label,planC);  
+```
+`ftype` is the class of texture to be computed. Supported classes include 'HaralickCooccurance', 'Wavelets', 'Sobel', 'LoG', 'Gabor', 'FirstOrderStatistics', 'LawsConvolution', and 'CoLlage'.
+
+`paramS` is a dictionary of parameters specific to each texture class:
+
+**1. Haralick co-occurrence**
+ 
+Optional parameters
+      
+* paramS.minIntensity.val   
+* paramS.maxIntensity.val   
+* paramS.binWidth.val   
+          
+Required parameters:  
+  
+* paramS.NumLevels.val       :  No. gray levels
+* paramS.PatchSize.val       :  Patch size [numRows, numCols, numSlices]   
+* paramS.Directionality.val  :  1- 3D, 2 - 2D
+* paramS.Type.val            :  Entropy','Energy','Sum Avg','Homogeneity','Contrast','Correlation','Cluster 
+                                Shade','Cluster Promincence', 'Haralick Correlation' or 'All'
+  
+**2. Wavelets**
+  
+* paramS.Wavelets.val   : 'Daybechies' ,'Haar', 'Coiflets', 'FejerKorovkin', 'Symlets', 'Discrete Meyer 
+                           wavelet','Biorthogonal','Reverse Biorthogonal'
+* paramS.Index.val      :  See wfilters.m for supported subtypes
+* paramS.Direction.val  : ''HHH','LHH','HLH','HHL','LLH','LHL','HLL','LLL', 'All'
+          
+  
+**3. Sobel**  
+none  
+  
+**4. LoG**  
+* paramS.Sigma_mm.val  : Gaussian smoothing width in physical units (mm)
+
+  
+**5. Gabor**  
+*   paramS.Radius.val      :  Mask size: 2*radius+1 x 2*radius+1
+*   paramS.Sigma.val       :  Gaussian smoothing width
+*   paramS.AspectRatio.val :  Elongation of Gaussian mask
+*   paramS.Orientation.val :  Orientation (in degrees) 
+*   paramS.Wavlength.val   :  Wavelength of underlying sinusoid (should be >=1)
+  
+**6. FirstOrderStatistics**  
+  
+*   paramS.PatchSize.val   :  Patch size [numRows, numCols, numSlices]  
+ 
+  
+**7. Law's convolution**  
+*    paramS.Direction.val  : 1- 2D 2- 3D 3- All
+*    paramS.KernelSize.val : 1- 3, 2- 5, 3- All 
+  
+**8. CoLlage**  
+  
+*    paramS.Dimension.val              : 1- 2D 2- 3D
+*    paramS.Dominant_Dir_Radius.val    : Patch size [numRows, numCols, numSlices]
+*    paramS.Cooccur_Radius.val         : Patch size [numRows, numCols, numSlices]
+*    paramS.Number_Gray_Levels.val     : No. gray levels
+
+### Examples
+
+``` matlab
+
+global planC
+scanNum = 1;
+structNum = 5;
+
+% Wavelets
+fType = 'Wavelets'
+paramS.Wavelets.val = 'coif';
+paramS.Index.val = 1;
+paramS.Direction.val = 'HLH';
+label = 'textureMap1';
+planC = createTextureMaps(scanNum,structNum,fType,paramS,label,planC);
+
+%Laws
+fType = 'LawsConvolution';
+paramS.Direction.val = 1;  
+paramS.KernelSize.val = 1;  
+label = 'textureMap2';
+planC = createTextureMaps(scanNum,structNum,fType,paramS,label,planC);
+```
+
+
