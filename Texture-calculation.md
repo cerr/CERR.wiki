@@ -64,7 +64,7 @@ none
 
   
 **5. Gabor**  
-*   paramS.Radius.val      :  Mask size: 2*radius+1 x 2*radius+1
+*   paramS.Radius.val      :  Radius to define mask size (2*radius+1 x 2*radius+1)
 *   paramS.Sigma.val       :  Gaussian smoothing width
 *   paramS.AspectRatio.val :  Elongation of Gaussian mask
 *   paramS.Orientation.val :  Orientation (in degrees) 
@@ -73,7 +73,9 @@ none
 **6. FirstOrderStatistics**  
   
 *   paramS.PatchSize.val   :  Patch size [numRows, numCols, numSlices]  
- 
+*   paramS.VoxelVolume.val :  Voxel volume
+
+
   
 **7. Law's convolution**  
 *    paramS.Direction.val  : 1- 2D 2- 3D 3- All
@@ -91,6 +93,7 @@ none
 ``` matlab
 
 global planC
+indexS = planC{end};
 scanNum = 1;
 structNum = 5;
 
@@ -109,4 +112,19 @@ paramS.PatchSize.val = [2 2 0];   %2D
 paramS.Directionality.val = 2;    
 paramS.Type.val = 'All';
 label = 'textureMap2';
+planC = createTextureMaps(scanNum,strNum,fType,paramS,label,planC);
+
+%First-order statistics
+
+fType = 'FirstOrderStatistics';
+
+[xUnifV, yUnifV, zUnifV] = getUniformScanXYZVals(planC{indexS.scan}(scanNum));
+pixelSpacingXi = abs(xUnifV(2)-xUnifV(1));
+pixelSpacingYi = abs(yUnifV(2)-yUnifV(1));
+pixelSpacingZi = abs(zUnifV(2)-zUnifV(1));
+voxelVol = pixelSpacingXi*pixelSpacingYi*pixelSpacingZi;
+paramS.PatchSize.val = [2,2,2];
+paramS.VoxelVolume.val = voxelVol; 
+
+label = 'textureMap3';
 planC = createTextureMaps(scanNum,strNum,fType,paramS,label,planC);
