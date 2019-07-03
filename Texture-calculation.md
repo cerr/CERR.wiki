@@ -102,12 +102,11 @@ paramS.Direction.val = 'HLH';
 label = 'textureMap1';
 planC = createTextureMaps(scanNum,structNum,fType,paramS,label,planC);
 
-%Laws
-fType = 'LawsConvolution';
-paramS.Direction.val = 1;  
-paramS.KernelSize.val = 1;  
+%Haralick
+fType = 'HaralickCooccurance';
+paramS.NumLevels.val = 64;
+paramS.PatchSize.val = [2 2 0];   %2D
+paramS.Directionality.val = 2;    
+paramS.Type.val = 'All';
 label = 'textureMap2';
-planC = createTextureMaps(scanNum,structNum,fType,paramS,label,planC);
-```
-
-
+planC = createTextureMaps(scanNum,strNum,fType,paramS,label,planC);
