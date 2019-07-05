@@ -112,7 +112,7 @@ paramS.PatchSize.val = [2 2 0];   %2D
 paramS.Directionality.val = 2;    
 paramS.Type.val = 'All';
 label = 'textureMap2';
-planC = createTextureMaps(scanNum,strNum,fType,paramS,label,planC);
+planC = createTextureMaps(scanNum,structNum,fType,paramS,label,planC);
 
 %First-order statistics
 
@@ -127,4 +127,4 @@ paramS.PatchSize.val = [2,2,2];
 paramS.VoxelVolume.val = voxelVol; 
 
 label = 'textureMap3';
-planC = createTextureMaps(scanNum,strNum,fType,paramS,label,planC);
+planC = createTextureMaps(scanNum,structNum,fType,paramS,label,planC);
