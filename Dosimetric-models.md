@@ -72,7 +72,8 @@ paramS = modelS.parameters;
 structNum = 2; %Structure no. corresponding to Lung-GTV
 planNum = 1;   
 
-%For a former smoker aged > 63 years:
+%-- E.g. altering model parameters via code---
+% For a former smoker aged > 63 years:
 paramS.formerSmoker.val = 1;
 paramS.over63yrs.val = 1;
 
@@ -90,8 +91,7 @@ paramS = modelS.parameters;
 
 structNum = 3; 
 planNum = 1;   
-%Define no. of fractions
-paramS.numFractions.val = 5;
+paramS.numFractions.val = 5; %Define no. of fractions
 
 
 [dosesV,volsV] = getDVH(structNum,planNum,planC);
