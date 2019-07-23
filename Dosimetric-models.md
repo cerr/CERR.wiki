@@ -22,6 +22,8 @@
      paramS.parameterName.val = paramVal;
   ```
   
+     Input parameters may be defined either by altering the JSON model files or via code using the above syntax.
+
   +  Volumetric dose and structures defined in planC are used to compute dose and volume bins as follows:
 
   ```matlab 
@@ -43,3 +45,56 @@
 
 * ### Examples
 
+``` matlab
+
+global planC;
+binWidth = 0.05;
+CERRpath = getCERRPath;
+
+%Example 1 : Wijsman Esophagitis model
+
+modelPath = fullfile(CERRpath,'ModelImplementationLibrary\DosimetricModels\Models\Esophagitis (Wijsman).json');
+modelS = loadjson(modelPath);
+paramS = modelS.parameters;
+structNum = 1; %Structure no. corresponding to esophagus
+planNum = 1;   
+
+[dosesV,volsV] = getDVH(structNum,planNum,planC);
+[doseBinsV,volHistV] = doseHist(dosesV,volsV,binWidth); 
+ntcp =  feval(modelS.function,paramS,doseBinsV,volHistV);
+
+
+%Example 2 : Appelt Pneumonitis model
+
+modelPath = fullfile(CERRpath,'ModelImplementationLibrary\DosimetricModels\Models\Pneumonitis (Appelt).json');
+modelS = loadjson(modelPath);
+paramS = modelS.parameters;
+structNum = 2; %Structure no. corresponding to Lung-GTV
+planNum = 1;   
+
+%For a former smoker aged > 63 years:
+paramS.formerSmoker.val = 1;
+paramS.over63yrs.val = 1;
+
+[dosesV,volsV] = getDVH(structNum,planNum,planC);
+[doseBinsV,volHistV] = doseHist(dosesV,volsV,binWidth); 
+ntcp =  feval(modelS.function,paramS,doseBinsV,volHistV);
+
+%Example 3 : Sean-Walsh TCP model (prostate cancer)
+
+global planC;
+
+modelPath = fullfile(CERRpath,'ModelImplementationLibrary\DosimetricModels\Models\Prostate TCP (Sean Walsh).json');
+modelS = loadjson(modelPath);
+paramS = modelS.parameters;
+
+structNum = 3; 
+planNum = 1;   
+%Define no. of fractions
+paramS.numFractions.val = 5;
+
+
+[dosesV,volsV] = getDVH(structNum,planNum,planC);
+[doseBinsV,volHistV] = doseHist(dosesV,volsV,binWidth); 
+tcp =  feval(modelS.function,paramS,doseBinsV,volHistV);
+```
