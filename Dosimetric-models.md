@@ -2,9 +2,13 @@
 
 * ### Location
 
-  CERR_core/ModelImplementationLibrary/DosimetricModels
+  [CERR_core/ModelImplementationLibrary/DosimetricModels](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/DosimetricModels)
   
-  
+
+* ### Configuration files
+  Parameters for various prediction models are set up via configuration files located at   [CERR_core/ModelImplementationLibrary/DosimetricModels/Models](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/DosimetricModels/Models)
+
+
 * ### Function signature
 
   Dosimetric models in CERR have the following signature:  
@@ -30,8 +34,12 @@
      prediction = functionName(paramS, doseBinsC, volBinsC)
    ```
 
-## Classes of available models 
+* ### Classes of available models 
 
 <p align="center">
   <img src ="https://github.com/aditiiyer/wiki-images/blob/master/dosimetricModelsTable.png">
 </p>
+
+
+* ### Examples
+
