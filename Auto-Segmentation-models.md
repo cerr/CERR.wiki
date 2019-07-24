@@ -1,4 +1,4 @@
-## Classes of available models 
+CERR includes a library of deep Learning-based auto-segmentation models. The models are distributed via Singularity container technology to ensure reproducibility across operating systems. Models for auto-segmenting the following modalities/organs are available.
 
 | SITE          | Modality    | ORGAN/S         | Model/Framework  |  Reference    |
 | ------------- |:-------------:|:-------------:| -----: |:-------------:|
