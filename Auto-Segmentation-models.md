@@ -1,11 +1,11 @@
 ## Classes of available models 
 
-| SITE          | Modality    | ORGAN/S         | Model  |  Reference    |
+| SITE          | Modality    | ORGAN/S         | Model/Framework  |  Reference    |
 | ------------- |:-------------:|:-------------:| -----: |:-------------:|
-|   LUNG    |  CT  | Heart, Heart Structures, Pericardium, Atria, Ventricles      |DeepLab, Pytorch     |               |
-|   LUNG    |  CT|  Nodules     |incremental MRRN, Keras, Tensorflow     |               |
-|   Prostate    |  MRI  | Bladder, Prostate and Seminal Vesicles (CTV), Penile Bulb, Rectum, Urethra and Rectal Spacer     |DeepLabV3+, Tensorflow-GPU     |               |
-
+|   LUNG    |  CT  | Heart, Heart Structures, Pericardium, Atria, Ventricles      |DeepLab, Pytorch     | Haq et al (AAPM 2019 oral presentation)  |
+|   LUNG    |  CT|  Nodules     |incremental MRRN, Keras, Tensorflow     | Jiang et al, IEEE Transactions on Medical Imaging, 38(1): 134 – 144  |
+|   Prostate    |  MRI  | Bladder, Prostate and Seminal Vesicles (CTV), Penile Bulb, Rectum, Urethra and Rectal Spacer     |DeepLabV3+, Tensorflow-GPU     | Elguindi et al (manuscript under review in the Green Journal)   |
+|   Head & Neck    |  CT  | masseters (left, right),  medial pterygoids (left, right), constrictor muscles (superior, middle, inferior) and larynx     |DeepLabV3+, Pytorch     |   Iyer et al (Manuscript in preparation)     |
 
 ## Set-up/dependencies
 Along with [CERR](https://github.com/cerr/CERR/wiki), the following dependencies are required to run deep-learning auto-segmentation models
