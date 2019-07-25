@@ -1,4 +1,4 @@
-CERR includes a library of deep Learning-based auto-segmentation models. The models are distributed via [Singularity container technology](https://sylabs.io/) to ensure reproducibility across operating systems. Models for auto-segmenting the following sites/modalities/organs are available.
+CERR includes a library of deep Learning-based auto-segmentation models. The models are distributed via [Singularity container](https://sylabs.io/) technology to ensure reproducibility across operating systems. Models for auto-segmenting the following sites/modalities/organs are available.
 
 | SITE          | Modality    | ORGAN/S         | Model/Framework  |  Reference    |
 | ------------- |:-------------:|:-------------:| -----: |:-------------:|
