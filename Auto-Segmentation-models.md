@@ -10,17 +10,15 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 ## Steps to auto-segment
 
 ### **Install Dependencies**
-The models require NVIDIA GPU and the associated CUDA-capable driver. Following dependencies are required to run deep-learning auto-segmentation models
-* Singularity 3.0 or above
-* CUDA-capable GPU driver
+The models require NVIDIA GPU and the associated CUDA-capable driver. As such, following dependencies are required to run deep-learning auto-segmentation models
+* CUDA-capable GPU driver.
+* Singularity 3.0 or above. If you are using Windows operating system, [here](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) are instructions to set-up Singularity over Vagrant.
 
 ### **Download the segmentation container**
-Ready-to-use containers are hosted at . Please request the download link.
-
-If you are using Windows operating system, [here](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) are instructions to set-up Singularity over Vagrant.
+Deep learning-based segmentation models along with all the dependencies are available in ready-to-use containers hosted at . Please request the download link.
 
 ### **Update configuration**
-Various pre-processing settings required for models are defined in [configuration files](https//github.com/cerr/CERR/treemaster/CERR_core/Contouring/models/ModelConfigurationFiles) located at .../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles. Configuration files specify various settings required to run the auto-segmentation model. For example, structure name to generate initial bounding box. Edit the file corresponding to the particular algorithm by providing settings specific to your dataset. For example, refer to [this](https://github.com/cerr/CERR/blob/testing/CERR_core/Contouring/models/ModelConfigurationFiles/CT_Atria_DeepLab_config.json) configuration file used for segmenting the Atria where the "crop_to_str" method is chosen along with specifying the structure names "lung_l" and "lung_r" and the operator "union".
+Configuration files specify various settings required to run the auto-segmentation model. The template configuration files come with CERR and are located at [.../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https//github.com/cerr/CERR/treemaster/CERR_core/Contouring/models/ModelConfigurationFiles). Edit the file corresponding to the particular algorithm by providing settings specific to your dataset. For example, refer to [this](https://github.com/cerr/CERR/blob/testing/CERR_core/Contouring/models/ModelConfigurationFiles/CT_Atria_DeepLab_config.json) configuration file used for segmenting the Atria where the "crop_to_str" method is chosen along with specifying the structure names "lung_l" and "lung_r" and the operator "union".
 
 #### The following segmentation algorithms are currently supported:
 1. CT_Atria_DeepLab
@@ -33,8 +31,7 @@ Various pre-processing settings required for models are defined in [configuratio
 8. CT_Lung_incrMRRN
 
 ### **Create a Session Directory**
-Evaluation of an algorithm creates a temporary session directory which gets deleted once the execution of segmentation model finishes. User needs to provide a "writabble" location to let CERR create this temporary directiory. We suggest  
-making a new directory on the server to house temporary sesions.
+Evaluation of an algorithm creates a temporary session directory which gets deleted once the execution of segmentation model finishes. User needs to provide a "writable" location to let CERR create this temporary directory. We suggest making a new directory on the server to house temporary sessions.
 
 ### **Create a Results Directory**
 CERR will write the resulting DICOM RTSTRUCT as well as .mat file to this output results directory. We suggest making a new "writable" directory on the server to house segmentation results.
