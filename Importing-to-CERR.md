@@ -49,8 +49,8 @@ The following code can be used to convert DICOM / RTOG files in a directory (inc
     dstDir = 'Path\to\outputFolder';
 
     %Set flags for compression and merging
-    zipFlag = 0; %Set to 1 for compression to bz2 zip 
-    mergeFlag = 0; %Set to 1 to merge all scans into a single series
+    zipFlag = 'No'; %Set to 'Yes' for compression to bz2 zip 
+    mergeFlag = 'No'; %Set to 'Yes' to merge all scans into a single series
 
     %Batch import
     init_ML_DICOM;
