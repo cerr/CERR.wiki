@@ -3,17 +3,20 @@
 1. Import DICOM to CERR
 
 
-[Here](https://github.com/cerr/CERR/wiki/Importing-to-CERR) are detailed steps that show how to import DICOM to CERR
+   [Here](https://github.com/cerr/CERR/wiki/Importing-to-CERR) are detailed steps that show how to import DICOM to CERR
 
 
 2. Quality assure files for structure names
 CERR GUI has a tool to rename structures.
-* Open the imported patient in CERR Viewer.
-* Type "rename" in the command text box as shown.
-* This opens up a new window where the existing structures can be renamed.
+   * Open the imported patient in CERR Viewer.
+   * Type "rename" in the command text box as shown.
+   * This opens up a new window where the existing structures can be renamed.
 
-3. Batch extract radiomics features and save the output to file
-#### Example to batch calculate global radiomics features for the patient cohort
+3. Update the JSON radiomics settings file
+
+
+4. Batch extract radiomics features and save the output to file
+   Example to batch calculate global radiomics features for the patient cohort
 
 ````matlab
 % Directory containing CERR files
