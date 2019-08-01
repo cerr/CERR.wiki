@@ -1,10 +1,6 @@
 ## Calculate global radiomics features
 
-1. Import DICOM to CERR
-
-
-   [Here](https://github.com/cerr/CERR/wiki/Importing-to-CERR) are detailed steps that show how to import DICOM to CERR
-
+1. [Import DICOM to CERR](https://github.com/cerr/CERR/wiki/Importing-to-CERR) 
 
 2. Quality assure files for structure names
 CERR GUI has a tool to rename structures.
@@ -12,11 +8,11 @@ CERR GUI has a tool to rename structures.
    * Type "rename" in the command text box as shown.
    * This opens up a new window where the existing structures can be renamed.
 
-3. Update the JSON radiomics settings file
+3. Update the JSON radiomics settings file. Make a copy of the [template file](https://github.com/cerr/CERR/blob/master/CERR_core/PlanMetrics/heterogenity_metrics/sample_radiomics_extraction_settings.json) as per the required settings.
 
+4. Calculate radiomics features. 
 
-4. Batch extract radiomics features and save the output to file
-   Example to batch calculate global radiomics features for the patient cohort
+Here is samlpe code to batch calculate global radiomics features for a patient cohort:
 
 ````matlab
 % Directory containing CERR files
