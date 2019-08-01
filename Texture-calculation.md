@@ -13,6 +13,7 @@
 ## Computing texture maps
 
 ### A. Graphical interface
+After loading the scan and segmentation in CERR, the interface to compute texture maps can be accessed from Scan --> Texture Browser.
 
 <p align="center">
 <img src="https://github.com/aditiiyer/wiki-images/blob/master/TextureGUI.png" alt>  
