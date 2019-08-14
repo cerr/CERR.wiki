@@ -15,7 +15,7 @@ The models require NVIDIA GPU and the associated CUDA-capable driver. As such, f
 * Singularity 3.0 or above. If you are using Windows operating system, [here](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) are instructions to set-up Singularity over Vagrant.
 
 ### **Download the segmentation container**
-Deep learning-based segmentation models along with all the dependencies are available in ready-to-use containers hosted at . Please request the download link.
+Deep learning-based segmentation models along with all the dependencies are available in ready-to-use containers hosted at MSKCC. Please request the download link. 
 
 ### **Update configuration**
 Configuration files specify various settings required to run the auto-segmentation model. The template configuration files come with CERR and are located at [.../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https//github.com/cerr/CERR/treemaster/CERR_core/Contouring/models/ModelConfigurationFiles). Edit the file corresponding to the particular algorithm by providing settings specific to your dataset. For example, refer to [this](https://github.com/cerr/CERR/blob/testing/CERR_core/Contouring/models/ModelConfigurationFiles/CT_Atria_DeepLab_config.json) configuration file used for segmenting the Atria where the "crop_to_str" method is chosen along with specifying the structure names "lung_l" and "lung_r" and the operator "union".
