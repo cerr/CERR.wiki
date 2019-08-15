@@ -4,13 +4,24 @@ The first step is to download the "master" branch of CERR. This can be done usin
 
 ` git clone git@github.com:cerr/CERR.git --branch master --single-branch `
 
-After downloading the "master" branch to (say) /home/.../.../linux_master/, follow the steps listed below to generate the CERR Exceutable file.
+After downloading the "master" branch, follow the steps listed below to generate the CERR Exceutable file.
 
-1. Fire up Matlab. Go to Home --> Set Path. Set the path to "Default". Add /home/.../.../linux_master/ with sub-directories to the Matlab path.
-2. Issue the following command on Matlab command line:
-`compile_CERR('/home/.../.../linux_master/CERR', '/home/.../.../target_executable_dir')`
-3. To test if CERR compiled correctly, change Matlab current directory to `/home/.../.../target_executable_dir` and issue the following command on Matlab command line:
-`!CERR `
+1. Fire up Matlab. Go to the "Apps" tab at the top and click on "Application Compiler". This opens a new window.
+2. In the Application Compiler Window, select the "+" sign at the top and browse to the "CERR.m" file in the CERR 
+   directory:
+3. Wait for Matlab to automatically recognize and add the supporting files required for CERR to run. 
+4. Once all the files are added, click on the "Package" button on the top right. 
+5. Browse to where the compiled CERR is to be saved. 
+6. Once the process completes, go back to the Matlab command window and execute the "copyDependenciesForCERR" passing the 
+   path of the compiled CERR directory selected in step #5:
+`copyDependenciesForCERRCompile('\path\to\Compiled CERR')`
+7. After the function is finished executing, navigate to the compiled CERR directory to find the resulting executables and files. 
+
+
+Here's a video of the entire process (View in full screen and HD):
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=bDcj4TfS1Vo" target="_blank"><img src="http://img.youtube.com/vi/bDcj4TfS1Vo/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
+
 
 Note that it might take couple of minutes for the CERR GUI to load, if this is the first time you are invoking `!CERR`. Subsequent calls to the executable should be fast to load the GUI.
 
