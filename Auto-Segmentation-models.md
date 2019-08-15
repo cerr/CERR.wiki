@@ -7,6 +7,18 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 |   Prostate    |  MRI  | Bladder, Prostate and Seminal Vesicles (CTV), Penile Bulb, Rectum, Urethra and Rectal Spacer     |DeepLabV3+, Tensorflow-GPU     | Elguindi et al (manuscript under review in the Green Journal)   |
 |   Head & Neck    |  CT  | masseters (left, right),  medial pterygoids (left, right), constrictor muscles (superior, middle, inferior) and larynx     |DeepLabV3+, Pytorch     |   Iyer et al (Manuscript in preparation)     |
 
+
+#### The following segmentation algorithms are currently supported:
+1. CT_Atria_DeepLab
+2. CT_Heart_DeepLab
+3. CT_HeartStructure_DeepLab
+4. CT_Pericardium_DeepLab
+5. CT_Ventricles_DeepLab
+6. MR_Prostate_DeepLab
+7. MR_Lung_TumorAware
+8. CT_Lung_incrMRRN
+
+
 ## Steps to auto-segment
 
 ### **Install Dependencies**
@@ -20,15 +32,6 @@ Deep learning-based segmentation models along with all the dependencies are avai
 ### **Update configuration**
 Configuration files specify various settings required to run the auto-segmentation model. The template configuration files come with CERR and are located at [.../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https//github.com/cerr/CERR/treemaster/CERR_core/Contouring/models/ModelConfigurationFiles). Edit the file corresponding to the particular algorithm by providing settings specific to your dataset. For example, refer to [this](https://github.com/cerr/CERR/blob/testing/CERR_core/Contouring/models/ModelConfigurationFiles/CT_Atria_DeepLab_config.json) configuration file used for segmenting the Atria where the "crop_to_str" method is chosen along with specifying the structure names "lung_l" and "lung_r" and the operator "union".
 
-#### The following segmentation algorithms are currently supported:
-1. CT_Atria_DeepLab
-2. CT_Heart_DeepLab
-3. CT_HeartStructure_DeepLab
-4. CT_Pericardium_DeepLab
-5. CT_Ventricles_DeepLab
-6. MR_Prostate_DeepLab
-7. MR_Lung_TumorAware
-8. CT_Lung_incrMRRN
 
 ### **Create a Session Directory**
 Evaluation of an algorithm creates a temporary session directory which gets deleted once the execution of segmentation model finishes. User needs to provide a "writable" location to let CERR create this temporary directory. We suggest making a new directory on the server to house temporary sessions.
