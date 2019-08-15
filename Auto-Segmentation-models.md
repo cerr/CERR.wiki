@@ -33,7 +33,7 @@ Deep learning-based segmentation models along with all the dependencies are avai
 ### **Update configuration**
 Configuration files specify various settings required to run the auto-segmentation model. The template configuration files come with CERR and are located at [.../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https//github.com/cerr/CERR/treemaster/CERR_core/Contouring/models/ModelConfigurationFiles). Edit the file corresponding to the algorithm to be used by providing settings specific to your dataset. 
 
-Video showing location of Model Config files in CERR:
+Video showing location of Model Config files in CERR (View in full screen and HD):
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=DXPnYMvHUf8" target="_blank"><img src="http://img.youtube.com/vi/DXPnYMvHUf8/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
 
@@ -103,7 +103,7 @@ Steps to run segmentation using Matlab and a source copy of CERR:
 
     `>> runSegClinic('$input_dicom_dir','$output_dicom_dir','$session_dir','$algorithm','$container_path')`
 
-Here's a video showing the execution of the Heart and Atria segmentation hosted in a container:
+Here's a video showing the execution of the Heart and Atria segmentation hosted in a container (View in full screen and HD):
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=U6ldYq3L0v4" target="_blank"><img src="http://img.youtube.com/vi/U6ldYq3L0v4/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
 
