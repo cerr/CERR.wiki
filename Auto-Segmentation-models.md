@@ -33,8 +33,12 @@ Deep learning-based segmentation models along with all the dependencies are avai
 ### **Update configuration**
 Configuration files specify various settings required to run the auto-segmentation model. The template configuration files come with CERR and are located at [.../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https//github.com/cerr/CERR/treemaster/CERR_core/Contouring/models/ModelConfigurationFiles). Edit the file corresponding to the algorithm to be used by providing settings specific to your dataset. 
 
+Video showing location of Model Config files in CERR:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=DXPnYMvHUf8" target="_blank"><img src="http://img.youtube.com/vi/DXPnYMvHUf8/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
+
 #### The following pre-processing options are currently supported by CERR:
-1. Cropping:
+1. **Cropping**:
 
    crop_fixed_amt
 
@@ -46,15 +50,16 @@ Configuration files specify various settings required to run the auto-segmentati
 
    crop_to_str
 
-   Operators for cropping: Union and Intersection
+   **Operators for cropping**: Union and Intersection
 
 
-   Snippet from the CT_Atria_DeepLab configuration file - which has parameters defined for the Atria segmentation 
+   
+   A snippet from the CT_Atria_DeepLab configuration file - which has parameters defined for the Atria segmentation 
    algorithm. It uses the "crop_to_str" with "union" operator. It combines the two structures and crops around the entire 
    area. 
    ![](https://github.com/cerr/wiki-images/blob/master/Atria_Config_img.JPG)
 
-2. Resizing:
+2. **Resizing**:
 
    pad
 
@@ -62,9 +67,6 @@ Configuration files specify various settings required to run the auto-segmentati
 
    sinc
 
-Video showing location of Model Config files in CERR:
-
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=DXPnYMvHUf8" target="_blank"><img src="http://img.youtube.com/vi/DXPnYMvHUf8/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
 
 
 ### **Create a Session Directory**
@@ -77,17 +79,18 @@ CERR will write the resulting DICOM RTSTRUCT as well as .mat file to this output
 Steps to run segmentation using Matlab and a source copy of CERR:
 
 1. Define input variables, namely:
+
     $input_dicom_dir:  path to input directory containing the DICOM of a patient
 
     $output_dicom_dir: path to output directory to save segmentation results
 
     $session_dir:  path to create a temporary session directory
 
-    $algorithm: name of the segmentation algorithm to execute (refer to the currently supported segmentation algorithm 
-                names at the top). If one container consists multiple algorithms (ex. the heart segmentation algorithms 
-                are all hosted in 1 container), they can be executed together by specifying the algorithm names separated 
-                by the "^" sign. Ex. 
-                "CT_Heart_DeepLab^CT_Atria_DeepLab"
+    $algorithm:  name of the segmentation algorithm to execute (refer to the currently supported segmentation algorithm 
+                 names at the top). If one container consists multiple algorithms (ex. the heart segmentation algorithms 
+                 are all hosted in 1 container), they can be executed together by specifying the algorithm names separated 
+                 by the "^" sign. Ex. 
+                 "CT_Heart_DeepLab^CT_Atria_DeepLab"
 
     $container_path:  full path to of the container 
 
@@ -101,6 +104,7 @@ Steps to run segmentation using Matlab and a source copy of CERR:
     `>> runSegClinic('$input_dicom_dir','$output_dicom_dir','$session_dir','$algorithm','$container_path')`
 
 Here's a video showing the execution of the Heart and Atria segmentation hosted in a container:
+
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=U6ldYq3L0v4" target="_blank"><img src="http://img.youtube.com/vi/U6ldYq3L0v4/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
 
 
