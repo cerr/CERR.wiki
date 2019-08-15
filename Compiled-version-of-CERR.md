@@ -14,7 +14,7 @@ After downloading the "master" branch, follow the steps listed below to generate
 5. Browse to where the compiled CERR is to be saved. 
 6. Once the process completes, go back to the Matlab command window and execute the "copyDependenciesForCERR" passing the 
    path of the compiled CERR directory selected in step #5:
-`copyDependenciesForCERRCompile('\path\to\Compiled CERR')`
+`copyDependenciesForCERRCompile('/home/.../.../target_executable_dir')`
 7. After the function is finished executing, navigate to the compiled CERR directory to find the resulting executables and files. 
 
 
