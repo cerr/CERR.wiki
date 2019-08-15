@@ -9,14 +9,15 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 
 
 #### The following segmentation algorithms are currently supported:
-1. CT_Atria_DeepLab
-2. CT_Heart_DeepLab
-3. CT_HeartStructure_DeepLab
-4. CT_Pericardium_DeepLab
-5. CT_Ventricles_DeepLab
-6. MR_Prostate_DeepLab
-7. MR_Lung_TumorAware
-8. CT_Lung_incrMRRN
+1. Heart Segmentation Container:
+   * CT_Atria_DeepLab
+   * CT_Heart_DeepLab
+   * CT_HeartStructure_DeepLab
+   * CT_Pericardium_DeepLab
+   * CT_Ventricles_DeepLab
+2. MR_Prostate_DeepLab
+3. MR_Lung_TumorAware
+4. CT_Lung_incrMRRN
 
 
 ## Steps to auto-segment
@@ -30,7 +31,40 @@ The models require NVIDIA GPU and the associated CUDA-capable driver. As such, f
 Deep learning-based segmentation models along with all the dependencies are available in ready-to-use containers hosted at MSKCC. Please request the download link. 
 
 ### **Update configuration**
-Configuration files specify various settings required to run the auto-segmentation model. The template configuration files come with CERR and are located at [.../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https//github.com/cerr/CERR/treemaster/CERR_core/Contouring/models/ModelConfigurationFiles). Edit the file corresponding to the particular algorithm by providing settings specific to your dataset. For example, refer to [this](https://github.com/cerr/CERR/blob/testing/CERR_core/Contouring/models/ModelConfigurationFiles/CT_Atria_DeepLab_config.json) configuration file used for segmenting the Atria where the "crop_to_str" method is chosen along with specifying the structure names "lung_l" and "lung_r" and the operator "union".
+Configuration files specify various settings required to run the auto-segmentation model. The template configuration files come with CERR and are located at [.../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https//github.com/cerr/CERR/treemaster/CERR_core/Contouring/models/ModelConfigurationFiles). Edit the file corresponding to the algorithm to be used by providing settings specific to your dataset. 
+
+#### The following pre-processing options are currently supported by CERR:
+1. Cropping:
+
+   crop_fixed_amt
+
+   crop_to_bounding_box 
+
+   crop_pt_outline
+
+   crop_around_center
+
+   crop_to_str
+
+   Operators for cropping: Union and Intersection
+
+
+   Snippet from the CT_Atria_DeepLab configuration file - which has parameters defined for the Atria segmentation 
+   algorithm. It uses the "crop_to_str" with "union" operator. It combines the two structures and crops around the entire 
+   area. 
+   ![](https://github.com/cerr/wiki-images/blob/master/Atria_Config_img.JPG)
+
+2. Resizing:
+
+   pad
+
+   bilinear
+
+   sinc
+
+Video showing location of Model Config files in CERR:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=DXPnYMvHUf8" target="_blank"><img src="http://img.youtube.com/vi/DXPnYMvHUf8/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
 
 
 ### **Create a Session Directory**
@@ -40,25 +74,35 @@ Evaluation of an algorithm creates a temporary session directory which gets dele
 CERR will write the resulting DICOM RTSTRUCT as well as .mat file to this output results directory. We suggest making a new "writable" directory on the server to house segmentation results.
 
 ### **Run segmentation**
-1. Open MATLAB
+Steps to run segmentation using Matlab and a source copy of CERR:
 
-2. Add CERR to MATLAB path from MATLAB command line:
-
-    `>> addpath(genpath('/lab/deasylab1/Rutu/CERR/'));`
-
-3. Invoke the following from MATLAB command line: 
-
-    `>> runSegClinic('$input_dicom_dir','$output_dicom_dir','$session_dir','$algorithm','$container_path')`
-
-    where:
-
+1. Define input variables, namely:
     $input_dicom_dir:  path to input directory containing the DICOM of a patient
 
     $output_dicom_dir: path to output directory to save segmentation results
 
     $session_dir:  path to create a temporary session directory
 
-    $algorithm: name of the segmentation algorithm to execute (refer Segmentation Algorithm names at the top). To execute multiple algorithms, separate the names using the "^" sign. Ex. "CT_Heart_DeepLab^CT_Atria_DeepLab"
+    $algorithm: name of the segmentation algorithm to execute (refer to the currently supported segmentation algorithm 
+                names at the top). If one container consists multiple algorithms (ex. the heart segmentation algorithms 
+                are all hosted in 1 container), they can be executed together by specifying the algorithm names separated 
+                by the "^" sign. Ex. 
+                "CT_Heart_DeepLab^CT_Atria_DeepLab"
 
     $container_path:  full path to of the container 
+
+
+2. Add CERR to MATLAB path:
+
+    `>> addpath(genpath('/path/to/CERR/'));`
+
+3. Invoke the following function to start segmentation: 
+
+    `>> runSegClinic('$input_dicom_dir','$output_dicom_dir','$session_dir','$algorithm','$container_path')`
+
+Here's a video showing the execution of the Heart and Atria segmentation hosted in a container:
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=U6ldYq3L0v4" target="_blank"><img src="http://img.youtube.com/vi/U6ldYq3L0v4/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
+
+
+    
 
