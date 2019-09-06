@@ -5,7 +5,7 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 |   LUNG    |  CT  | Heart, Heart Structures, Pericardium, Atria, Ventricles      |DeepLab, Pytorch     | Haq et al (AAPM 2019 oral presentation)  |
 |   LUNG    |  CT|  Nodules     |incremental MRRN, Keras, Tensorflow     | Jiang et al, IEEE Transactions on Medical Imaging, 38(1): 134 – 144  |
 |   Prostate    |  MRI  | Bladder, Prostate and Seminal Vesicles (CTV), Penile Bulb, Rectum, Urethra and Rectal Spacer     |DeepLabV3+, Tensorflow-GPU     | Elguindi et al (manuscript under review in the Green Journal)   |
-|   Head & Neck    |  CT  | masseters (left, right),  medial pterygoids (left, right), constrictor muscles (superior, middle, inferior) and larynx     |DeepLabV3+, Pytorch     |   Iyer et al (Manuscript in preparation)     |
+|   Head & Neck    |  CT  | masseters (left, right),  medial pterygoids (left, right), constrictor muscles and larynx     |DeepLabV3+, Pytorch     |   Iyer et al (Manuscript in preparation)     |
 
 
 #### The following segmentation algorithms are currently supported:
@@ -40,20 +40,21 @@ Video showing location of Model Config files in CERR (View in full screen and HD
 #### The following pre-processing options are currently supported by CERR:
 1. **Cropping**:
 
-   crop_fixed_amt
-
-   crop_to_bounding_box 
-
-   crop_pt_outline
-
-   crop_around_center
-
-   crop_to_str
-
-   **Operators for cropping**: Union and Intersection
+ * **crop_fixed_amt** : Crop to user-input extents (row_start, row_end, column_start, column_end, slice_start,  slice_end). 	
 
 
-   
+ * **crop_to_bounding_box** :  Crop to bounding box enclosing one the structures to be segmented.
+
+ * **crop_to_str**          :  Crop to bounding box enclosing any available structure.
+
+ * **crop_around_center**   :  Crop by user-input margin from the center of the image. 
+
+ * **crop_pt_outline**      :  Automatically extract patient outline and crop to bounding box.
+
+ 
+   Multiple cropping operations can be applied sequentially using the union and intersection operators as in the example below.
+
+
    A snippet from the CT_Atria_DeepLab configuration file - which has parameters defined for the Atria segmentation 
    algorithm. It uses the "crop_to_str" with "union" operator. It combines the two structures and crops around the entire 
    area. 
