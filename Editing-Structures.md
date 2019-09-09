@@ -68,7 +68,12 @@ structNum = getMatchingIndex(lower(structName),lower(structureListC),'exact');
 
 **Extracting 3D structure masks**
 ```matlab   
-mask3M  =  getUniformStr(structNum, planC);
+scanNum = 1;
+strNum = 5;
+mask3M = false(size(getScanArray(scanNum,planC)));
+rasterM = getRasterSegments(strNum,planC);
+[maskSlices3M , slicesV] = rasterToMask(rasterM,scanNum,planC);
+mask3M(:,:,slicesV) = maskSlices3M;
 ```
 returns the 3D mask corresponding to structure `structNum `.
 `structNum ` may also be a vector of multiple structures, in which case the union of the masks of those structures is returned.
