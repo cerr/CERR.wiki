@@ -42,7 +42,7 @@ Sample configuration file: https://github.com/cerr/CERR/tree/master/CERR_core/DL
 The following pre-processing options are currently supported by CERR:
 
  ### 1. Resampling  
- CERR supports sinc resampling to smoothly interpolate images to teh voxel resolution (cm) specified by the user.
+ CERR supports sinc resampling to smoothly interpolate images to the voxel resolution (in cm) specified by the user.
 
  ### 2. Cropping
 
