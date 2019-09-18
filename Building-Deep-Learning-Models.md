@@ -23,14 +23,14 @@ Sample configuration file: https://github.com/cerr/CERR/tree/master/CERR_core/DL
                          -resolutionXCm, resolutionYcm, resolutionZCm: Voxel dimensions in cm  
                          -method  : Supported methods include 'sinc', 'none'.
 
-* **resize** : Dictionary with field 'method'. Supported methods include 'pad', 'bilinear', 'sinc', 'none'.
+* **resize** : Dictionary with field 'method'. Supported methods include 'pad2d', 'pad3d', 'bilinear', 'sinc' and 'none'.
 
 * **crop** : Dictionary of parameters for cropping  
               - method: Supported methods include 'crop_fixed_amt','crop_to_bounding_box', 'crop_to_str', 'crop_around_center', and 'none'. This field may be a list of supported methods, which are applied sequentially.  
              - params: Pass additional parameters required for specified cropping method.  
              - operator : Supported operators for chaining sequential cropping schemes are 'union' and 'intersection'.  
 
-* **resize** : Dictionary of parameters for populating image channels
+* **channels** : Dictionary of parameters for populating image channels
               - number: Specify number of channels in exported images
 'crop_around_center', and 'none'. This field may be a list of supported methods, which are applied sequentially.  
              - params: Pass additional parameters required for specified cropping method.  
@@ -41,11 +41,14 @@ Sample configuration file: https://github.com/cerr/CERR/tree/master/CERR_core/DL
 
 The following pre-processing options are currently supported by CERR:
 
- ### 1. Cropping
+ ### 1. Resampling  
+ CERR supports sinc resampling to smoothly interpolate images to teh voxel resolution (cm) specified by the user.
+
+ ### 2. Cropping
 
  * **crop_fixed_amt** : Crop to user-input extents (row_start, row_end, column_start, column_end, slice_start,  slice_end). 	
 
-Original image             |  Crop by fixed amount [100:400, 50:450]
+Original image             |  Crop by fixed amount [100,400, 50,450]
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_fixed_amt.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_fixed_amt.png)
 
@@ -82,7 +85,9 @@ Original H&N CT image             |  Crop to shoulders
  
    Multiple cropping operations can be applied sequentially using the union and intersection operators as in the example below.
 
- ### 2. Resizing
+ ### 3. Resizing
+ CERR supports resizing images by padding in 2D or 3D, or using bilinear or sinc interpolation.
 
- ### 3. Populating image channels
+ ### 4. Populating image channels
+ CERR currently supports various transformations and methods of populating image channels for training Deep Learning models using multi-channel images. Supported transformations include permutation from axial to sagittal and coronal orientations. Supported options for populating channels include repetition, 2.5D (N consecutive slices), and multi-scan methods.
 
