@@ -22,7 +22,7 @@ If you do not have access to a Linux Machine and need to create a VM on Windows,
 
 *	Initialize and Download the base image:
 
-        '$ vagrant init sylabs/singularity-3.2-ubuntu-bionic64 --box-version v20190529.0.0'
+        '$ vagrant init sylabs/singularity-3.2-ubuntu-bionic64 --box-version 20190529.0.0'
 
 This will create a Vagrant file in the vm_singularity folder. 
 
