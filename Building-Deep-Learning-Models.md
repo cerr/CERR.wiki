@@ -6,7 +6,7 @@ JSON-format configuration files are used to specify the input data format, data 
 various pre-processing options (including cropping, resizing, and populating image channels). HDF5 files may be exported in 2-D slice-wise fashion or as a 3-D volume as required by the user. 
 
 ### A. Sample configuration file
-![](https://github.com/cerr/wiki-images/blob/master/sample_train_params_DL.png) 
+<img src ="https://github.com/cerr/wiki-images/blob/master/sample_train_params_DL.png" height="400">
 
 Access sample file at: https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params.json
 
@@ -43,7 +43,7 @@ Additionally, cropping on slice-wise basis is supported for some cases, viz., 'c
     * **parameters**: Additional parameters required based on selected method.
 
 ## Pipeline
-![](https://github.com/cerr/wiki-images/blob/master/DL_preprocessing_pipeline.png)
+<img src ="https://github.com/cerr/wiki-images/blob/master/DL_preprocessing_pipeline.png" width="1500">
 
 ## Description of pre-processing options
 
