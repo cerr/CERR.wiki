@@ -1,50 +1,58 @@
-CERR's facilitates data export from DICOM or CERR-format files to HDF5 for training Deep Learning-based auto-segmentation models. 
+CERR facilitates data pre-processing and export to HDF5 format for training Deep Learning-based auto-segmentation models, beginning with DICOM or CERR-format files. 
 
 ## Data Export Configuration
 
-JSON-format configuration files are used to specify the input data format, data locations, labels to be exported and
-various pre-processing options (including cropping, resizing and populating image channels). The exported files correspond to 2-D slices processed following user-specified configurations in HDF5 format. 
+JSON-format configuration files are used to specify the input data format, data locations, labels to be exported, and
+various pre-processing options (including cropping, resizing, and populating image channels). HDF5 files may be exported in 2-D slice-wise fashion or as a 3-D volume as required by the user. 
 
-Sample configuration file: https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params.json
+### A. Sample configuration file
+![](https://github.com/cerr/wiki-images/blob/master/sample_train_params_DL.png) 
 
-## Required fields
+Access sample file at: https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params.json
 
-* **inputFileType** : May be 'DICOM' and 'CERR'. 
+### B. Required fields
 
-* **structList**    : List of the names of structures to be segmented.
+* **inputFileType** : May be 'DICOM' or 'CERR'. 
 
-* **dataSplit**     : Vector of values of the form [%train %val], indicating proportions of files in exported training, 
-                      validation, and test sets.  
-                      NOTE: If unspecified, all the data is assumed to belong to the test dataset.
+### C. Optional fields
 
-* **imageSizeForModel** : Image size expected by model.
+* **structList**    : List containing names of structures of interest for training. Not required for testing.
+
+* **dataSplit**     : Vector of values of the form [%train %val], indicating proportions(%) of files in exported 
+                      training, validation, and test sets. Default: [0 0] (testing is assumed).
 
 * **resample**         : Dictionary of resampling parameters  
-                         -resolutionXCm, resolutionYcm, resolutionZCm: Voxel dimensions in cm  
-                         -method  : Supported methods include 'sinc', 'none'.
+  * **resolutionXCm, resolutionYcm, resolutionZCm**: Voxel dimensions in cm  
+  * **method**  : Supported methods include 'sinc', 'none' (default).
 
-* **resize** : Dictionary with field 'method'. Supported methods include 'pad2d', 'pad3d', 'bilinear', 'sinc' and 'none'.
+* **resize** : Dictionary with fields 'method' and 'size'.
+  * **methods**: Supported methods include 'pad2d', 'pad3d', 'bilinear', 'sinc' and 'none' (default).
+  * **size** : [numRows, numCols]
 
 * **crop** : Dictionary of parameters for cropping  
-              - method: Supported methods include 'crop_fixed_amt','crop_to_bounding_box', 'crop_to_str', 'crop_around_center', and 'none'. This field may be a list of supported methods, which are applied sequentially.  
-             - params: Pass additional parameters required for specified cropping method.  
-             - operator : Supported operators for chaining sequential cropping schemes are 'union' and 'intersection'.  
+  * **method**: Supported methods include 'crop_fixed_amt','crop_to_bounding_box', 'crop_to_str', 'crop_around_center', 'crop_pt_outline', 'crop_shoulders', 'crop_sup_inf', and 'none' (default). This field may be a list of supported methods, which are applied sequentially.  
+Additionally, cropping on slice-wise basis is supported for some cases, viz., 'crop_to_bounding_box_2d', 'crop_to_str_2d', 'crop_pt_outline_2d'.                            
+  * **params**: Pass additional parameters required for specified cropping method.  
+  * **operator**: Supported operators for chaining sequential cropping schemes are 'union' and 'intersection'.  
 
 * **channels** : Dictionary of parameters for populating image channels
-              - number: Specify number of channels in exported images
-'crop_around_center', and 'none'. This field may be a list of supported methods, which are applied sequentially.  
-             - params: Pass additional parameters required for specified cropping method.  
-             - operator : Supported operators for chaining sequential cropping schemes are 'union' and 'intersection'.
+  * **number**: Specify number of channels in exported images (default:1).
+  * **imageType**: Specify image transformation. Supported options: 'coronal', 'sagittal', 'none' (default).
+  * **append**: Dictionary  with fields 'method' and 'parameters'. 
+    * **method**: Supported options: 'repeat', '2.5D', 'multiscan', 'none' (default).
+    * **parameters**: Additional parameters required based on selected method.
 
-  
-## Details of pre-processing options
+## Pipeline
+![](https://github.com/cerr/wiki-images/blob/master/DL_preprocessing_pipeline.png)
+
+## Description of pre-processing options
 
 The following pre-processing options are currently supported by CERR:
 
- ### 1. Resampling  
+ ### A. Resampling  
  CERR supports sinc resampling to smoothly interpolate images to the voxel resolution (in cm) specified by the user.
 
- ### 2. Cropping
+ ### B. Cropping
 
  * **crop_fixed_amt** : Crop to user-input extents (row_start, row_end, column_start, column_end, slice_start,  slice_end). 	
 
@@ -52,13 +60,16 @@ Original image             |  Crop by fixed amount [100,400, 50,450]
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_fixed_amt.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_fixed_amt.png)
 
- * **crop_to_bounding_box** :  Crop to bounding box enclosing one the structures to be segmented.
+ * **crop_to_bounding_box** :  Crop to bounding box enclosing one the structures to be segmented. Bounding box extents are computed from 3D mask (uniform across slices).
+ * **crop_to_bounding_box_2d** :  Crop to bounding box enclosing one the structures to be segmented. Bounding box extents are computed on each slice.
 
 Original image             |  Crop to bounding box around parotid gland
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_fixed_amt.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_to_str.png)
 
- * **crop_to_str**          :  Crop to bounding box enclosing any available structure.
+
+ * **crop_to_str**          :  Crop to bounding box enclosing any available structure. Bounding box extents are computed from 3D mask (uniform across slices).
+ * **crop_to_str_2d**          :  Crop to bounding box enclosing any available structure. Bounding box extents are computed on each slice.
 
 Original image             |  Crop to bounding box around lungs
 :-------------------------:|:-------------------------:
@@ -70,24 +81,24 @@ Original H&N CT image             |  Crop to shoulders
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_fixed_amt.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_around_center.png)
 
- * **crop_pt_outline**      :  Automatically extract patient outline and crop to bounding box.
+ * **crop_pt_outline**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed from 3D mask (uniform across slices).
+* **crop_pt_outline**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed on each slice.
 
 Original H&N CT image             |  Crop to bounding box around patient outline
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_shoulders.png)  |  ![](https://github.com/aditiiyer/wiki-images/blob/master/crop_pt_outline.png)
 
-* **crop_shoulders**        :  Automatically crop head and neck scan to shoulders.
+* **crop_shoulders**        :  Automatically crop head and neck scans to the shoulders.
 
 Original H&N CT image             |  Crop to shoulders
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_shoulders.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_shoulders.png)
 
  
-   Multiple cropping operations can be applied sequentially using the union and intersection operators as in the example below.
+   Multiple cropping operations can be applied sequentially using the union and intersection operators as in the sample configuration provided.
 
- ### 3. Resizing
+ ### C. Resizing
  CERR supports resizing images by padding in 2D or 3D, or using bilinear or sinc interpolation.
 
- ### 4. Populating image channels
+ ### D. Populating image channels
  CERR currently supports various transformations and methods of populating image channels for training Deep Learning models using multi-channel images. Supported transformations include permutation from axial to sagittal and coronal orientations. Supported options for populating channels include repetition, 2.5D (N consecutive slices), and multi-scan methods.
-
