@@ -1,6 +1,9 @@
 CERR facilitates data pre-processing and export to HDF5 format for training Deep Learning-based auto-segmentation models, beginning with DICOM or CERR-format files. 
 
-## Data Export Configuration
+## Pipeline
+<img src ="https://github.com/cerr/wiki-images/blob/master/DL_preprocessing_pipeline.png" width="1500">
+
+## User configurations
 
 JSON-format configuration files are used to specify the input data format, data locations, labels to be exported, and
 various pre-processing options (including cropping, resizing, and populating image channels). HDF5 files may be exported in 2-D slice-wise fashion or as a 3-D volume as required by the user. 
@@ -42,8 +45,6 @@ Additionally, cropping on slice-wise basis is supported for some cases, viz., 'c
     * **method**: Supported options: 'repeat', '2.5D', 'multiscan', 'none' (default).
     * **parameters**: Additional parameters required based on selected method.
 
-## Pipeline
-<img src ="https://github.com/cerr/wiki-images/blob/master/DL_preprocessing_pipeline.png" width="1500">
 
 ## Description of pre-processing options
 
