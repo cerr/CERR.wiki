@@ -11,7 +11,7 @@ inputDir = 'path/to/input/files';                    %Directory with DICOM or CE
 outputDir = 'path/to/output/directory';
 prepareSegDataset(paramFilename,inputDir,outputDir);
 ```
-## Configuration file
+## User configurations
 
 JSON-format configuration files are used to specify the input data format, data locations, labels to be exported, and
 various pre-processing options (including cropping, resizing, and populating image channels). HDF5 files may be exported in 2-D slice-wise fashion or as a 3-D volume as required by the user. 
