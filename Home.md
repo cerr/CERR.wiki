@@ -11,7 +11,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [CERR Google group](https://groups.google.com/forum/#!forum/cerr-forum)
 
 ### Tutorials
-* Data import
+* **Data import**
   * [Importing DICOM](https://github.com/cerr/CERR/wiki/Importing-to-CERR)
   * [Importing Mha](https://github.com/cerr/CERR/wiki/Importing-Mha)
   * [Importing NIfTI data](https://github.com/cerr/CERR/wiki/Importing-NIfTI-data)
@@ -35,7 +35,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [Batch Scripts for Import and DVH extraction for various outcomes analysis projects](https://github.com/cerr/CERR/wiki)
 * [GUI-based metrics extraction and cohort visualization](https://github.com/cerr/CERR/wiki/CERR-Extractor:-Fusing-DVH-data-with-outcomes)
 * [ROE: Radiotherapy Outcomes Explorer](https://github.com/cerr/CERR/wiki/ROE)
-* Model Implementation Library
+* **Model Implementation Library**
   * [Dosimetric models](https://github.com/cerr/CERR/wiki/Dosimetric-models)
   * [Radiomics models](https://github.com/cerr/CERR/wiki/Radiomics-models)
   * [Auto-Segmentation models](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models)
