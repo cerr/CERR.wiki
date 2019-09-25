@@ -3,27 +3,29 @@
 | TYPE          | EQUATION    | MODELS      |  SITE    |
 | ------------- |:-------------:|:-------------:|-------------:|
 |  LKB    |  ![](https://github.com/cerr/wiki-images/blob/2de74cd58288fecf5cd0c4b9e46e58c43b48c589/eqn_LKB.png)  | Rectal bleeding<sup>[1]</sup>,<br> late urinary toxicity<sup>[2]</sup>, <br>late urinary toxicity post SBRT<sup>[3]</sup>,<br> Radiation-induced liver disease<sup>[4]</sup> |Prostate<br><br><br>  Abdomen/lung  |
-|   LINEAR    |  <img src ="https://github.com/cerr/wiki-images/blob/31bc9c099111eabf1a3046b2e80d95789b6fbf05/eqn_linear.png" height="30">| Erectile dysfunction<sup>[5]</sup>  | Prostate |
-|   LOGISTIC  |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_logistic.png)  | Esophagitis<sup>[6-8]</sup>,<br> dysphagia<sup>[9]</sup>,<br> TCP<sup>[10]</sup>  | Lung |
-|   BIEXPONENTIAL    |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_biexp.png)  | Xerostomia<sup>[11]</sup>  | Head and neck |
+|   Linear   |  <img src ="https://github.com/cerr/wiki-images/blob/31bc9c099111eabf1a3046b2e80d95789b6fbf05/eqn_linear.png" height="30">| Erectile dysfunction<sup>[5]</sup>  | Prostate |
+|   Logistic  |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_logistic.png)  | Esophagitis<sup>[6-8]</sup>,<br> dysphagia<sup>[9]</sup>,<br> TCP<sup>[10]</sup>  | Lung |
+|   Biexponential    |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_biexp.png)  | Xerostomia<sup>[11]</sup>  | Head and neck |
 |  |  |  |  |
-| **OTHERS** |   |   |   |  
+| **Others** |   |   |   |  
 |  |  |  |  | 
-|   CHEST-WALL PAIN    |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_chestwallpain.png)  | Chest-wall pain<sup>[12]</sup>  | Lung |
-|   TCP (LUNG)    |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_jeho.png)  | TCP (Lung)<sup>[13]</sup>  | Lung  |
-|   APPELT-CORRECTION    |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_appelt.png)  | Pneumonitis<sup>[14-16]</sup>  | Lung |
-|   TCP (PROSTATE)    |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_walsh.png)  | TCP (Prostate)<sup>[17]</sup>  | Prostate |  
+|   Chest-wall pain    |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_chestwallpain.png)  | Chest-wall pain<sup>[12]</sup>  | Lung |
+|   TCP (Lung)    |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_jeho.png)  | TCP (Lung)<sup>[13]</sup>  | Lung  |
+|   Appelt-correction    |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_appelt.png)  | Pneumonitis<sup>[14-16]</sup>  | Lung |
+|   TCP (Prostate)    |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_walsh.png)  | TCP (Prostate)<sup>[17]</sup>  | Prostate |  
   
   
 
 ## Using dosimetric models in CERR
 
-* ### Location
+Dosimetric models are defined using JSON-format files, which are converted to parameter dictionaries in CERR. Dose and volume bins are computed from plans and structures available in planC. The model specified in the parameter dictionary can then be evaluated as described in the following sections. 
+
+* ### Location of available models
 
   [CERR_core/ModelImplementationLibrary/DosimetricModels](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/DosimetricModels)
   
 
-* ### Configuration files
+* ### JSON Configuration files
   Parameters for various prediction models are set up via configuration files located at   [CERR_core/ModelImplementationLibrary/DosimetricModels/Models](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/DosimetricModels/Models)
 
 
