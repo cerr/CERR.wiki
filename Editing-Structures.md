@@ -1,5 +1,5 @@
 
-### Editing structures programmatically
+## Editing structures programmatically
 
 Structures are stored in the `planC` cell array and can be accessed as follows:
 
@@ -53,23 +53,22 @@ returns a matrix `coordsM ` containing coordinates of the points in the segment 
 
 * '.strUID' - stores the unique identifier for structure `structureNum`. Note that this field is updated anytime the user changes any data associated with this structure.
 
-**Extract list of available structures**
-To extract the names of all available structures:
+### Extract the list of available structures
 
 ```matlab   
 structureListC = {planC{indexS.structures}.structureName};
 ```
 
-**Identify structure number from name**
+### Get structure number from name
 ```matlab   
 structureListC = {planC{indexS.strctures}.structureName};
 structNum = getMatchingIndex(lower(structName),lower(structureListC),'exact');
 ```
 
-**Extracting 3D structure masks**
+### Extract 3D mask of structure 
 ```matlab   
-scanNum = 1;
 strNum = 5;
+getStructureAssociatedScan(strNum,planC);
 mask3M = false(size(getScanArray(scanNum,planC)));
 rasterM = getRasterSegments(strNum,planC);
 [maskSlices3M , slicesV] = rasterToMask(rasterM,scanNum,planC);
@@ -78,9 +77,15 @@ mask3M(:,:,slicesV) = maskSlices3M;
 returns the 3D mask corresponding to structure `structNum `.
 `structNum ` may also be a vector of multiple structures, in which case the union of the masks of those structures is returned.
 
+### Extract uniformized 3D structure mask
+```matlab   
+strNum = 2;
+mask3M = getUniformStr(strNum,planC);
+```
 
-**Identify associated scan number**
+### Get scan number associated with structure
 ```matlab  
+structsV = [1,2,3];
 [assocScansV, relStructNumV] = getStructureAssociatedScan(structsV, planC);
 ```
 
