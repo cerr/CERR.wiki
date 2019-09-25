@@ -3,7 +3,15 @@ CERR facilitates data pre-processing and export to HDF5 format for training Deep
 ## Pipeline
 <img src ="https://github.com/cerr/wiki-images/blob/master/DL_preprocessing_pipeline.png" width="1500">
 
-## User configurations
+## Usage
+
+``` matlab
+paramFilename = 'path/to/configuration/file';
+inputDir = 'path/to/input/files';                    %Directory with DICOM or CERR-format files.
+outputDir = 'path/to/output/directory';
+prepareSegDataset(paramFilename,inputDir,outputDir);
+```
+## Configuration file
 
 JSON-format configuration files are used to specify the input data format, data locations, labels to be exported, and
 various pre-processing options (including cropping, resizing, and populating image channels). HDF5 files may be exported in 2-D slice-wise fashion or as a 3-D volume as required by the user. 
@@ -66,7 +74,7 @@ Original image             |  Crop by fixed amount [100,400, 50,450]
 
 Original image             |  Crop to bounding box around parotid gland
 :-------------------------:|:-------------------------:
-![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_fixed_amt.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_to_str.png)
+![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_to_bounding_box.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_to_str.png)
 
 
  * **crop_to_str**          :  Crop to bounding box enclosing any available structure. Bounding box extents are computed from 3D mask (uniform across slices).
@@ -103,3 +111,4 @@ Original H&N CT image             |  Crop to shoulders
 
  ### D. Populating image channels
  CERR currently supports various transformations and methods of populating image channels for training Deep Learning models using multi-channel images. Supported transformations include permutation from axial to sagittal and coronal orientations. Supported options for populating channels include repetition, 2.5D (N consecutive slices), and multi-scan methods.
+
