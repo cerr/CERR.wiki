@@ -1,4 +1,4 @@
-**Modifying scan display through the GUI**
+## Altering scan display through the Viewer
 
 -   The scan set to be displayed can be selected from CERR's menu bar located at the top .
 -   Scan display can be turned off by de-selecting View -&gt; Scan
@@ -6,7 +6,7 @@
 -   Scan transparency can be adjusted by moving the scan/dose slider located on the left side of the Viewer.
 - The scan management window (Scan -&gt; Scan Management) can be used to delete scans from planC.
 
-**Editing scans programmatically **
+## Editing scans programmatically **
 
 Scans are stored in the planC cell array and can be accessed as follows:
 
@@ -76,7 +76,7 @@ The coordinates of the scan grid can be obtained by using the `getScanXYZVals` C
 `>> [xScanVals, yScanVals, zScanVals] = getScanXYZVals(planC{indexS.scan}(scanNum))` 
 
 
-**Extracting a 3D scan array**
+### Extracting a 3D scan array**
 ```matlab
 global planC
 indexS = planC{end};
