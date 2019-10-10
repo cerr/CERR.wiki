@@ -29,7 +29,7 @@ This will create a Vagrant file in the vm_singularity folder.
 
 *	To sync a Windows Host folder with the VM, edit the Vagrant file and add the following just before the “end” at the bottom:
 
-_  config.vm.synced_folder "vmfiles", "/vagrant", type: "smb"_
+config.vm.synced_folder "vmfiles", "/vagrant", type: "smb"
 
 And create a folder called vmfiles under vm_singularity
 
