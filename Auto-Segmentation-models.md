@@ -25,13 +25,12 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
    * Rectal Spacer     
 3. MR_Lung_TumorAware
 4. CT_Lung_incrMRRN
-   *Lung Nodules
+   * Lung Nodules
 5. CT_HeadAndNeck_SelfAttention
    * Parotids (Left and Right)
    * Submandibulars (Left and Right)
    * Mandible
    * Brain Stem
-
 
 ## Steps to auto-segment
 
