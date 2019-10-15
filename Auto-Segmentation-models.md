@@ -35,9 +35,13 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 ## Steps to auto-segment
 
 ### **Install Dependencies**
-The models require NVIDIA GPU and the associated CUDA-capable driver. As such, following dependencies are required to run deep-learning auto-segmentation models
-* CUDA-capable GPU driver.
+
 * [Singularity](https://www.sylabs.io/guides/3.0/user-guide/quick_start.html) 3.0 or above. If you are using Windows operating system, [here](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) are instructions to set-up Singularity over Vagrant.
+
+The models can be executed on CPU as well as GPU. 
+If running on a GPU, it also requires an NVIDIA GPU and the associated CUDA-capable driver. 
+
+
 
 ### **Download the segmentation container**
 Deep learning-based segmentation models along with all the dependencies are available in ready-to-use containers hosted at MSKCC. Please request the download link. 
