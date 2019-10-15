@@ -5,6 +5,7 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 |   LUNG    |  CT  | Heart, Heart Structures, Pericardium, Atria, Ventricles      |DeepLab, Pytorch     | Haq et al (AAPM 2019 oral presentation)  |
 |   LUNG    |  CT|  Nodules     |incremental MRRN, Keras, Tensorflow     | Jiang et al, IEEE Transactions on Medical Imaging, 38(1): 134 – 144  |
 |   Prostate    |  MRI  | Bladder, Prostate and Seminal Vesicles (CTV), Penile Bulb, Rectum, Urethra and Rectal Spacer     |DeepLabV3+, Tensorflow-GPU     | Elguindi et al (manuscript under review in the Green Journal)   |
+|   Head & Neck    |  CT  | Parotids (left, right),  Submandibulars (left, right), Mandible and Brain Stem     |Self Attention, Pytorch     |   Jiang et al, https://arxiv.org/abs/1909.05054     |
 |   Head & Neck    |  CT  | masseters (left, right),  medial pterygoids (left, right), constrictor muscles and larynx     |DeepLabV3+, Pytorch     |   Iyer et al (Manuscript in preparation)     |
 
 
