@@ -17,8 +17,20 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
    * CT_Pericardium_DeepLab
    * CT_Ventricles_DeepLab
 2. MR_Prostate_DeepLab
+   * Bladder
+   * Prostate and Seminal Vesicles (CTV)
+   * Penile Bulb
+   * Rectum
+   * Urethra
+   * Rectal Spacer     
 3. MR_Lung_TumorAware
 4. CT_Lung_incrMRRN
+   *Lung Nodules
+5. CT_HeadAndNeck_SelfAttention
+   * Parotids (Left and Right)
+   * Submandibulars (Left and Right)
+   * Mandible
+   * Brain Stem
 
 
 ## Steps to auto-segment
