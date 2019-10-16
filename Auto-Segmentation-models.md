@@ -39,7 +39,7 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 * You will need a Linux system to run the models. Download [Singularity](https://www.sylabs.io/guides/3.0/user-guide/quick_start.html) 3.0 or above on the Linux system. If you are using Windows operating system, [here](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) are instructions to set-up Singularity over Vagrant.
 
 
-The models can be executed on CPU as well as GPU. 
+* The models can be executed on CPU as well as GPU. 
 If using a GPU, it requires an NVIDIA GPU and the associated CUDA-capable driver. 
 
 ### **Download the segmentation container**
