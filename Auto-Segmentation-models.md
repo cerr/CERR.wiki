@@ -36,7 +36,7 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 
 ### **Install Dependencies**
 
-* Download [Singularity](https://www.sylabs.io/guides/3.0/user-guide/quick_start.html) 3.0 or above. If you are using Windows operating system, [here](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) are instructions to set-up Singularity over Vagrant.
+* Download [Singularity](https://www.sylabs.io/guides/3.0/user-guide/quick_start.html) 3.0 or above. You will need a Linux system to run Singularity. If you are using Windows operating system, [here](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) are instructions to set-up Singularity over Vagrant.
 
 
 The models can be executed on CPU as well as GPU. 
@@ -58,14 +58,23 @@ Video showing location of Model Config files in CERR (View in full screen and HD
  * **crop_fixed_amt** : Crop to user-input extents (row_start, row_end, column_start, column_end, slice_start,  slice_end). 	
 
 
- * **crop_to_bounding_box** :  Crop to bounding box enclosing one the structures to be segmented.
+ * **crop_to_bounding_box**    :  Crop to bounding box enclosing one the structures to be segmented for the 3d volume.
 
- * **crop_to_str**          :  Crop to bounding box enclosing any available structure.
+ * **crop_to_bounding_box_2d** :  Crop to bounding box enclosing one the structures to be segmented for the 2d slice.
 
- * **crop_around_center**   :  Crop by user-input margin from the center of the image. 
+ * **crop_to_str**             :  Crop to bounding box enclosing any available structure for the 3d volume.
 
- * **crop_pt_outline**      :  Automatically extract patient outline and crop to bounding box.
+ * **crop_to_str_2d**          :  Crop to bounding box enclosing any available structure for the 2d slice.
 
+ * **crop_around_center**      :  Crop by user-input margin from the center of the image. 
+
+ * **crop_pt_outline**         :  Automatically extract patient outline for 3d volume, save as structure if flag set.
+
+ * **crop_pt_outline_2d**      :  Automatically extract patient outline for each 2d slice.
+
+ * **crop_shoulders**          :  Crop shoulders and generates mask.
+
+ * **crop_sup_inf**            :  
  
    Multiple cropping operations can be applied sequentially using the union and intersection operators as in the example below.
 
@@ -75,15 +84,16 @@ Video showing location of Model Config files in CERR (View in full screen and HD
    area. 
    ![](https://github.com/cerr/wiki-images/blob/master/Atria_Config_img.JPG)
 
+
 2. **Resizing**:
 
-   pad
+   * **pad3d** 
 
-   bilinear
+   * **pad2d** 
 
-   sinc
+   * **bilinear** 
 
-
+   * **sinc**
 
 ### **Create a Session Directory**
 Evaluation of an algorithm creates a temporary session directory which gets deleted once the execution of segmentation model finishes. User needs to provide a "writable" location to let CERR create this temporary directory. We suggest making a new directory on the server to house temporary sessions.
