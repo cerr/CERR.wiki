@@ -8,11 +8,12 @@ CERR GUI has a tool to rename structures.
    * Type "rename" in the command text box as shown.
    * This opens up a new window where the existing structures can be renamed.
 
-3. Update the JSON radiomics settings file. Make a copy of the [template file](https://github.com/cerr/CERR/blob/master/CERR_core/PlanMetrics/heterogenity_metrics/sample_radiomics_extraction_settings.json) as per the required settings.
+3. Define extraction settings via JSON.  
+   Sample JSON files with [basic]() and [advanced](https://github.com/cerr/CERR/blob/master/CERR_core/PlanMetrics/heterogenity_metrics/sample_radiomics_extraction_settings.json) extraction settings provided with CERR can be modified by the user as required. 
 
 4. Calculate radiomics features. 
 
-Here is samlpe code to batch calculate global radiomics features for a patient cohort:
+Here is sample code to batch calculate global radiomics features for a patient cohort:
 
 ````matlab
 % Directory containing CERR files
