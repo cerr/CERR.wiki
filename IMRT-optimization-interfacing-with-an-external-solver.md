@@ -4,11 +4,9 @@ A user may desire to use the IMRTP components of CERR to do IMRT optimization (b
 
 In this section, we describe the pertinent steps to interface with CERR to do IMRT optimization using an external solver (using the MOSEK optimization toolbox for MATLAB as an example). These steps are:
 
-:\*Get optimization inputs
-
-:\*Interface with external solver
-
-:\*Get optimization outputs
+* Get optimization inputs
+* Interface with external solver
+* Get optimization outputs
 
 IMRT optimization inputs & outputs
 ----------------------------------
@@ -28,20 +26,20 @@ where the subscript refers to the i’th dose element and the i’th row in A.
 Get optimization inputs
 -----------------------
 
-The optimization inputs can be calculated by using the [IMRTP GUI](http://10.39.16.2/mediawiki/index.php?title=GUI_controls). Once the beamlets have been calculated, the inputs can be found inside of the planC data structure as follows. Please note that you must first load planC (and/or have the plan loaded in CERR) and declare
+The optimization inputs can be calculated by using the IMRTP GUI. Once the beamlets have been calculated, the inputs can be found inside of the planC data structure as follows. Please note that you must first load planC (and/or have the plan loaded in CERR) and declare
 
-`global planC`
-`indexS = planC{end};`
+    global planC
+    indexS = planC{end};
 
-before using the following code. For further information on planC, see [structure of planC](http://10.39.16.2/mediawiki/index.php?title=CERR#General_structure_of_planC__.28Deasy.3B_Yu.29)
+before using the following code. For further information on planC, see [structure of planC](https://github.com/cerr/CERR/wiki/Data-Structure-(The-planC-object))
 
 *Influence matrix* (The A matrix in eq (1). The size of this matrix is the number of voxels by the number of pencil beams.) For a given IMNumber, potentially defined as follows,
 
-`IMNumber = size(planC{indexS.IM},2); %to use the last IM structure created`
+    IMNumber = size(planC{indexS.IM},2); %to use the last IM structure created
 
 and for structureNumber which corresponds to the desired structure number in planC, the influence matrix can be found in this way:
 
-`influenceM = getSingleGlobalInfluenceM(planC{indexS.IM}(IMNumber).IMDosimetry, structureNumber);`
+    influenceM = getSingleGlobalInfluenceM(planC{indexS.IM}(IMNumber).IMDosimetry, structureNumber);
 
 Interface with external solver
 ------------------------------
@@ -106,37 +104,32 @@ or, depending on the optimization type (see [MOSEK documentation]):
 
 Calculating the dose according to eq (1),
 
-`dose3DM = influenceM * wV;`
+    dose3DM = influenceM * wV;
 
 *Display dose*
 
 If the CERR viewer is open, dose can be displayed as follows:
 
-`showIMDose(dose3DM,'Test dose name');`
+    showIMDose(dose3DM,'Test dose name');
 
 If the CERR viewer is closed (or open), dose can be added to planC with this code:
 
-```
-IM = planC{indexS.IM}(IMNumber).IMDosimetry;
-dose2CERR(dose3DM,[],'Test dose name','CERR test',...
-'Test PB distribution.','UniformCT',[],'no', IM.assocScanUID);
-```
+    IM = planC{indexS.IM}(IMNumber).IMDosimetry;
+    dose2CERR(dose3DM,[],'Test dose name','CERR test','Test PB distribution.','UniformCT',[],'no', IM.assocScanUID);
 
-*Save results into planC*
+**Save results into planC**
 
 The resulting output can be saved anywhere. Internally in our group, we save the solutions here (for a given step parameter):
 
-```
-% save dose in planC IM structure 
-planC{indexS.IM}(IMNumber).IMDosimetry.solutions(step).doseArray = sparse(dose3DM(:));
-% save wV into planC
-planC{indexS.IM}(IMNumber).IMDosimetry.solutions(step).beamletWeights = wV;
-```
+    % save dose in planC IM structure 
+    planC{indexS.IM}(IMNumber).IMDosimetry.solutions(step).doseArray = sparse(dose3DM(:));
+    % save wV into planC
+    planC{indexS.IM}(IMNumber).IMDosimetry.solutions(step).beamletWeights = wV;
 
-*Save planC*
+**Save planC**
 
 Make sure to save planC at the end if the results are useful to keep.
 
-`save nameOfFileToSaveTo.mat planC`
+    save nameOfFileToSaveTo.mat planC
 
 This concludes the basics of interfacing IMRTP and CERR with an external solver for IMRT optimization.
