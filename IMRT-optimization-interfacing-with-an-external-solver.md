@@ -15,9 +15,9 @@ IMRT optimization inputs & outputs
 
 Before we begin, let’s clarify the inputs and outputs of the optimization.
 
-The matrix of the unit-weight beamlet dose distributions is referred to as the ‘influence matrix,’ and is denoted A. Dose values ([Image:Di.png](/Image:Di.png "wikilink")) are computed by addition of all beamlets weighted by the solution vector w:
+The matrix of the unit-weight beamlet dose distributions is referred to as the ‘influence matrix,’ and is denoted A. Dose values (D<sub>i</sub>) are computed by addition of all beamlets weighted by the solution vector w:
 
-`    `[`Image:Eq1.png`](/Image:Eq1.png "wikilink")`,    (1)`
+D<sub>i</sub>(w) = A<sub>i</sub>*w  (1)
 
 where the subscript refers to the i’th dose element and the i’th row in A.
 
@@ -48,15 +48,13 @@ Interface with external solver
 
 There are several options for solvers to be used for IMRT optimization. For example, the following are viable options:
 
-:\*MATLAB optimization toolbox
-
-:\*External solver integrated with MATLAB commands (i.e. MOSEK optimization toolbox for MATLAB)
-
-:\*External solver which requires input files in a format other than MATLAB code (i.e. MPS, AMPL format as input to a wide variety of solvers such as CPLEX, MINOS, MOSEK)
+* MATLAB optimization toolbox
+* External solver integrated with MATLAB commands (i.e. MOSEK optimization toolbox for MATLAB)
+* External solver which requires input files in a format other than MATLAB code (i.e. MPS, AMPL format as input to a wide variety of solvers such as CPLEX, MINOS, MOSEK)
 
 The first two options involve calling the optimization code directly from MATLAB m-files, while the last option allows for much greater flexibility of solvers but requires the conversion of data from MATLAB to .txt format. **In this section, we focus on using MOSEK integrated with MATLAB and allow the reader to extrapolate for his/her particular use.**
 
-For further assistance or explanation of anything in this section, please see the [MOSEK optimization toolbox for MATLAB manual](http://docs.mosek.com/7.0/toolbox/). Downloads and licenses for MOSEK are available at <http://www.mosek.com>.
+For further assistance or explanation of anything in this section, please see the [MOSEK optimization toolbox for MATLAB manual](https://docs.mosek.com/9.0/toolbox/install-interface.html). Downloads and licenses for MOSEK are available at <http://www.mosek.com>.
 
 *Set up inputs to optimizer*
 
@@ -80,7 +78,7 @@ hessianM = sparse(numPBs,numPBs);
 
 The MOSEK optimizer is run in MATLAB by using the 'mosekopt' command, which is the last line of the following text box. The lines before it are optional parameters that do not need to be included but may be useful to be aware of.
 
-%Optional parameters for the optimization.  There are many more, as outlined [here](http://docs.mosek.com/7.0/toolbox/A_guided_tour.html#SEC:VIEWSETPARAM).
+%Optional parameters for the optimization.  There are many more, as outlined [here](https://docs.mosek.com/9.0/toolbox/solver-parameters.html).
 ```
 param.MSK_IPAR_INTPNT_MAX_ITERATIONS = 1000;
 param.MSK_DPAR_INTPNT_TOL_REL_GAP=1e-4; % termination criteria
@@ -100,7 +98,7 @@ Get output from optimizer. For MOSEK:
 
 `wV = res.sol.itr.xx; `
 
-or, depending on the optimization type (see [MOSEK documentation](http://www.mosek.com/fileadmin/products/5_0/tools/doc/html/toolbox/index.html)):
+or, depending on the optimization type (see [MOSEK documentation]):
 
 `wV = res.sol.bas.xx;`
 
