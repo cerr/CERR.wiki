@@ -9,7 +9,7 @@ CERR GUI has a tool to rename structures.
    * This opens up a new window where the existing structures can be renamed.
 
 3. Define extraction settings via JSON.  
-   Sample JSON files with [basic]() and [advanced](https://github.com/cerr/CERR/blob/master/CERR_core/PlanMetrics/heterogenity_metrics/sample_radiomics_extraction_settings.json) extraction settings provided with CERR can be modified by the user as required. 
+   Sample JSON files with [basic](https://github.com/cerr/CERR/blob/master/CERR_core/PlanMetrics/heterogenity_metrics/paramsForCtRadiomics.json) and [advanced](https://github.com/cerr/CERR/blob/master/CERR_core/PlanMetrics/heterogenity_metrics/sample_radiomics_extraction_settings.json) extraction settings provided with CERR can be modified by the user as required. 
 
 4. Calculate radiomics features. 
 
