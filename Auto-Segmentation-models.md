@@ -110,17 +110,18 @@ Steps to run segmentation using Matlab and a source copy of CERR:
 
     $output_dicom_dir: path to output directory to save segmentation results
 
-    $session_dir:  path to create a temporary session directory
+    $session_dir:      path to create a temporary session directory
 
-    $algorithm:  name of the segmentation algorithm to execute (refer to the currently supported segmentation algorithm 
-                 names at the top). If one container consists multiple algorithms (ex. the heart segmentation algorithms 
-                 are all hosted in 1 container), they can be executed together by specifying the algorithm names separated 
-                 by the "^" sign. Ex. 
-                 "CT_Heart_DeepLab^CT_Atria_DeepLab"
+    $algorithm:        name of the segmentation algorithm to execute (refer to the currently supported segmentation 
+                       algorithm names at the top). If one container consists multiple algorithms (ex. the heart 
+                       segmentation algorithms are all hosted in 1 container), they can be executed together by 
+                       specifying the algorithm names separated by the "^" sign. Ex.               
+                       "CT_Heart_DeepLab^CT_Atria_DeepLab"
 
-    $planCWrite:      boolean, will save the CERR planC file if set to True. This file can be opened in CERR viewer to see the final segmentation results on top of the original scan
+    $planCWrite:       boolean, will save the CERR planC file if set to True. This file can be opened in CERR viewer 
+                       to see the final segmentation results on top of the original scan
 
-    $container_path:  full path to of the container 
+    $container_path:   full path to of the container 
 
 
 2. Add CERR to MATLAB path:
