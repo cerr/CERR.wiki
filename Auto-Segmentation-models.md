@@ -118,6 +118,8 @@ Steps to run segmentation using Matlab and a source copy of CERR:
                  by the "^" sign. Ex. 
                  "CT_Heart_DeepLab^CT_Atria_DeepLab"
 
+    $planCWrite:      boolean, will save the CERR planC file if set to True. This file can be opened in CERR viewer to see the final segmentation results on top of the original scan
+
     $container_path:  full path to of the container 
 
 
@@ -127,7 +129,8 @@ Steps to run segmentation using Matlab and a source copy of CERR:
 
 3. Invoke the following function to start segmentation: 
 
-    `>> runSegClinic('$input_dicom_dir','$output_dicom_dir','$session_dir','$algorithm','$container_path')`
+  `>>runSegClinic('$input_dicom_dir','$output_dicom_dir','$session_dir','$algorithm','$planCWrite','$container_path')`
+
 
 Here's a video showing the execution of the Heart and Atria segmentation hosted in a container (View in full screen and HD):
 
