@@ -118,7 +118,7 @@ Steps to run segmentation using Matlab and a source copy of CERR:
                        specifying the algorithm names separated by the "^" sign. Ex.               
                        "CT_Heart_DeepLab^CT_Atria_DeepLab"
 
-    $planCWrite:       boolean, will save the CERR planC file if set to True. This file can be opened in CERR viewer 
+    $planCWrite:       "yes" or "no", will save the CERR planC file if set to "yes". This file can be opened in CERR viewer 
                        to see the final segmentation results on top of the original scan
 
     $container_path:   full path to of the container 
