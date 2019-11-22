@@ -27,3 +27,13 @@ filtV =  [fSize,fSigma];  %Parameters (filter size & sigma) for spatial smoothin
 %Compute TTHP, SHP        
 [t50Map3M,s50Map3M,planC] = TTHP_main(planC,strNum,tempSmoothFlag,resampFlag,filtV);
 ```
+
+## Usage
+1. Run TTHP_main as in the examples above.
+2. A window pops up, showing the average signal intensity within the selected ROI as a function of time points in the acquisition. Enter the no. of time points to skip until the start of the uptake curve when prompted.
+
+<p align = "center">
+<img src = "https://github.com/cerr/wiki-images/blob/master/uptakeCurve.png">
+</p>
+
+3. Maps of TTHP and SHP are stored in planC as pseudo-scans for display using the CERR Viewer.
