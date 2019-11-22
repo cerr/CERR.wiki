@@ -30,7 +30,7 @@ filtV =  [fSize,fSigma];  %Parameters (filter size & sigma) for spatial smoothin
 
 ## Usage
 1. Run TTHP_main as in the examples above.
-2. A window pops up, showing the average signal intensity within the selected ROI as a function of time points in the acquisition. Enter the no. of time points to skip until the start of the uptake curve when prompted.
+2. A window pops up, showing the average signal intensity within the selected ROI vs. time points in the acquisition. Enter the no. of time points to skip until the start of the uptake curve when prompted.
 
 <p align = "center">
 <img src = "https://github.com/cerr/wiki-images/blob/master/uptakeCurve.png">
