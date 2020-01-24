@@ -53,33 +53,36 @@ returns a matrix `coordsM ` containing coordinates of the points in the segment 
 
 * '.strUID' - stores the unique identifier for structure `structureNum`. Note that this field is updated anytime the user changes any data associated with this structure.
 
-### Extract the list of available structures
+
+## Frequently-used functions
+
+### 1. Extract list of available structures
 
 ```matlab   
 structureListC = {planC{indexS.structures}.structureName};
 ```
 
-### Get structure number from name
+### 2. Get structure number from name
 ```matlab   
 structureListC = {planC{indexS.strctures}.structureName};
 structNum = getMatchingIndex(lower(structName),lower(structureListC),'exact');
 ```
 
-### Extract 3D mask of structure 
+### 3. Extract binary mask (3D) of structure 
 ```matlab   
-strNum = 5;
+structNum = 5;
 mask3M = getStrMask(strNum , planC);
 ```
-returns the 3D mask corresponding to structure `structNum `.
+returns the 3D mask corresponding to structure `structNum `.  
 `structNum ` may also be a vector of multiple structures, in which case the union of the masks of those structures is returned.
 
-### Extract uniformized 3D structure mask
+### 4. Extract uniformized binary mask (3D) of structure 
 ```matlab   
-strNum = 2;
+structNum = 2;
 mask3M = getUniformStr(strNum,planC);
 ```
 
-### Get scan number associated with structure
+### 5. Get scan number associated with structure
 ```matlab  
 structsV = [1,2,3];
 [assocScansV, relStructNumV] = getStructureAssociatedScan(structsV, planC);
@@ -89,5 +92,11 @@ Returns a vector with the corresponding associated scan index for each structure
 
 Also returns `relStructureNumV`, a list of "relative" structure indices for the passed `structsV`.  This is the index of the structure within the list of all structures with the same associated scan.
 
-
-
+### 6. Import binary mask to planC
+```matlab 
+global planC
+isUniform = 0;
+assocScanNum = 1; 
+strname = 'struct1';
+planC = maskToCERRStructure(mask3M, isUniform, assocScanNum, strname, planC);
+```
