@@ -39,8 +39,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
   * [Dosimetric models](https://github.com/cerr/CERR/wiki/Dosimetric-models)
   * [Radiomics models](https://github.com/cerr/CERR/wiki/Radiomics-models)
   * [Auto-Segmentation models](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models)
-* [Building Deep Learning Segmentation Models](Building Deep Learning Segmentation Models
-)
+* [Building Deep Learning Segmentation Models](https://github.com/cerr/CERR/wiki/Building-Deep-Learning-Segmentation-Models)
 * [Unit Testing](https://github.com/cerr/CERR/wiki)
 * [Code-modification log](https://github.com/cerr/CERR/wiki)
 * [Miscellaneous](https://github.com/cerr/CERR/wiki)
