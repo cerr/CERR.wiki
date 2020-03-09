@@ -63,25 +63,26 @@ In CERROptions.json:
 
 ## Using the interface
 
-1.Launch ROE by typing `ROE` into Matlab's Command window.
-
+1.Launch ROE by typing `ROE` into Matlab's Command window.  
+2. Click `Select protocol` to choose from the list of available protocols.  
+ 
 <p align = "center">
 <img src = "https://github.com/aditiiyer/wiki-images/blob/master/ROEProtocolSel.png">
 </p>
 
-2. Click `Select protocol` to choose from the list of available protocols. 
+3. Click on 'Protocols' [1] to display the list of available protocols. Selecting a protocol [2] produces an expanded tree listing associated models and available dose plans.
+
 
 <p align = "center">
 <img src = "https://github.com/aditiiyer/wiki-images/blob/master/ROEUsage.png">
 </p>
 
-3. Click on 'Protocols' [1] to display the list of available protocols. Selecting a protocol [2] produces an expanded tree listing associated models and available dose plans.
 
 4. Select from available dose plans [4].
 
-5. Click on any of the listed models [3] and provide structure names required for each model [4]. Modify model input parameters as needed [5].
+5. Click on any of the listed models [3] and provide structure names required for each model [5]. Modify model input parameters as needed [6].
 
-6. Choose a display mode and click `Plot` [6] to evaluate the available models 
+6. Choose a display mode [7] and click `Plot` [8] to evaluate the available models 
 
 
 * ### Plotting outcomes as a function of fraction size or fraction number  
