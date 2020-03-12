@@ -25,7 +25,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [Editing Scans](https://github.com/cerr/CERR/wiki/Editing-Scans)
 * [Contouring tools](https://github.com/cerr/CERR/wiki/Contouring-tools)
 * [Editing Structures](https://github.com/cerr/CERR/wiki/Editing-Structures)
-* [Dose Volume Histograms](https://github.com/cerr/CERR/wiki)
+* [Dose Volume Histograms](https://github.com/cerr/CERR/wiki/dose-volume-histograms)
 * [Metrics](https://github.com/cerr/CERR/wiki)
 * [Merging Plans](https://github.com/cerr/CERR/wiki/Merging-plans)
 * [Image Fusion](https://github.com/cerr/CERR/wiki)
