@@ -19,6 +19,23 @@ Radiomics can be calculated for the original and the derived images. All derived
 
               }
 ````
+It is possible to specify multiple parameters for the same class of the derived image as a list of parameter dictionaries. For example, to extract radiomics from different directional filtered ````wavelet```` images:
+````
+"imageType": {
+  		  "Original": {},
+		  "Wavelets": [{
+				"Wavelets": "Haar",
+				"Index": "",
+				"Direction": "HLH"
+			      },
+                              {
+				"Wavelets": "Haar",
+				"Index": "",
+				"Direction": "HHH"
+			      }]
+
+	    }
+````
 
 ## Settings for various features:
 Settings for various types of radiomics features are specified within the ````settings```` dictionary. Additionally, the ````perturbation```` dictionary specifies the sequence of perturbation chains ([Zwanenburg et al](https://www.nature.com/articles/s41598-018-36938-4)) to be applied before feature extraction. This dictionary can be left empty in case no perturbation is to be applied. Note that this dictionary will be left empty for radiomics extraction for outcomes modeling.
