@@ -27,36 +27,35 @@ Access sample file at: https://github.com/cerr/CERR/tree/master/CERR_core/DLSegm
 
 ### C. Optional fields
 
-* **structList**    : List containing names of structures of interest for training. Not required for testing.
+1. **structList**    : List containing names of structures of interest for training. This field is not required for inference.
 
-* **dataSplit**     : Vector of values of the form [%train %val], indicating proportions(%) of files in exported 
-                      training, validation, and test sets. Default: [0 0] (testing is assumed).
+2. **dataSplit**     : This field is used to randomly split data into training, validation, and testing sets following 
+                      user-specified proportions. A vector of values of the form [%train %val] is expected. Default: [0 0] 
+                      (testing is assumed).
 
-* **resample**         : Dictionary of resampling parameters  
-  * **resolutionXCm, resolutionYcm, resolutionZCm**: Voxel dimensions in cm  
-  * **method**  : Supported methods include 'sinc', 'none' (default).
+3. **resample**      : Dictionary of resampling parameters  
+    * **resolutionXCm, resolutionYcm, resolutionZCm**: Voxel dimensions in cm  
+    * **method**  : Supported methods include 'sinc', 'none' (default).
 
-* **resize** : Dictionary with fields 'method' and 'size'.
-  * **methods**: Supported methods include 'pad2d', 'pad3d', 'bilinear', 'sinc' and 'none' (default).
-  * **size** : [numRows, numCols]
+4. **resize** : Dictionary with fields 'method' and 'size'.
+    * **methods**: Supported methods include 'pad2d', 'pad3d', 'bilinear', 'bicubic', 'sinc' and 'none' (default).
+    * **size** : [numRows, numCols]
 
-* **crop** : Dictionary of parameters for cropping  
-  * **method**: Supported methods include 'crop_fixed_amt','crop_to_bounding_box', 'crop_to_str', 'crop_around_center', 'crop_pt_outline', 'crop_shoulders', 'crop_sup_inf', and 'none' (default). This field may be a list of supported methods, which are applied sequentially.  
+5. **crop** : Dictionary of parameters for cropping  
+    * **method**: Supported methods include 'crop_fixed_amt','crop_to_bounding_box', 'crop_to_str', 'crop_around_center', 'crop_pt_outline', 'crop_shoulders', 'crop_sup_inf', and 'none' (default). This field may be a list of supported methods, which are applied sequentially.  
 Additionally, cropping on slice-wise basis is supported for some cases, viz., 'crop_to_bounding_box_2d', 'crop_to_str_2d', 'crop_pt_outline_2d'.                            
-  * **params**: Pass additional parameters required for specified cropping method.  
-  * **operator**: Supported operators for chaining sequential cropping schemes are 'union' and 'intersection'.  
+    * **params**: Pass additional parameters required for specified cropping method.  
+    * **operator**: Supported operators for chaining sequential cropping schemes are 'union' and 'intersection'.  
 
-* **channels** : Dictionary of parameters for populating image channels
-  * **number**: Specify number of channels in exported images (default:1).
-  * **imageType**: Specify image transformation. Supported options: 'coronal', 'sagittal', 'none' (default).
-  * **append**: Dictionary  with fields 'method' and 'parameters'. 
-    * **method**: Supported options: 'repeat', '2.5D', 'multiscan', 'none' (default).
-    * **parameters**: Additional parameters required based on selected method.
+6. **channels** : Dictionary of parameters for populating image channels. 
+    For each channel, the following fields may be specified:
+    * **imageType**: Specify transformations to image orientation. Supported options: 'coronal', 'sagittal', 'none' (defaults to axial orientation).
+    * **slice** : Supported options include 'current', 'current-n' for n slices above the current slice, and'current+n', which is 'n' slices the current slice.
 
 
 ## Description of pre-processing options
 
-The following pre-processing options are currently supported by CERR:
+The following pre-processing options are currently supported:
 
  ### A. Resampling  
  CERR supports sinc resampling to smoothly interpolate images to the voxel resolution (in cm) specified by the user.
@@ -107,8 +106,7 @@ Original H&N CT image             |  Crop to shoulders
    Multiple cropping operations can be applied sequentially using the union and intersection operators as in the sample configuration provided.
 
  ### C. Resizing
- CERR supports resizing images by padding in 2D or 3D, or using bilinear or sinc interpolation.
+ CERR supports resizing images by padding in 2D or 3D, or using bilinear, sinc or bicubic interpolation methods.
 
  ### D. Populating image channels
- CERR currently supports various transformations and methods of populating image channels for training Deep Learning models using multi-channel images. Supported transformations include permutation from axial to sagittal and coronal orientations. Supported options for populating channels include repetition, 2.5D (N consecutive slices), and multi-scan methods.
-
+ CERR currently supports various transformations and methods of populating image channels for training Deep Learning models using multi-channel images.Supported transformations include permutation from axial to sagittal and coronal orientations. Supported options for populating channels include repetition, 2.5D (3 consecutive slices), and multi-scan methods.
