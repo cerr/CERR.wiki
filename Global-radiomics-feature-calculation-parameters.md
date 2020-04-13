@@ -51,13 +51,13 @@ Settings for various types of radiomics features are specified within the ````se
 
    "perturbation": { # Leave empty if no perturbation is required
  	            "sequence": "RV", # any combination of RVCT
-	            "angle2DStdDeg": 7, # std dev to sample angle from normal distrib.
-		    "volScaleStdFraction": 0.1, # std dev to sample volume scale from normal distrib.
+	            "angle2DStdDeg": 7, # std dev to sample angle from normal distribution.
+		    "volScaleStdFraction": 0.1, # std dev to sample volume scale from normal distribution.
 		    "superPixVol": 0.005 # volume of super pixel in cc
 		   },
 
     "firstOrder" :{ 
-		   "binWidthEntropy": 25,
+		   "binWidthEntropy": 25, #Used to discretize image for entropy calculation.
 		   "offsetForEnergy": 0 # Typically, set to 1000 for CT scans and 0 for other modalities with (+)ve image intensities.
                   },
     "texture" :{ 
@@ -65,12 +65,12 @@ Settings for various types of radiomics features are specified within the ````se
 	         "binwidth": 25, # binwidth to discretize an image.
                  "minSegThreshold": -500, # minimum segmentation threshold. Segmentation mask is adjusted to exclude voxels below this value.
                  "maxSegThreshold": 1000, # maximum segmentation threshold. Segmentation mask is adjusted to exclude voxels above this value.
-		 "minClipIntensity": [], # minimum clipping intensity. Values less than this are clipped to this value. Leave empty for no clipping.
-		 "maxClipIntensity": [], # maximum clipping intensity. Values greater than this are clipped to this value. Leave empty for no clipping.
-                 "directionality": "2D", # "2D" or "3D"
-		 "avgType": "feature", # "feature" or "textureMatrix"
+		 "minClipIntensity": [], # minimum clipping intensity. Values less than this are clipped to this value. Clipping can be used while using a fixed number of bins to create bins of equal sizes. When using a fixed bin width, this option can be set to empty.
+		 "maxClipIntensity": [], # maximum clipping intensity. Values greater than this are clipped to this value.  Clipping can be used while using a fixed number of bins to create bins of equal sizes. When using a fixed bin width, this option can be set to empty.
+                 "directionality": "2D", # "2D" (4 directional offsets are used - 0,45,90,135) or "3D" (13 directional offsets are used)
+		 "avgType": "feature", # "feature" (average of features from different offsets)  or "textureMatrix" (feature resulting from texture matrix averaged across different offsets)
 		 "voxelOffset": 1, # voxel neighbor distance for Haralick texture calculation.
-		 "patchRadiusVox": [3, 3, 3], # patch radius for NGTDM and NGLDM features.
+		 "patchRadiusVox": [3, 3, 3], # patch radius for NGTDM and NGLDM features. Resulting patches are of size 2*patchRadiusVox + 1
 		 "imgDiffThresh": 10 # difference threshold for NGTDM and NGLDM features.
                 },
 
@@ -80,7 +80,7 @@ Settings for various types of radiomics features are specified within the ````se
 
     "peakValley" :{ 
 		   "peakRadius": [2, 2, 0], # neighborhood patch radius for averaging intensities.
-		   "units": "vox"	
+		   "units": "vox"  # Supported options: "vox" (voxels), "cm" (physical units).	
                   },
 
     "ivh" :{ 
