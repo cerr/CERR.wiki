@@ -28,3 +28,10 @@ outPath = 'Path\to\output\Dir';
 batchBPE(fpath,latPath,outPath);
 ```
 Resulting FGT segmentations associated with the fat-saturated (pre contrast) scan are saved to the CERR files. 
+
+### 3. Computing the FGT ratio, pre- and post-contrast histograms
+``` matlab
+latPath= 'Path\to\laterality_table';
+outPath = 'Path\to\output\Dir';
+batchSpreadsheet(outPath,latPath);
+```
