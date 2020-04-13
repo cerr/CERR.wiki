@@ -3,10 +3,11 @@
 •	[Plastimatch](https://www.plastimatch.org/)
 
 ## User inputs
-1. CERR-format files with the following sequences in order: 
-•	T1 Non-fat-saturated   
-•	T1 Fat-saturated (pre-contrast)   
-•	T1 Fat-saturated (post-contrast)   
+1. CERR-format files with the following sequences in order:  
+  
+     •	T1 Non-fat-saturated   
+     •	T1 Fat-saturated (pre-contrast)   
+     •	T1 Fat-saturated (post-contrast)   
 
 2. Matlab table containing pt IDs and laterality information
 
