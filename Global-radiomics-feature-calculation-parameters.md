@@ -65,8 +65,8 @@ Settings for various types of radiomics features are specified within the ````se
 	         "binwidth": 25, # binwidth to discretize an image.
                  "minSegThreshold": -500, # minimum segmentation threshold. Segmentation mask is adjusted to exclude voxels below this value.
                  "maxSegThreshold": 1000, # maximum segmentation threshold. Segmentation mask is adjusted to exclude voxels above this value.
-		 "minClipIntensity": [], # minimum clipping intensity. Values less than this are clipped to this value. Clipping can be used while using a fixed number of bins to create bins of equal sizes. When using a fixed bin width, this option can be set to empty.
-		 "maxClipIntensity": [], # maximum clipping intensity. Values greater than this are clipped to this value.  Clipping can be used while using a fixed number of bins to create bins of equal sizes. When using a fixed bin width, this option can be set to empty.
+		 "minClipIntensity": -500, # minimum clipping intensity. Values less than this are clipped to this value. Clipping is used to ensure identical bins (same start & end intensities across a cohort). Can be left empty to use min intensity from the dataset.
+		 "maxClipIntensity": 1000, # maximum clipping intensity. Values greater than this are clipped to this value.  Clipping is used to ensure identical bins (same start & end intensities across a cohort). Can be left empty to use max intensity from the dataset.
                  "directionality": "2D", # "2D" (4 directional offsets are used - 0,45,90,135) or "3D" (13 directional offsets are used)
 		 "avgType": "feature", # "feature" (average of features from different offsets)  or "textureMatrix" (feature resulting from texture matrix averaged across different offsets)
 		 "voxelOffset": 1, # voxel neighbor distance for Haralick texture calculation.
