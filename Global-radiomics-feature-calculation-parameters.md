@@ -63,8 +63,10 @@ Settings for various types of radiomics features are specified within the ````se
     "texture" :{ 
                  "numGrLevels": [], # number of gray levels to use. Leave empty to use a fixed binwidth.
 	         "binwidth": 25, # binwidth to discretize an image.
-		 "minIntensity": [], # minimum clipping intensity. Values less than this are clipped to this value. Leave empty for no clipping.
-		 "maxIntensity": [], # maximum clipping intensity. Values greater than this are clipped to this value. Leave empty for no clipping.
+                 "minSegThreshold": -500, # minimum segmentation threshold. Segmentation mask is adjusted to exclude voxels below this value.
+                 "maxSegThreshold": 1000, # maximum segmentation threshold. Segmentation mask is adjusted to exclude voxels above this value.
+		 "minClipIntensity": [], # minimum clipping intensity. Values less than this are clipped to this value. Leave empty for no clipping.
+		 "maxClipIntensity": [], # maximum clipping intensity. Values greater than this are clipped to this value. Leave empty for no clipping.
                  "directionality": "2D", # "2D" or "3D"
 		 "avgType": "feature", # "feature" or "textureMatrix"
 		 "voxelOffset": 1, # voxel neighbor distance for Haralick texture calculation.
