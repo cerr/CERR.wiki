@@ -107,6 +107,10 @@ Original H&N CT image             |  Crop to shoulders
 
  ### C. Resizing
  CERR supports resizing images by padding in 2D or 3D, or using bilinear, sinc or bicubic interpolation methods.
+ none -  No resizing (default).
+ pad2d - Pad with zeros around the bounding box computed on each slice. Used with 2D (slicewise) crop options.
+ pad3d - Pad with zeros around the bounding box computed across slices
+ Supported interpolation methods -  'bilinear', 'bicubic' ,'sinc'
 
  ### D. Populating image channels
  CERR currently supports various transformations and methods of populating image channels for training Deep Learning models using multi-channel images.Supported transformations include permutation from axial to sagittal and coronal orientations. Supported options for populating channels include repetition, 2.5D (3 consecutive slices), and multi-scan methods.
