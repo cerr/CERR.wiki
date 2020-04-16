@@ -98,6 +98,8 @@ Video showing location of Model Config files in CERR (View in full screen and HD
 
    * **bilinear** 
 
+   * **bicubic** 
+
    * **sinc**
 
 ### **Create a Session Directory**
