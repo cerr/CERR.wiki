@@ -85,12 +85,12 @@ Original image             |  Crop to bounding box around lungs
 
  * **crop_around_center**   :  Crop by user-input margin from the center of the image. 
 
-Original H&N CT image             |  Crop to shoulders
+Original H&N CT image             |  Crop around center
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_fixed_amt.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_around_center.png)
 
  * **crop_pt_outline**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed from 3D mask (uniform across slices).
-* **crop_pt_outline**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed on each slice.
+* **crop_pt_outline_2d**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed on each slice.
 
 Original H&N CT image             |  Crop to bounding box around patient outline
 :-------------------------:|:-------------------------:
@@ -102,15 +102,17 @@ Original H&N CT image             |  Crop to shoulders
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_shoulders.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_shoulders.png)
 
+* **crop_sup_inf**        : Restrict superior & inferior extents based on user-input structure mask.
  
    Multiple cropping operations can be applied sequentially using the union and intersection operators as in the sample configuration provided.
 
  ### C. Resizing
  CERR supports resizing images by padding in 2D or 3D, or using bilinear, sinc or bicubic interpolation methods.
+
  none -  No resizing (default).
  pad2d - Pad with zeros around the bounding box computed on each slice. Used with 2D (slicewise) crop options.
  pad3d - Pad with zeros around the bounding box computed across slices
- Supported interpolation methods -  'bilinear', 'bicubic' ,'sinc'
+ Interpolation methods -  'bilinear', 'bicubic' ,'sinc'.
 
  ### D. Populating image channels
  CERR currently supports various transformations and methods of populating image channels for training Deep Learning models using multi-channel images.Supported transformations include permutation from axial to sagittal and coronal orientations. Supported options for populating channels include repetition, 2.5D (3 consecutive slices), and multi-scan methods.
