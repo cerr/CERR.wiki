@@ -111,9 +111,10 @@ Original H&N CT image             |  Crop to shoulders
 
  none -  No resizing (default).  
  pad2d - Pad with zeros around the bounding box computed on each slice. Used with 2D (slice-wise) crop options.
- pad3d - Pad with zeros around the bounding box computed across slices
- Interpolation methods -  'bilinear', 'bicubic' ,'sinc'.
- Note: To resize by padding, the input image dimensions (following cropping if selected) are required to be smaller than the target dimensions. 
+ pad3d - Pad with zeros around the bounding box computed across slices.  
+ Interpolation methods -  'bilinear', 'bicubic' ,'sinc'.  
+
+* Note: To resize by padding, the input image dimensions (following cropping, if selected) are required to be smaller than the target dimensions. 
 
  ### D. Populating image channels
  CERR currently supports various transformations and methods of populating image channels for training Deep Learning models using multi-channel images.Supported transformations include permutation from axial to sagittal and coronal orientations. Supported options for populating channels include repetition, 2.5D (3 consecutive slices), and multi-scan methods.
