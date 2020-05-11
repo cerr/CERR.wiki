@@ -51,7 +51,7 @@ If using a GPU, it requires an NVIDIA GPU and the associated CUDA-capable driver
 Deep learning-based segmentation models along with all the dependencies are available in ready-to-use containers hosted at MSKCC. Please request the download link. 
 
 ### **Update configuration**
-Configuration files specify various settings required to run the auto-segmentation model. The template configuration files come with CERR and are located at [.../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https//github.com/cerr/CERR/treemaster/CERR_core/Contouring/models/ModelConfigurationFiles). Edit the file corresponding to the algorithm to be used by providing settings specific to your dataset. 
+Configuration files specify various settings required to run the auto-segmentation model. The template configuration files come with CERR and are located at [.../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations). Edit the file corresponding to the algorithm to be used by providing settings specific to your dataset. 
 
 Video showing location of Model Config files in CERR (View in full screen and HD):
 
