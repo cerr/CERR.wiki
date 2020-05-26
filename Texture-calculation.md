@@ -50,9 +50,9 @@ Required parameters:
                                 Shade','Cluster Promincence', 'Haralick Correlation' or 'All'
   
 **2. Wavelets**
-  
-* paramS.Wavelets.val   : 'Daybechies' ,'Haar', 'Coiflets', 'FejerKorovkin', 'Symlets', 'Discrete Meyer 
-                           wavelet','Biorthogonal','Reverse Biorthogonal'
+Supported wavelet types include Daybechies, Haar, Coiflets, FejerKorovkin, Symlets, Discrete meyer, Biorthogonal, and Reverse biorthogonal. 
+
+* paramS.Wavelets.val   : 'db','haar','coif','fk','sym','dmey','bior','rbior'
 * paramS.Index.val      :  See wfilters.m for supported subtypes
 * paramS.Direction.val  : ''HHH','LHH','HLH','HHL','LLH','LHL','HLL','LLL', 'All'
           
