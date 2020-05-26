@@ -27,10 +27,10 @@
     "imageType": {
 		    "HaralickCooccurance": {
 				          "Type": "All",
-                                          "Directionality": 2,
+                                      "Directionality": 2,
 					  "NumLevels": 128,
 					  "PatchSize": [2, 2, 0]
-			               }
+			                   }
 	         }
       ```
 
@@ -39,7 +39,7 @@
     ```json
     "imageType": {
                "LawsConvolution": {
-				   "Direction": 1,
+				       "Direction": 1,
                                    "KernelSize" : 3
 			          }
                  }  
@@ -64,7 +64,7 @@
     ```json
     "imageType":  {
 		  "Gabor": {
-				"Radius": 2,
+				    "Radius": 2,
                                 "Sigma" : 3,
                                 "AspectRatio": 1,
                                 "Orientation": 45,
@@ -78,7 +78,7 @@
     ```json
     "imageType": {
 		  "LoG": {
-		          "Sigma_mm": 2,
+		              "Sigma_mm": 2,
                           "VoxelSize_mm" : [2, 2, 2]
 			  }
 	          }
@@ -90,9 +90,9 @@
     "imageType": {
 		  "CoLlage": {
 				"Dimension": "2d",
-                                "Dominant_Dir_Radius": [3, 3, 0],
+                            "Dominant_Dir_Radius": [3, 3, 0],
 				"Cooccur_Radius": [3, 3, 0],
-                                "Number_Gray_Levels": 64
+                            "Number_Gray_Levels": 64
 			  }
 	          }
     ```
