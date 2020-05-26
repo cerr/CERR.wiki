@@ -52,7 +52,7 @@ Required parameters:
 **2. Wavelets**
 Supported wavelet types include Daybechies, Haar, Coiflets, FejerKorovkin, Symlets, Discrete meyer, Biorthogonal, and Reverse biorthogonal. 
 
-* paramS.Wavelets.val   : 'db','haar','coif','fk','sym','dmey','bior','rbior'
+* paramS.Wavelets.val   : 'db','haar','coif','fk','sym','dmey','bior','rbio'
 * paramS.Index.val      :  See wfilters.m for supported subtypes
 * paramS.Direction.val  : ''HHH','LHH','HLH','HHL','LLH','LHL','HLL','LLL', 'All'
           
