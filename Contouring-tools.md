@@ -16,7 +16,7 @@ _**Please note**: CERR supports contouring only on the transverse view._
 * To begin contouring, use the `Pencil ` tool or the `Brush/eraser ` combination tool.
 >Example
 <p align = "center">
-<img src = "https://github.com/aditiiyer/wiki-images/blob/master/contouringTools-pencil.png">
+<img src = "https://github.com/cerr/wiki-images/blob/master/contouringTools-pencil.png">
 </p>
 <p align="center">
 <img src = "https://github.com/aditiiyer/wiki-images/blob/master/contouringTools-brush_eraser.png">
