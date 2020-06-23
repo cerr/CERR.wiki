@@ -48,7 +48,11 @@ Settings for various types of radiomics features are specified within the ````se
 		 "resolutionZCm": 0.1, # resampling resolution in S-I
 		 "interpMethod": "sinc" # "linear" or "sinc"
 	         },
-
+   "padding": { # Leave empty if no padding is required
+                "method": "expand",   # Padding method. Supported options include "expand","padzeros", 
+                                      # "circular","replicate","symmetric", and "none".
+                "size": [5,5,5]       # Amount of padding [no. rows, no. cols, no. slices] 
+              }, 
    "perturbation": { # Leave empty if no perturbation is required
  	            "sequence": "RV", # any combination of RVCT
 	            "angle2DStdDeg": 7, # std dev to sample angle from normal distribution.
