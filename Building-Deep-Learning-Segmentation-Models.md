@@ -21,33 +21,31 @@ various pre-processing options (including cropping, resizing, and populating ima
 
 Access sample file at: https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params.json
 
-### B. Required fields
+### B. Required fields (for training)
 
-* **inputFileType** : May be 'DICOM' or 'CERR'. 
-
-### C. Optional fields
-
-1. **structList**    : List containing names of structures of interest for training. This field is not required for inference.
-
-2. **dataSplit**     : This field is used to randomly split data into training, validation, and testing sets following 
+1. **inputFileType** : May be 'DICOM' or 'CERR'. 
+2. **structList**    : List of structure names for training. This field is not required when specifying configurations for inference.
+3. **dataSplit**     : This field is used to randomly split data into training, validation, and testing sets following 
                       user-specified proportions. A vector of values of the form [%train %val] is expected. Default: [0 0] 
                       (testing is assumed).
 
-3. **resample**      : Dictionary of resampling parameters  
+### C. Optional fields
+
+1. **resample**      : Dictionary of resampling parameters  
     * **resolutionXCm, resolutionYcm, resolutionZCm**: Voxel dimensions in cm  
     * **method**  : Supported methods include 'sinc', 'none' (default).
 
-4. **resize** : Dictionary with fields 'method' and 'size'.
+2. **resize** : Dictionary with fields 'method' and 'size'.
     * **methods**: Supported methods include 'pad2d', 'pad3d', 'bilinear', 'bicubic', 'sinc' and 'none' (default).
     * **size** : [numRows, numCols]
 
-5. **crop** : Dictionary of parameters for cropping  
+3. **crop** : Dictionary of parameters for cropping  
     * **method**: Supported methods include 'crop_fixed_amt','crop_to_bounding_box', 'crop_to_str', 'crop_around_center', 'crop_pt_outline', 'crop_shoulders', 'crop_sup_inf', and 'none' (default). This field may be a list of supported methods, which are applied sequentially.  
 Additionally, cropping on slice-wise basis is supported for some cases, viz., 'crop_to_bounding_box_2d', 'crop_to_str_2d', 'crop_pt_outline_2d'.                            
     * **params**: Pass additional parameters required for specified cropping method.  
     * **operator**: Supported operators for chaining sequential cropping schemes are 'union' and 'intersection'.  
 
-6. **channels** : Dictionary of parameters for populating image channels. 
+4. **channels** : Dictionary of parameters for populating image channels. 
     For each channel, the following fields may be specified:
     * **imageType**: Specify transformations to image orientation. Supported options: 'coronal', 'sagittal', 'none' (defaults to axial orientation).
     * **slice** : Supported options include 'current', 'current-n' for n slices above the current slice, and'current+n', which is 'n' slices the current slice.
