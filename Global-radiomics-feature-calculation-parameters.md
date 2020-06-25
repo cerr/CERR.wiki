@@ -56,7 +56,7 @@ Settings for various types of radiomics features are specified within the ````se
    "perturbation": { # Leave empty if no perturbation is required
  	            "sequence": "RV", # any combination of RVCT
 	            "angle2DStdDeg": 7, # std dev to sample angle from normal distribution.
-		    "volScaleStdFraction": 0.1, # std dev to sample volume scale from normal distribution.
+		    "volScaleStdFraction": 0.01, # std dev to sample volume scale from normal distribution.
 		    "superPixVol": 0.005 # volume of super pixel in cc
 		   },
 
