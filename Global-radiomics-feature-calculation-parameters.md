@@ -7,7 +7,7 @@ Names of structures to extract radiomics are specified via the ````structures```
 ````
 
 ## Image types:
-Radiomics can be calculated for the original and the derived images. All derived images under the [texture calculation](https://github.com/cerr/CERR/wiki/Texture-calculation) are supported. An example definition of ````imageType```` field with ````original```` and ````wavelet```` filtered images is as shown below:
+Radiomics can be calculated for original and [derived](https://github.com/cerr/CERR/wiki/Example1-batch-calculate-global-radiomics-features-for-the-patient-cohort) image types. An example definition of ````imageType```` field with ````original```` and ````wavelet```` filtered images is as shown below:
 ````
 "imageType": {
   		  "Original": {},
@@ -41,18 +41,24 @@ It is possible to specify multiple parameters for the same class of the derived 
 Settings for various types of radiomics features are specified within the ````settings```` dictionary. Additionally, the ````perturbation```` dictionary specifies the sequence of perturbation chains ([Zwanenburg et al](https://www.nature.com/articles/s41598-018-36938-4)) to be applied before feature extraction. This dictionary can be left empty in case no perturbation is to be applied. Note that this dictionary will be left empty for radiomics extraction for outcomes modeling.
 
 ````
-"settings": {		   
+"settings": {	
+
+    "padding": { # Leave empty if no padding is required
+                "method": "expand",   # Padding method. Supported options include "expand","padzeros", 
+                                      # "circular","replicate","symmetric", and "none".
+                "size": [5,5,5]       # Amount of padding [no. rows, no. cols, no. slices] 
+              }, 	  
+ 
     "resample": { # Leave empty if no resampling is required
 		 "resolutionXCm": 0.1, # resampling resolution in L-R
 		 "resolutionYCm": 0.1, # resampling resolution in A-P
 		 "resolutionZCm": 0.1, # resampling resolution in S-I
-		 "interpMethod": "sinc" # "linear" or "sinc"
+		 "interpMethod": "sinc" # Interpolation method. Supported options 
+                                        # include "linear", "cubic", "neareast", and "sinc".
+                                        # NOTE: Masks are resampled using the "linear" method 
+                                        # and binarized using threshold=0.5.
 	         },
-   "padding": { # Leave empty if no padding is required
-                "method": "expand",   # Padding method. Supported options include "expand","padzeros", 
-                                      # "circular","replicate","symmetric", and "none".
-                "size": [5,5,5]       # Amount of padding [no. rows, no. cols, no. slices] 
-              }, 
+   
    "perturbation": { # Leave empty if no perturbation is required
  	            "sequence": "RV", # any combination of RVCT
 	            "angle2DStdDeg": 7, # std dev to sample angle from normal distribution.
