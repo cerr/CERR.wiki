@@ -7,7 +7,9 @@ Names of structures to extract radiomics are specified via the ````structures```
 ````
 
 ## Image types:
-Radiomics can be calculated for original and [derived](https://github.com/cerr/CERR/wiki/Example1-batch-calculate-global-radiomics-features-for-the-patient-cohort) image types. An example definition of ````imageType```` field with ````original```` and ````wavelet```` filtered images is as shown below:
+Radiomics can be calculated using the original scanned image or derived images. Supported image types include 'Original','HaralickCooccurance', 'LawsConvolution','Wavelets','Gabor','LoG',and 'CoLlage'. [Sample settings](https://github.com/cerr/CERR/wiki/Example1-batch-calculate-global-radiomics-features-for-the-patient-cohort) are provided for each of the supported image types.  
+
+An example definition of ````imageType```` field with ````original```` and ````wavelet```` filtered images is as shown below:
 ````
 "imageType": {
   		  "Original": {},
