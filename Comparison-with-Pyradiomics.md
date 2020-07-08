@@ -27,21 +27,7 @@ pyFeatVal = pyFeatS.(imageType).(featureClass).(featureName);
 cerrFeatVal = cerrFeatS.(imageType).(featureClass).(featureName);
 ```
 
-
-## 2. Comparing against IBSI benchmarks
-
-
-### A. [CERR radiomics](https://github.com/cerr/CERR/wiki/Comparison-with-IBSI-benchmark)
-```
-[cerrFeatS,IBSIfeatS,pctDiffS] = compareRadiomicsWithIBSIOrigImgWithInterp;
-```
-
-### B. Pyradiomics
-```
-diffPyRadS = comparePyradWithIBSIOrigImgWithInterp;
-```
-
-## 3. Image pre-processing using CERR vs. Pyradiomics
+## 2. Image pre-processing using CERR vs. Pyradiomics
 
 A sample script to compare LoG and wavelet filters is provided. The wrapper function 'pyProcessImage' is used for pre-processing using pyradiomics.
 
@@ -50,3 +36,7 @@ A sample script to compare LoG and wavelet filters is provided. The wrapper func
 [pyFiltS,cerrFiltS] = comparePyradFilters;
 
 ```
+
+## 3. Comparing against IBSI benchmarks
+Sample scripts for comparing CERR radiomics and Pyradiomics against IBSI benchmarks are detailed in 
+https://github.com/cerr/CERR/wiki/Benchmarking-CERR-Radiomics-with-other-software
