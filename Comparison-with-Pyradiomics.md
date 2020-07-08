@@ -14,9 +14,13 @@ Several sample scripts are provided to compare radiomics calculations between CE
 * **Running the comparison**
 ```matlab
 % Compare features from image filtered using 'coif1' wavelet('HHH' decomposition)
-[pyFeatS,cerrFeatS] = compareRadiomicsWithPyradWaveletImgNoInterp;
+[cerrFeatS,pyFeatS] = compareRadiomicsWithPyradWaveletImgNoInterp;
 ```
-The wrapper function pyFeatureExtraction.py is used to extract features using Pyradiomics.
+Wrapper function pyFeatureExtraction.py is used to extract features using Pyradiomics. Computed features are stored in  matlab structures, accessible using:
+``` matlab
+pyFeatVal = pyFeatS.(imageType).(featureClass).(featureName);
+cerrFeatVal = cerrFeatS.(imageType).(featureClass).(featureName);
+```
 
 
 ## 2. Comparing against IBSI benchmarks
