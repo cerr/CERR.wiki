@@ -5,7 +5,7 @@ Several sample scripts are provided to compare radiomics calculations between CE
 ### A. Using the original image
 * **Sample settings** : CERR : cerrOrigNoInterp.json    |   Pyradiomics: pyOrigNoInterp.yaml
 * **Running the comparison** 
-```
+```matlab
 [cerrFeatS,pyFeatS] = compareRadiomicsWithPyradOriginalImgNoInterp;
 ```
 ### B. Using the wavelet pre-processing filter
@@ -22,12 +22,12 @@ The wrapper function pyFeatureExtraction.py is used to extract features using Py
 ## 2. Comparing against IBSI benchmarks
 
 
-### A. [Comparing CERR radiomics](https://github.com/cerr/CERR/wiki/Comparison-with-IBSI-benchmark)
+### A. [CERR radiomics](https://github.com/cerr/CERR/wiki/Comparison-with-IBSI-benchmark)
 ```
 [cerrFeatS,IBSIfeatS,pctDiffS] = compareRadiomicsWithIBSIOrigImgWithInterp;
 ```
 
-### B. Comparing Pyradiomics
+### B. Pyradiomics
 ```
 diffPyRadS = comparePyradWithIBSIOrigImgWithInterp;
 ```
@@ -36,7 +36,8 @@ diffPyRadS = comparePyradWithIBSIOrigImgWithInterp;
 
 A sample script to compare LoG and wavelet filters is provided. The wrapper function 'pyProcessImage' is used for pre-processing using pyradiomics.
 
-```
+```matlab
+% Comparing pre-processing using (1) LoG filter with sigma = 3.0mm, 4.0mm  (2) 'Coif1' wavelet filter 
 [pyFiltS,cerrFiltS] = comparePyradFilters;
 
 ```
