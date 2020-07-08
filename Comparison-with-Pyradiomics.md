@@ -1,0 +1,41 @@
+Several sample scripts are provided to compare radiomics calculations between CERR and Pyradiomics. Corresponding configurations are located in the [settings_for_comparisons](https://github.com/cerr/CERR/tree/master/Unit_Testing/settings_for_comparisons) directory.
+
+##  1. Radiomics feature calculation using CERR vs. Pyradiomics.
+
+### A. Using the original image
+* **Sample settings** : CERR : cerrOrigNoInterp.json    |   Pyradiomics: pyOrigNoInterp.yaml
+* **Running the comparison** 
+```
+[cerrFeatS,pyFeatS] = compareRadiomicsWithPyradOriginalImgNoInterp;
+```
+### B. Using the wavelet pre-processing filter
+
+* **Sample settings**: CERR : cerrWaveletNoInterp.json    |   Pyradiomics: pyWaveletNoInterp.yaml
+* **Running the comparison**
+```
+[pyFeatS,cerrFeatS] = compareRadiomicsWithPyradWaveletImgNoInterp;
+```
+The wrapper function pyFeatureExtraction.py is used to extract features using Pyradiomics.
+
+
+## 2. Comparing against IBSI benchmarks
+
+
+### A. [Comparing CERR radiomics](https://github.com/cerr/CERR/wiki/Comparison-with-IBSI-benchmark)
+```
+[cerrFeatS,IBSIfeatS,pctDiffS] = compareRadiomicsWithIBSIOrigImgWithInterp;
+```
+
+### B. Comparing Pyradiomics
+```
+diffPyRadS = comparePyradWithIBSIOrigImgWithInterp;
+```
+
+## 3. Image pre-processing using CERR vs. Pyradiomics
+
+A sample script to compare LoG and wavelet filters is provided. The wrapper function 'pyProcessImage' is used for pre-processing using pyradiomics.
+
+```
+[pyFiltS,cerrFiltS] = comparePyradFilters;
+
+```
