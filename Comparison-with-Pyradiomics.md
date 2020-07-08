@@ -1,4 +1,4 @@
-Several sample scripts are provided to compare radiomics calculations between CERR and Pyradiomics. Corresponding configurations are located in the [settings_for_comparisons](https://github.com/cerr/CERR/tree/master/Unit_Testing/settings_for_comparisons) directory.
+Several [sample scripts](https://github.com/cerr/CERR/tree/master/Unit_Testing/tests_for_cerr) are provided to compare radiomics calculations between CERR and Pyradiomics. Corresponding configurations are located in the [settings_for_comparisons](https://github.com/cerr/CERR/tree/master/Unit_Testing/settings_for_comparisons) directory.
 
 ##  1. Radiomics feature calculation using CERR vs. Pyradiomics.
 
