@@ -22,7 +22,7 @@ Wrapper function pyFeatureExtraction.py is used to extract features using Pyradi
 %E.g. Retrieve values for 'entropy' feature computed on the original image
 imageType = 'Original';
 featureClass = 'firstOrderS';
-featureNAme = 'entropy' ;
+featureName = 'entropy' ;
 pyFeatVal = pyFeatS.(imageType).(featureClass).(featureName);
 cerrFeatVal = cerrFeatS.(imageType).(featureClass).(featureName);
 ```
