@@ -39,4 +39,4 @@ A sample script to compare LoG and wavelet filters is provided. The wrapper func
 
 ## 3. Comparing against IBSI benchmarks
 Sample scripts for comparing CERR radiomics and Pyradiomics against IBSI benchmarks are detailed in 
-https://github.com/cerr/CERR/wiki/Benchmarking-CERR-Radiomics-with-other-software
+[Benchmarking CERR Radiomics with other software](https://github.com/cerr/CERR/wiki/Benchmarking-CERR-Radiomics-with-other-software).
