@@ -17,7 +17,12 @@ Several sample scripts are provided to compare radiomics calculations between CE
 [cerrFeatS,pyFeatS] = compareRadiomicsWithPyradWaveletImgNoInterp;
 ```
 Wrapper function pyFeatureExtraction.py is used to extract features using Pyradiomics. Computed features are stored in  matlab structures, accessible using:
+
 ``` matlab
+%E.g. Retrieve values for 'entropy' feature computed on the original image
+imageType = 'Original';
+featureClass = 'firstOrderS';
+featureNAme = 'entropy' ;
 pyFeatVal = pyFeatS.(imageType).(featureClass).(featureName);
 cerrFeatVal = cerrFeatS.(imageType).(featureClass).(featureName);
 ```
