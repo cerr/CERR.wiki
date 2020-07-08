@@ -8,7 +8,7 @@ Several [sample scripts](https://github.com/cerr/CERR/tree/master/Unit_Testing/t
 ```matlab
 [cerrFeatS,pyFeatS] = compareRadiomicsWithPyradOriginalImgNoInterp;
 ```
-### B. Using the wavelet pre-processing filter
+### B. Using filtered images
 
 * **Sample settings**: CERR : cerrWaveletNoInterp.json    |   Pyradiomics: pyWaveletNoInterp.yaml
 * **Running the comparison**
