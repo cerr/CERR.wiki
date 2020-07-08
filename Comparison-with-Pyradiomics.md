@@ -12,8 +12,8 @@ Several sample scripts are provided to compare radiomics calculations between CE
 
 * **Sample settings**: CERR : cerrWaveletNoInterp.json    |   Pyradiomics: pyWaveletNoInterp.yaml
 * **Running the comparison**
-```
-% Compare 'coif1' filter ('HHH' decomposition')
+```matlab
+% Compare features from image filtered using 'coif1' wavelet('HHH' decomposition)
 [pyFeatS,cerrFeatS] = compareRadiomicsWithPyradWaveletImgNoInterp;
 ```
 The wrapper function pyFeatureExtraction.py is used to extract features using Pyradiomics.
