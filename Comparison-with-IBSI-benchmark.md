@@ -1,4 +1,4 @@
-### Comparing CERR's radiomics implementation against IBSI benchmarks 
+### Verifying CERR's radiomics implementation against IBSI benchmarks 
 
 A test script is provided to compare CERR's radiomics calculation against the benchmarks provided by the [IBSI](https://ibsi.readthedocs.io/en/latest/index.html). 
 
