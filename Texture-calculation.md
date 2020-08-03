@@ -3,13 +3,13 @@
 
 * [Haralick texture](https://github.com/cerr/CERR/wiki/Haralick-texture-features)
 * [Laws' texture](https://github.com/cerr/CERR/wiki/Laws'-textures)
-* [Patch-wise First-order statistics](https://github.com/cerr/CERR/wiki/Patch-wise-first-order-statistics)
+* [Patch-wise first-order statistics](https://github.com/cerr/CERR/wiki/Patch-wise-first-order-statistics)
 * [Mean filter](https://github.com/cerr/CERR/wiki/Mean-filter)
 * [Wavelet filter](https://github.com/cerr/CERR/wiki/Wavelet-filter)
 * [Sobel filter](https://github.com/cerr/CERR/wiki/Sobel-filter)
 * [Gabor filter](https://github.com/cerr/CERR/wiki/Gabor-filter)
 * [Laplacian of Gaussian filter](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter)
-* CoLlage
+* [CoLlAGe](https://github.com/cerr/CERR/wiki/CoLlAGe)
 * Laws' Energy
 
 ## Computing texture maps
@@ -74,11 +74,10 @@ none
 *   paramS.Wavlength.val   :  Wavelength of underlying sinusoid (should be >=1)
   
 **6. FirstOrderStatistics**  
-  
-*   paramS.PatchSize.val   :  Patch size [numRows, numCols, numSlices]  
+  *   paramS.PatchSize.val   :  Patch size [numRows, numCols, numSlices]  
 
 
-**7. Law's convolution**  
+**7. Laws' convolution**  
 *    paramS.Direction.val  : 1- 2D 2- 3D 3- All
 *    paramS.KernelSize.val : 1- 3, 2- 5, 3- All 
 *    paramS.Normalize.val  : 'Yes', 'No'
