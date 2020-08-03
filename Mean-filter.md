@@ -1,0 +1,1 @@
+This is a simple sliding-window spatial filter that replaces the center value in the window with the average (mean) of all the pixel values in the window. 
