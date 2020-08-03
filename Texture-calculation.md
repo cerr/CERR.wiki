@@ -4,6 +4,7 @@
 * [Haralick texture](https://github.com/cerr/CERR/wiki/Haralick-texture-features)
 * [Law's texture](https://github.com/cerr/CERR/wiki/Law's-textures)
 * [Patch-wise First-order statistics](https://github.com/cerr/CERR/wiki/Patch-wise-first-order-statistics)
+* Mean
 * [Wavelet filter](https://github.com/cerr/CERR/wiki/Wavelet-filter)
 * [Sobel filter](https://github.com/cerr/CERR/wiki/Sobel-filter)
 * [Gabor filter](https://github.com/cerr/CERR/wiki/Gabor-filter)
@@ -55,7 +56,7 @@ Supported wavelet types include Daybechies, Haar, Coiflets, FejerKorovkin, Symle
 * paramS.Wavelets.val   : 'db','haar','coif','fk','sym','dmey','bior','rbio'
 * paramS.Index.val      :  See wfilters.m for supported subtypes
 * paramS.Direction.val  : ''HHH','LHH','HLH','HHL','LLH','LHL','HLL','LLL', 'All'
-          
+* paramS.Normalize.val  : 'Yes','No'        
   
 **3. Sobel**  
 none  
@@ -74,13 +75,12 @@ none
 **6. FirstOrderStatistics**  
   
 *   paramS.PatchSize.val   :  Patch size [numRows, numCols, numSlices]  
-*   paramS.VoxelVolume.val :  Voxel volume
 
 
-  
 **7. Law's convolution**  
 *    paramS.Direction.val  : 1- 2D 2- 3D 3- All
 *    paramS.KernelSize.val : 1- 3, 2- 5, 3- All 
+*    paramS.Normalize.val  : 'Yes', 'No'
   
 **8. CoLlage**  
   
@@ -88,6 +88,21 @@ none
 *    paramS.Dominant_Dir_Radius.val    : Patch size [numRows, numCols, numSlices]
 *    paramS.Cooccur_Radius.val         : Patch size [numRows, numCols, numSlices]
 *    paramS.Number_Gray_Levels.val     : No. gray levels
+  
+**9. Mean** 
+
+*    paramS.KernelSize.val             : Patch size (scalar)
+
+**10. LawsEnergy** 
+
+*    paramS.Direction.val  : 1- 2D 2- 3D 3- All
+*    paramS.KernelSize.val : 1- 3, 2- 5, 3- All 
+*    paramS.Normalize.val  : 'Yes', 'No'
+
+**11. SimpleITK**
+
+*    paramS.sitkFilterName.val  : SITK filter name
+*    paramS.(parName).val       : Required parameters ('parName') for SITK filter
 
 ### Examples
 
@@ -116,9 +131,7 @@ label = 'textureMap2';
 planC = createTextureMaps(scanNum,structNum,fType,paramS,label,planC);
 
 %First-order statistics
-
 fType = 'FirstOrderStatistics';
-
 [xUnifV, yUnifV, zUnifV] = getUniformScanXYZVals(planC{indexS.scan}(scanNum));
 pixelSpacingXi = abs(xUnifV(2)-xUnifV(1));
 pixelSpacingYi = abs(yUnifV(2)-yUnifV(1));
@@ -126,6 +139,5 @@ pixelSpacingZi = abs(zUnifV(2)-zUnifV(1));
 voxelVol = pixelSpacingXi*pixelSpacingYi*pixelSpacingZi;
 paramS.PatchSize.val = [2,2,2];
 paramS.VoxelVolume.val = voxelVol; 
-
 label = 'textureMap3';
 planC = createTextureMaps(scanNum,structNum,fType,paramS,label,planC);
