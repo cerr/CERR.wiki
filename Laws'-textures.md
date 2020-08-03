@@ -21,7 +21,7 @@ R5   = [ 1,  -4,   6,  -4,   1]
 
 From these 1-D convolution kernels, we can generate various 2-D and 3-D convolution kernels by convolving a vertical 1-D kernel with a horizontal 1-D kernel.
 
-CERR provides the 2-D and 3-D kernels generated using all possible combinations of these 1-D masks.
+CERR provides the 2-D and 3-D kernels generated using all possible combinations of these 1-D masks. Kernels are normalized if the normFlag input is set to 'Yes'.
 
 ***
 
