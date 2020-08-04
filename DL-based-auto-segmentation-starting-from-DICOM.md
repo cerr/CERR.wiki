@@ -43,18 +43,31 @@ Deep learning-based segmentation models along with all the dependencies are avai
 ## **Configuration**
 
 ### 1. Editing the configuration File
-Model configuration files are located under [CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations)
+Configuration files specify various settings required to run the auto-segmentation model. Template configuration files come with CERR and are located at [.../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations). The configuration file should be edited with settings specific to your dataset. 
 
 For models requiring a pre-defined ROI, the corresponding structure name should be provided by the user. This is done by modifying the `structureName` value under the `crop` field in the config file. 
 
 A detailed explanation of various supported configurations specified via the JSON file is provided [here](https://github.com/cerr/CERR/wiki/Building-Deep-Learning-Segmentation-Models#description-of-pre-processing-options).
 
 
+**Examples** 
+
+* Below is a snippet from the CT_Atria_DeepLab configuration file, which has parameters defined for the Atria segmentation 
+algorithm. It uses the "crop_to_str" with the "union" operator. Input images are cropped around the union of the two structures before applying the trained segmentation model.
+
+![](https://github.com/cerr/wiki-images/blob/master/Atria_Config_img.JPG)
+
+* Video showing location of Model Config files in CERR (view in full screen and HD)
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=DXPnYMvHUf8" target="_blank"><img src="http://img.youtube.com/vi/DXPnYMvHUf8/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
+
+
 ### 2. Creating a session directory
-Make a new directory on Linux host which will be a temporary directory used to execute the container.
+Running the segmentation container creates a temporary session directory which is deleted once execution ends. The user must provide a "writable" location to create this temporary directory. We suggest making a new directory on the server to house temporary sessions.
 
 ### 3. Creating a results directory
-Make a new directory on the Linux host where the resulting DICOM RT Struct file will be saved. 
+The output DICOM RTSTRUCT and .mat file are written to a user-input results directory. We suggest making a new "writable" directory on the server to house segmentation results.
+
 
 ## Executing the container
 
@@ -74,6 +87,11 @@ Where:
 
 * *$container_path* is the full path to the supplied container.
 
+**Example**
+
+Here's a video showing the execution of the Heart and Atria segmentation hosted in a container (View in full screen and HD):
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=U6ldYq3L0v4" target="_blank"><img src="http://img.youtube.com/vi/U6ldYq3L0v4/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
 
 
 
