@@ -52,7 +52,7 @@ where P<sub>25</sub> and P<sub>75</sub> are the  25<sup>th</sup> and 75<sup>th</
 22. <a href="https://www.codecogs.com/eqnedit.php?latex=Entropy&space;=&space;-&space;\sum_{k=1}^{N_g_l}&space;p_{gl}\times&space;log2(p_{gl})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Entropy&space;=&space;-&space;\sum_{k=1}^{N_g_l}&space;p_{gl}\times&space;log2(p_{gl})" title="Entropy = - \sum_{k=1}^{N_g_l} p_{gl}\times log2(p_{gl})" align="middle"/></a>
 for the set of grey levels X<sub>gl</sub> = {X<sub>gl,1</sub>, X<sub>gl,2</sub>, . . . , X<sub>gl,Nv</sub>} of Nv voxels in the region of interest. X is discretized into bins of uniform width specified by the `binWidth` parameter. The smallest bin includes 0 and the largest bin includes X<sub>max</sub>.
 
-## Examples function call
+## Sample function call
 
 ``` matlab
 % planC object
