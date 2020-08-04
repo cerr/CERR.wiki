@@ -27,7 +27,7 @@ featureS = getNcomms5006Feature(structNum,planC)
 ````
 
 ## Inter-software test suite
-The [radiomics test suite](https://github.com/adityaapte/CERR/wiki/Radiomics-test-suite) tests CERR's radiomics feature calculation with open-source software [ITK](https://itk.org/) and  [pyradiomics](https://github.com/Radiomics/pyradiomics). Tests are provided for scalar features as well as pre-processing filters such as Wavelet and Laplacian Of Gaussian.
+The [radiomics test suite](https://github.com/adityaapte/CERR/wiki/Radiomics-test-suite) tests CERR's radiomics feature calculation with open-source software [ITK](https://itk.org/). Sample scripts for comparison of radiomics calculations between CERR and Pyradiomics(https://github.com/Radiomics/pyradiomics) are also [available](https://github.com/cerr/CERR/wiki/Comparison-with-Pyradiomics). Tests are provided for scalar features as well as pre-processing filters such as Wavelet and Laplacian Of Gaussian.
 
 ## Citing CERR radiomics:  
 Apte AP, Iyer A, Crispin-Ortuzar M, Pandya R, V.van Dijk L, Spezi E, Thor M, Um H, Veeraraghavan H, Oh JH, Shukla-Dave A, Deasy JO (2018). Technical Note: Extension of CERR for computational radiomics: a comprehensive MATLAB platform for reproducible radiomics research, Med. Phys., 45 (8), pp. 3713–3720, August 2018. PMID: 29896896
