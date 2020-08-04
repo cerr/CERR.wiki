@@ -31,7 +31,7 @@ Eg.: 3-D wavelets filter.</em>
 ``` matlab
 planC = createTextureMaps(scanNum,structNum,ftype,paramS,label,planC);  
 ```
-`ftype` is the class of texture to be computed. Supported classes include 'HaralickCooccurance', 'Wavelets', 'Sobel', 'LoG', 'Gabor', 'FirstOrderStatistics', 'LawsConvolution', and 'CoLlage'.
+`ftype` is the class of texture to be computed. Supported classes include `HaralickCooccurance`, `Wavelets`, `Sobel`, `LoG`, `Gabor`, `FirstOrderStatistics`, `Mean`, `LawsConvolution`, `LawsEnergy`, and 'CoLlage. SITK filters can be invoked by specifying `SimpleITK` as the filter type.
 
 `paramS` is a dictionary of parameters specific to each texture class:
 
@@ -77,7 +77,7 @@ none
   *   paramS.PatchSize.val   :  Patch size [numRows, numCols, numSlices]  
 
 
-**7. Laws' convolution**  
+**7. Laws' convolution filters**  
 *    paramS.Direction.val  : 1- 2D 2- 3D 3- All
 *    paramS.KernelSize.val : 1- 3, 2- 5, 3- All 
 *    paramS.Normalize.val  : 'Yes', 'No'
@@ -93,7 +93,7 @@ none
 
 *    paramS.KernelSize.val             : Patch size (scalar)
 
-**10. LawsEnergy** 
+**10. Laws' energy** 
 
 *    paramS.Direction.val  : 1- 2D 2- 3D 3- All
 *    paramS.KernelSize.val : 1- 3, 2- 5, 3- All 
