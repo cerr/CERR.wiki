@@ -12,27 +12,23 @@ The test suite covers the following:
 | [GLCM](https://github.com/cerr/CERR/wiki/GLCM_global_features)   | [testGlobalGLCM.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testGlobalGLCM.m) |
 | [GLRLM](https://github.com/cerr/CERR/wiki/GLRLM_global_features)   | [testRunLength.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testRunLength.m)|
 
-
-### Scalar radiomics features between CERR and pyradiomics
-| Feature Class | Test  |
-|---------|-------|
-| [First order statistics](https://github.com/cerr/CERR/wiki/First-order-statistics)   | [test1stOrderStatsWithPyrad.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/test1stOrderStatsWithPyrad.m) |
-| [Shape](https://github.com/cerr/CERR/wiki/Shape-features)   | [testShapeParamsWithPyrad.m](https://github.com/cerr/CERR/commit/f5701e0ce4d21194b9e93c2a25dfc83e188dc48d)|
-| [GLCM](https://github.com/cerr/CERR/wiki/GLCM_global_features)   | [testGLCMWithPyrad.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testGLCMWithPyrad.m) |
-| [GLRLM](https://github.com/cerr/CERR/wiki/GLRLM_global_features)   | [testRLMWithPyrad.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testRLMWithPyrad.m)|
-| [GLSZM](https://github.com/cerr/CERR/wiki/GLSZM_global_features)   | [testSizeZoneWithPyrad.m](https://github.com/cerr/CERR/commit/fed61c974181b53104f75f734e7b315ff9f06fdb)|
-| [NGTDM](https://github.com/cerr/CERR/wiki/NGTDM_global_features)   | [testNGTDMWithPyrad.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testNGTDMWithPyrad.m)|
-| [NGLDM](https://github.com/cerr/CERR/wiki/NGLDM_global_features)   | [testNGLDMWithPyrad.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testNGLDMWithPyrad.m)|
-
 ### Patch-wise radiomics features between CERR and ITK
 | Feature Class | Test  |
 |---------|-------|
 | [GLCM](https://github.com/cerr/CERR/wiki/Haralick-texture-features) | [testPatchwiseGLCM.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/testPatchwiseGLCM.m) | 
 
-### Pre-processing filters between CERR and pyradiomics
-| Feature Class | Test  |
+### Scalar radiomics features between CERR and Pyradiomics
+| Features Class | Test  |
 |---------|-------|
-|[Wavelet](https://github.com/cerr/CERR/wiki/Wavelet-filter) |   |
-|[Laplacian Of Gaussian](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter) |   |
+|[First-order statistics](https://github.com/cerr/CERR/wiki/First-order-statistics), [GLCM](https://github.com/cerr/CERR/wiki/Haralick-texture-features) , [GLRLM](https://github.com/cerr/CERR/wiki/GLRLM_global_features), [NGLDM](https://github.com/cerr/CERR/wiki/NGLDM_global_features), [GLSZM](https://github.com/cerr/CERR/wiki/GLSZM_global_features)|[compareRadiomicsWithPyradOriginalImgNoInterp.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/compareRadiomicsWithPyradOriginalImgNoInterp.m)|
 
 
+### Pre-processing filters between CERR and Pyradiomics
+| Filter type | Test  |
+|---------|-------|
+|[Wavelet](https://github.com/cerr/CERR/wiki/Wavelet-filter), [LoG](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter) |[comparePyradFilters.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/comparePyradFilters.m)|
+
+### Radiomics calculations on filtered images between CERR & Pyradiomics
+| Filter type | Test  |
+|---------|-------|
+|[Wavelet](https://github.com/cerr/CERR/wiki/Wavelet-filter) | [compareRadiomicsWithPyradWaveletImgNoInterp.m](https://github.com/cerr/CERR/blob/master/Unit_Testing/tests_for_cerr/compareRadiomicsWithPyradWaveletImgNoInterp.m)  |
