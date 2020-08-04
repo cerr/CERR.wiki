@@ -1,13 +1,16 @@
-Parameters used for radiomics calculation are supplied via user-defined .json file. Users can create a copy of the [template .json file](https://github.com/cerr/CERR/blob/master/CERR_core/PlanMetrics/heterogenity_metrics/sample_radiomics_extraction_settings.json) and modify as per the dataset. Following sections describe various elements of radiomics settings in details.
+Parameters used for radiomics calculation are supplied via a user-defined JSON file. Users can create a copy of the [template JSON file](https://github.com/cerr/CERR/blob/master/CERR_core/PlanMetrics/heterogenity_metrics/sample_radiomics_extraction_settings.json) and modify the settings as needed. The following sections describe various elements of radiomics settings in detail.
 
-## Structure names:
-Names of structures to extract radiomics are specified via the ````structures```` field. Users can standardize structure names by using [this](https://github.com/cerr/CERR/wiki/CERR-Extractor:-Fusing-DVH-data-with-outcomes) tool. An example definition of ````structures```` field with two structures, ````roi1```` and ````roi2```` is as shown below:
+## Structure names
+Names of structures used in feature extraction are specified via the ````structures```` field. Users can standardize structure names by using the [CERR+](https://github.com/cerr/CERR/wiki/CERR-Extractor:-Fusing-DVH-data-with-outcomes) tool. 
+
+**Example**  
+Defining two input structures, ````roi1```` and ````roi2```` 
 ````
 "structures": ["roi1","roi2"]
 ````
 
 ## Image types:
-Radiomics can be calculated using the original scanned image or derived images. Supported image types include 'Original','HaralickCooccurance', 'LawsConvolution','Wavelets','Gabor','LoG',and 'CoLlage'. [Sample settings](https://github.com/cerr/CERR/wiki/Example1-batch-calculate-global-radiomics-features-for-the-patient-cohort) are provided for each of the supported image types.  
+Radiomic features can be calculated using the original scanned image or derived images. Supported image types include 'Original','HaralickCooccurance', 'LawsConvolution', 'LawsEnergy','Wavelets','Gabor','LoG', 'Sobel', 'FirstOrderStatistics', 'Mean', and 'CoLlage'. [SimpleITK](https://simpleitk.org/) filters can be invoked by setting the image type to 'SimpleITK'. [Sample settings](https://github.com/cerr/CERR/wiki/Example1-batch-calculate-global-radiomics-features-for-the-patient-cohort) are provided for each of the supported image types.  
 
 An example definition of ````imageType```` field with ````original```` and ````wavelet```` filtered images is as shown below:
 ````
@@ -45,13 +48,13 @@ Settings for various types of radiomics features are specified within the ````se
 ````
 "settings": {	
 
-    "padding": { # Leave empty if no padding is required
+    "padding": { # If left empty, the ROI is padded through expansion by [5,5,5] voxels
                 "method": "expand",   # Padding method. Supported options include "expand","padzeros", 
                                       # "circular","replicate","symmetric", and "none".
                 "size": [5,5,5]       # Amount of padding [no. rows, no. cols, no. slices] 
               }, 	  
  
-    "resample": { # Leave empty if no resampling is required
+    "resample": { # Leave empty if no resampling is applied
 		 "resolutionXCm": 0.1, # resampling resolution in L-R
 		 "resolutionYCm": 0.1, # resampling resolution in A-P
 		 "resolutionZCm": 0.1, # resampling resolution in S-I
