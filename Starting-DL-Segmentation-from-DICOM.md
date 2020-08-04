@@ -16,15 +16,18 @@ To run any of these algorithms, follow the steps below:
 
 ## **Installation**
 
+You will need a Linux system to run the models. Download [Singularity](https://www.sylabs.io/guides/3.0/user-guide/quick_start.html) 3.0 or above on the Linux system. If you are using Windows operating system, [here](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) are instructions to set-up Singularity over Vagrant.
 
 In this example, the container is executed on a Linux host machine.
 
-
-* Install Singularity 3.0 or higher on your Linux machine
+### 1. Singularity
+Install Singularity 3.0 or higher on your Linux machine
 [https://www.sylabs.io/guides/3.0/user-guide/quick_start.html](https://www.sylabs.io/guides/3.0/user-guide/quick_start.html)
 
+### 2. CUDA 
+The models can be executed on CPU as well as GPU.  If using a GPU, it requires an NVIDIA GPU and the associated CUDA-capable driver. 
 
-* Install CERR
+### 3. CERR
 Follow the steps described here to download CERR:
 [https://github.com/cerr/CERR/wiki](https://github.com/cerr/CERR/wiki)
 
@@ -33,23 +36,27 @@ Add CERR to your MATLAB path either through the GUI by invoking Matlab or using 
 addpath(genpath('/your/path/to/CERR/'));
 ```
 
+### 4. Download the segmentation container
+Deep learning-based segmentation models along with all the dependencies are available in ready-to-use containers hosted at MSKCC. Please request the download link. 
+
+
 ## **Configuration**
 
-### Edit the Model Configuration File
-Model configuration files are located at [https//github.com/cerr/CERR/treemaster/CERR_core/Contouring/models/ModelConfigurationFiles](https//github.com/cerr/CERR/treemaster/CERR_core/Contouring/models/ModelConfigurationFiles)
+### 1. Editing the configuration File
+Model configuration files are located under [CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations)
 
-For models requiring an existing ROI, the corresponding structure name should be provided by the user. This is done by modifying the `structureName` value under the `crop` field in the config file. 
+For models requiring a pre-defined ROI, the corresponding structure name should be provided by the user. This is done by modifying the `structureName` value under the `crop` field in the config file. 
 
 A detailed explanation of various supported configurations specified via the JSON file is provided [here](https://github.com/cerr/CERR/wiki/Building-Deep-Learning-Segmentation-Models#description-of-pre-processing-options).
 
 
-### **Create a Session Directory**
+### 2. Creating a session directory
 Make a new directory on Linux host which will be a temporary directory used to execute the container.
 
-### **Create a Results Directory**
+### 3. Creating a results directory
 Make a new directory on the Linux host where the resulting DICOM RT Struct file will be saved. 
 
-## **Executing the container**
+## Executing the container
 
 The following command is used to run the container: 
 
