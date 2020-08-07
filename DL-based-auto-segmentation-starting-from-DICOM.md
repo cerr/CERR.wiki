@@ -1,3 +1,4 @@
+## Available models
 The following segmentation algorithms are currently supported in CERR:
 
 1. CT_Atria_DeepLab
@@ -8,11 +9,9 @@ The following segmentation algorithms are currently supported in CERR:
 6. MR_Prostate_DeepLab
 7. MR_Lung_TumorAware
 8. CT_Lung_incrMRRN
-9. CT_ChewingStructures_DeepLabV3
-10.CT_Larynx_DeepLabV3
-11.CT_PharyngealConstrictor_DeepLabV3
-
-To run any of these algorithms, follow the steps below:
+9. CT_ChewingStructures_DeepLabV3  
+10. CT_Larynx_DeepLabV3  
+11. CT_PharyngealConstrictor_DeepLabV3  
 
 ## **Installation**
 
@@ -20,30 +19,29 @@ You will need a Linux system to run the models. Download [Singularity](https://w
 
 In this example, the container is executed on a Linux host machine.
 
-### 1. Singularity
-Install Singularity 3.0 or higher on your Linux machine
-[https://www.sylabs.io/guides/3.0/user-guide/quick_start.html](https://www.sylabs.io/guides/3.0/user-guide/quick_start.html)
+**1. Singularity**  
+Install Singularity 3.0 or higher on your Linux machine. Instructions [here](https://www.sylabs.io/guides/3.0/user-guide/quick_start.html).
 
-### 2. CUDA 
+**2. CUDA**  
 The models can be executed on CPU as well as GPU.  If using a GPU, it requires an NVIDIA GPU and the associated CUDA-capable driver. 
 
-### 3. CERR
-Follow the steps described here to download CERR:
-[https://github.com/cerr/CERR/wiki](https://github.com/cerr/CERR/wiki)
+**3. CERR**  
+Follow the instructions described [here](https://github.com/cerr/CERR/wiki/Source-code-version-of-CERR) to download CERR.
+
 
 Add CERR to your MATLAB path either through the GUI by invoking Matlab or using the command 
 ``` matlab
 addpath(genpath('/your/path/to/CERR/'));
 ```
 
-### 4. Download the segmentation container
+**4. Download the segmentation container**
 Deep learning-based segmentation models along with all the dependencies are available in ready-to-use containers hosted at MSKCC. Please request the download link. 
 
 
-## **Configuration**
+## Configuration
 
-### 1. Editing the configuration File
-Configuration files specify various settings required to run the auto-segmentation model. Template configuration files come with CERR and are located at [.../.../CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations). The configuration file should be edited with settings specific to your dataset. 
+**1. Editing the configuration File**  
+Configuration files specify various settings required to run the auto-segmentation model. Template configuration files come with CERR and are located at [CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations). The configuration file should be edited with settings specific to your dataset. 
 
 For models requiring a pre-defined ROI, the corresponding structure name should be provided by the user. This is done by modifying the `structureName` value under the `crop` field in the config file. 
 
@@ -62,10 +60,10 @@ algorithm. It uses the "crop_to_str" with the "union" operator. Input images are
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=DXPnYMvHUf8" target="_blank"><img src="http://img.youtube.com/vi/DXPnYMvHUf8/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
 
 
-### 2. Creating a session directory
+**2. Creating a session directory** 
 Running the segmentation container creates a temporary session directory which is deleted once execution ends. The user must provide a "writable" location to create this temporary directory. We suggest making a new directory on the server to house temporary sessions.
 
-### 3. Creating a results directory
+**3. Creating a results directory**
 The output DICOM RTSTRUCT and .mat file are written to a user-input results directory. We suggest making a new "writable" directory on the server to house segmentation results.
 
 
@@ -85,7 +83,7 @@ Where:
 
 * **$algorithm** is the name of the segmentation algorithm to execute (see list of valid algotirhm names above). To run multiple algorithms in sequence, separate the names using the "^" sign. Ex. "CT_Heart_DeepLab^CT_Atria_DeepLab"
 
-* *$container_path* is the full path to the supplied container.
+* **$container_path** is the full path to the supplied container.
 
 **Example**
 
