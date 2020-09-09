@@ -31,7 +31,7 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
    * Submandibulars (Left and Right)
    * Mandible
    * Brain Stem
-5. CT_SwallowingAndChewing_DeepLabV3
+5. [CT_SwallowingAndChewing_DeepLabV3](https://github.com/cerr/CT_SwallowingAndChewing_DeepLabV3)
    * Masseters(Left and Right)
    * Medial pterygoids (Left and Right)
    * Larynx
