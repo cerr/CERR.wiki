@@ -1,19 +1,19 @@
 ## Importing .nii volumes
 
 ```matlab  
-    % Read .mha file
+    % Read .nii file
     fileName = 'Path\to\niiFile\FileName.nii';    
-    [vol,info] = nifti_read_volume(fileName);
+    [data3M,infoS] = nifti_read_volume(fileName);
 
    % Import .nii scan to planC
    CTOffset = 0;  
    scanName = 'niiScan';
    oldPlanC = []; 
-   scanFlag = 0;
-   planC = mha2cerr(Ainfo,A,CTOffset,scanName,oldPlanC,scanFlag);
+   saveFlag = 0;
+   planC = mha2cerr(infoS,data3M,CTOffset,scanName,oldPlanC,saveFlag);
 
    % Save planC to file
-   dirName = 'Path\to\store\cerr\file';
+   dirName = 'Path\to\write\cerr\file';
    cerrFileName = 'cerrFile.mat';
    optS = [];
    saveflag = 'passed';
