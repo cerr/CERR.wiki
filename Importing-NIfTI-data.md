@@ -1,24 +1,11 @@
 ## Importing .nii volumes
 
 ```matlab  
-    % Read .nii file
-    fileName = 'Path\to\niiFile\FileName.nii';    
-    [data3M,infoS] = nifti_read_volume(fileName);
-
-   % Import .nii scan to planC
-   CTOffset = 0;  
+   fileName = 'Path\to\niiFile\FileName.nii';    
    scanName = 'niiScan';
-   oldPlanC = []; 
-   saveFlag = 0;
-   planC = mha2cerr(infoS,data3M,CTOffset,scanName,oldPlanC,saveFlag);
-
-   % Save planC to file
-   dirName = 'Path\to\write\cerr\file';
-   cerrFileName = 'cerrFile.mat';
-   optS = [];
-   saveflag = 'passed';
-   fName = fullfile(dirName,cerrFileName);
-   planC = save_planC(planC,optS,saveflag,fName);
+   old_planC = [];
+   save_flag = 1;
+   planC = nii2cerr(filename,scanName,old_planC,save_flag)
 ```
 
 ## Importing .nii masks
