@@ -39,8 +39,8 @@
     ```json
     "imageType": {
                "LawsConvolution": {
-				       "Direction": 1,
-                                   "KernelSize" : 3
+				       "Direction": "2d",
+                                   "Type" : 3
 			          }
                  }  
      ```
