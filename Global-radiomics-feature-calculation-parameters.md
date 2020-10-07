@@ -59,7 +59,7 @@ Settings for various types of radiomics features are specified within the ````se
 		 "resolutionYCm": 0.1, # resampling resolution in A-P
 		 "resolutionZCm": 0.1, # resampling resolution in S-I
 		 "interpMethod": "sinc" # Interpolation method. Supported options 
-                                        # include "linear", "cubic", "neareast", and "sinc".
+                                        # include "linear", "cubic", "neareast", "spline", "makima" and "sinc".
                                         # NOTE: Masks are resampled using the "linear" method 
                                         # and binarized using threshold=0.5.
 	         },
