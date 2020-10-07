@@ -79,7 +79,7 @@ none
 
 **7. Laws' convolution filters**  
 *    paramS.Direction.val  : 1- 2D 2- 3D 3- All
-*    paramS.KernelSize.val : 1- 3, 2- 5, 3- All 
+*    paramS.Type.val : 1- 3, 2- 5, 3- All 
 *    paramS.Normalize.val  : 'Yes', 'No'
   
 **8. CoLlage**  
