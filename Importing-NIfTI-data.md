@@ -5,7 +5,7 @@
    scanName = 'niiScan';
    old_planC = [];
    save_flag = 1;
-   planC = nii2cerr(filename,scanName,old_planC,save_flag)
+   planC = nii2cerr(fileName,scanName,old_planC,save_flag)
 ```
 
 ## Importing .nii masks
