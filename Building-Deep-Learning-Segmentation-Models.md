@@ -29,26 +29,31 @@ Sample JSON configuration files with [basic](https://github.com/cerr/CERR/tree/m
                       user-specified proportions. A vector of values of the form [%train %val] is expected. Default: [0 0] 
                       (testing is assumed).
 4. **scan**          : Lists identifiers and associated pre-processing parameters for each series.
-                       Identifiers are used to determine the series to be exported. For supported options, see [getScanNumFromIdentifiers.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getScanNumFromIdentifiers.m). The available pre-processing options are listed in section C below.
-
-5. **view**  : List of image orientations. Supported options: "axial" (default), "sagittal", and "coronal".
                        
+   Required sub-feilds: 
+   * **identifier**  :  Identifiers are used to determine the series to be exported. For supported options, see 
+   [getScanNumFromIdentifiers.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getScanNumFromIdentifiers.m). 
+   * **view**  : List of image orientations. Supported options: "axial" (default), "sagittal", and "coronal".
+
 
 ### C. Optional fields
+
+Options 1-4 are valid members of the "scan" object: 
+
 1. **resample**      : Dictionary of resampling parameters  
     * **resolutionXCm, resolutionYcm, resolutionZCm**: Voxel dimensions in cm  
     * **method**  : Supported methods include 'sinc', linear, cubic, spline, makima, 'nearest', and 'none' (default). 
 
-2. **resize** : Dictionary with fields 'method' and 'size'.
-    * **methods**: Supported methods include 'pad2d', 'pad3d', 'bilinear', 'bicubic', 'sinc' and 'none' (default).
-    * **size** : [numRows, numCols]
-
-3. **crop** : Dictionary of parameters for cropping  
+2. **crop** : Dictionary of parameters for cropping  
     * **method**: Supported methods include 'crop_fixed_amt','crop_to_bounding_box', 'crop_to_str', 'crop_around_center', 'crop_pt_outline', 'crop_sup_inf', and 'none' (default). This field may contain a list of supported methods, which are applied sequentially.  
 Additionally, cropping on slice-wise basis is supported for some cases, viz., 'crop_to_bounding_box_2d', 'crop_to_str_2d', 'crop_pt_outline_2d'.                            
     * **params**: Pass additional parameters required for specified cropping method.  
     * **operator**: Supported operators for chaining sequential cropping schemes are 'union' and 'intersection'.  
 For further information, see [getMaskForModelConfig.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getMaskForModelConfig.m).
+
+3. **resize** : Dictionary with fields 'method' and 'size'.
+    * **methods**: Supported methods include 'pad2d', 'pad3d', 'bilinear', 'bicubic', 'sinc' and 'none' (default).
+    * **size** : [numRows, numCols]
 
 4. **channels** : Dictionary of parameters for populating image channels. 
     For each channel, the following fields may be specified:
@@ -57,6 +62,10 @@ For further information, see [getMaskForModelConfig.m](https://github.com/cerr/C
     * **"intensityOutsideMask**: Replace intensities outside cropped region with specified value.
      E.g.: "intensityOutsideMask" : {"val": 0},
 
+5. **exportedFilePrefix** : Prefix for output file name. Default: "inputFileName".
+
+6. **passedScanDim** : May be '2D' (one H5 file is written per scan slice) or '3D' (one H5 file for the entire volume).  
+   Note: If multiple channels are specified, the passedScanDim *must* be '2D'.
 
 ## Description of pre-processing options
 
@@ -115,7 +124,7 @@ Original H&N CT image             |  Crop to bounding box around patient outline
 
 * Note: To resize by padding, the input image dimensions (following cropping, if selected) are required to be smaller than the target dimensions. 
 
- ### D. Transforming the image orientation
+ ### D. Transforming image orientation
  Images may be exported in axial, sagittal and coronal orientations as specified through the "view" field.
  Note: Input scans are assumed to be in axial orientation.
 
