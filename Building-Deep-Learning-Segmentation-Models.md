@@ -19,7 +19,7 @@ various pre-processing options (including cropping, resizing, and populating ima
 ### A. Sample configuration file
 <img src ="https://github.com/cerr/wiki-images/blob/master/sample_train_params_DL.png" height="550">
 
-Sample JSON configuration files with [basic](https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params.json) and [advanced]() settings are provded with CERR.
+Sample JSON configuration files with [basic](https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params.json) and [advanced](https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params_advanced.json) settings are provided with CERR.
 
 ### B. Required fields (for training)
 
