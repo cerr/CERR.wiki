@@ -13,59 +13,63 @@ prepareSegDataset(paramFilename,inputDir,outputDir);
 ```
 ## User configurations
 
-JSON-format configuration files are used to specify the input data format, data locations, labels to be exported, and
+JSON-format configuration files are used to specify input data format, label maps to be exported, and
 various pre-processing options (including cropping, resizing, and populating image channels). HDF5 files may be exported in 2-D slice-wise fashion or as a 3-D volume as required by the user. 
 
 ### A. Sample configuration file
 <img src ="https://github.com/cerr/wiki-images/blob/master/sample_train_params_DL.png" height="550">
 
-Sample JSON configuration files with [basic](https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params.json) and [advanced](https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params_advanced.json) settings are provided with CERR.
+Sample JSON configuration files with [basic](https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params.json) and [advanced](https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params_advanced.json) settings are distributed with CERR.
 
 ### B. Required fields (for training)
 
-1. **inputFileType** : May be 'DICOM' or 'CERR'. 
-2. **structList**    : List of structure names for training. This field is not required when specifying configurations for inference.
+1. **inputFileType** : May be "DICOM" or "CERR". 
+2. **structList**    : List of structures of interest for training. 
 3. **dataSplit**     : This field is used to randomly split data into training, validation, and testing sets following 
                       user-specified proportions. A vector of values of the form [%train %val] is expected. Default: [0 0] 
                       (testing is assumed).
-4. **scan**          : Lists identifiers and associated pre-processing parameters for each series.
+4. **scan**          : This field contains nested JSON objects, specifying scan identifiers and pre-processing parameters. 
+                       A list of such objects should be configured corresponding to each input scan volume. 
                        
-   Required sub-feilds: 
-   * **identifier**  :  Identifiers are used to determine the series to be exported. For supported options, see 
-   [getScanNumFromIdentifiers.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getScanNumFromIdentifiers.m). 
-   * **view**  : List of image orientations. Supported options: "axial" (default), "sagittal", and "coronal".
+   Required sub-fields: 
+   * **identifier**  :  Identifiers are used to determine the series to be exported. Supported identifiers include "imageType" ("CT 
+                        SCAN" or "MR"), "seriesDescription", "scanType", and "scanNum". For further details, see 
+                        [getScanNumFromIdentifiers.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getScanNumFromIdentifiers.m). 
+   * **view**  : List of output image orientations. Supported options: "axial" (default), "sagittal", and "coronal".
 
+  *Note* :  Exported CT images are converted to HU (offset subtracted by default). 
 
 ### C. Optional fields
 
-Options 1-4 are valid members of the "scan" object: 
+Options 1-4 are valid nested members of the "scan" object: 
 
 1. **resample**      : Dictionary of resampling parameters  
-    * **resolutionXCm, resolutionYcm, resolutionZCm**: Voxel dimensions in cm  
-    * **method**  : Supported methods include 'sinc', linear, cubic, spline, makima, 'nearest', and 'none' (default). 
+    * **resolutionXCm, resolutionYcm, resolutionZCm**: Voxel dimensions in cm.  
+    * **method**  : Supported methods include "sinc", "linear", "cubic", "spline", "makima", "nearest", and "none". (default). 
 
-2. **crop** : Dictionary of parameters for cropping  
-    * **method**: Supported methods include 'crop_fixed_amt','crop_to_bounding_box', 'crop_to_str', 'crop_around_center', 'crop_pt_outline', 'crop_sup_inf', and 'none' (default). This field may contain a list of supported methods, which are applied sequentially.  
-Additionally, cropping on slice-wise basis is supported for some cases, viz., 'crop_to_bounding_box_2d', 'crop_to_str_2d', 'crop_pt_outline_2d'.                            
-    * **params**: Pass additional parameters required for specified cropping method.  
-    * **operator**: Supported operators for chaining sequential cropping schemes are 'union' and 'intersection'.  
-For further information, see [getMaskForModelConfig.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getMaskForModelConfig.m).
+2. **crop** : Dictionary of parameters for cropping. Valid fields include:
+    * **method**: Supported methods include "crop_fixed_amt","crop_to_bounding_box", "crop_to_str", "crop_around_center", "crop_pt_outline", "crop_sup_inf", and "none" (default). This field may contain a list of supported methods, which are applied sequentially.  Additionally, cropping on slice-wise basis is supported in some cases, viz., "crop_to_bounding_box_2d", "crop_to_str_2d", "crop_pt_outline_2d".                            
+    * **params**: Dictionary of parameters required for selected cropping method.  
+    * **operator**: Supported values for chaining cropping methods are ""(none),"union" and "intersection".  
 
-3. **resize** : Dictionary with fields 'method' and 'size'.
-    * **methods**: Supported methods include 'pad2d', 'pad3d', 'bilinear', 'bicubic', 'sinc' and 'none' (default).
+  For additional details on supported cropping methods, see [getMaskForModelConfig.m] 
+  (https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getMaskForModelConfig.m).
+
+3. **resize** : Dictionary of parameters for resizing. Valid fields include:
+    * **methods**: Supported methods include "pad2d", "pad3d", "bilinear", "bicubic", "sinc" and "none" (default).
     * **size** : [numRows, numCols]
 
 4. **channels** : Dictionary of parameters for populating image channels. 
     For each channel, the following fields may be specified:
     * **imageType**: Valid options include "original" (default) or any of the [supported](https://github.com/cerr/CERR/wiki/Texture-calculation) image filters along with required parameters.
-    * **slice** : Supported options include 'current', 'current-n' for n slices above the current slice, and'current+n', which is 'n' slices the current slice.
-    * **"intensityOutsideMask**: Replace intensities outside cropped region with specified value.
+    * **slice** : Supported options include "current", "current-n" for the 'n'th slice above the current slice, and "current+n", for the 'n'th slice below the current slice.
+    * **"intensityOutsideMask**: Replace intensities outside the structure used for cropping with specified value.
      E.g.: "intensityOutsideMask" : {"val": 0},
 
 5. **exportedFilePrefix** : Prefix for output file name. Default: "inputFileName".
 
-6. **passedScanDim** : May be '2D' (one H5 file is written per scan slice) or '3D' (one H5 file for the entire volume).  
-   Note: If multiple channels are specified, the passedScanDim *must* be '2D'.
+6. **passedScanDim** : May be '2D' (one H5 file is written per scan slice) or '3D' (one H5 file for the entire scan volume).  
+     Note: If multiple channels are specified, the passedScanDim *must* be '2D'.
 
 ## Description of pre-processing options
 
@@ -112,21 +116,25 @@ Original H&N CT image             |  Crop to bounding box around patient outline
 
 * **crop_sup_inf**        : Restrict superior & inferior extents based on user-input structure mask.
  
-   Multiple cropping operations can be applied sequentially using the union and intersection operators as in the sample configuration provided.
+   Multiple cropping operations can be chained by providing a list of cropping operations(to be applied sequentially) and 
+   associated operators (union, intersection).
 
  ### C. Resizing
  CERR supports resizing images through any of the following methods:
 
- none -  No resizing (default).  
- pad2d - Pad with zeros around the bounding box computed on each slice. Used with 2D (slice-wise) crop options.
- pad3d - Pad with zeros around the bounding box computed across slices.  
+ * **none** : No resizing (default).  
+ * **pad2d** : Pad with zeros around the bounding box computed on each slice. Used with 2D (slice-wise) crop options.
+ * **pad3d** : Pad with zeros around the bounding box computed across slices.  
  Interpolation methods -  'bilinear', 'bicubic' ,'sinc'.  
 
-* Note: To resize by padding, the input image dimensions (following cropping, if selected) are required to be smaller than the target dimensions. 
+* *Note*: To resize by padding, the input image dimensions (following cropping, if selected) are required to be smaller than the target dimensions. 
 
  ### D. Transforming image orientation
  Images may be exported in axial, sagittal and coronal orientations as specified through the "view" field.
- Note: Input scans are assumed to be in axial orientation.
+ *Note*: Input scans are assumed to be in axial orientation.
 
  ### E. Populating image channels
- Image channels are specified using the "imageType" and "slice" subfields. The image type field can be used to populate one or more channels with filtered images. Channels may populated with the current, previous (current-n) or following (current+n) images as defined in the "slice" field.
+ Image channels are specified as a list, with each member the "imageType" and "slice" subfields. The image type field can be used to populate 
+ channels with the original or [filtered](https://github.com/cerr/CERR/wiki/Texture-calculation) images. Each channel may populated with the 
+ current, previous (current-n) or following (current+n) images as defined 
+ in the "slice" field.
