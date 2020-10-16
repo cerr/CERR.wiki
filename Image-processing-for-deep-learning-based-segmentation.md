@@ -6,43 +6,43 @@ The available pre-processing options for building and deploying deep learning-ba
  ### B. Cropping
  The following cropping methods are supported: "crop_fixed_amt","crop_to_bounding_box", "crop_to_bounding_box_2d", "crop_to_str", "crop_to_str_2d", "crop_around_center", "crop_pt_outline", "crop_pt_outline_2d", "crop_sup_inf", and "none" (default).
 
- ### `Examples`
+ * ### Examples
 
- * **crop_fixed_amt** : Crop to user-input extents (row_start, row_end, column_start, column_end, slice_start,  slice_end). 	
+   * **crop_fixed_amt** : Crop to user-input extents (row_start, row_end, column_start, column_end, slice_start,  slice_end). 	
 
 Original image             |  Crop by fixed amount [100,400, 50,450]
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_fixed_amt.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_fixed_amt.png)
 
- * **crop_to_bounding_box** :  Crop to bounding box enclosing one the structures to be segmented. Bounding box extents are computed from 3D mask (uniform across slices).
- * **crop_to_bounding_box_2d** :  Crop to bounding box enclosing one the structures to be segmented. Bounding box extents are computed on each slice.
+   * **crop_to_bounding_box** :  Crop to bounding box enclosing one the structures to be segmented. Bounding box extents are computed from 3D mask (uniform across slices).
+   * **crop_to_bounding_box_2d** :  Crop to bounding box enclosing one the structures to be segmented. Bounding box extents are computed on each slice.
 
 Original image             |  Crop to bounding box around parotid gland
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_to_bounding_box.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_to_str.png)
 
 
- * **crop_to_str**          :  Crop to bounding box enclosing any available structure. Bounding box extents are computed from 3D mask (uniform across slices).
- * **crop_to_str_2d**          :  Crop to bounding box enclosing any available structure. Bounding box extents are computed on each slice.
+   * **crop_to_str**          :  Crop to bounding box enclosing any available structure. Bounding box extents are computed from 3D mask (uniform across slices).
+   * **crop_to_str_2d**          :  Crop to bounding box enclosing any available structure. Bounding box extents are computed on each slice.
 
 Original image             |  Crop to bounding box around lungs
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_fixed_amt.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_pt_bounding_box.png)
 
- * **crop_around_center**   :  Crop by user-input margin from the center of the image. 
+   * **crop_around_center**   :  Crop by user-input margin from the center of the image. 
 
 Original H&N CT image             |  Crop around center
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_fixed_amt.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_around_center.png)
 
- * **crop_pt_outline**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed from 3D mask (uniform across slices).
-* **crop_pt_outline_2d**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed on each slice.
+   * **crop_pt_outline**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed from 3D mask (uniform across slices).
+  * **crop_pt_outline_2d**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed on each slice.
 
 Original H&N CT image             |  Crop to bounding box around patient outline
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_shoulders.png)  |  ![](https://github.com/aditiiyer/wiki-images/blob/master/crop_pt_outline.png)
 
-* **crop_sup_inf**        : Restrict superior & inferior extents based on user-input structure mask.
+  * **crop_sup_inf**        : Restrict superior & inferior extents based on user-input structure mask.
  
    Multiple cropping operations can be chained by providing a list of cropping operations(to be applied sequentially) and 
    associated operators (union, intersection).
@@ -67,7 +67,7 @@ Original H&N CT image             |  Crop to bounding box around patient outline
  filters. The slice field can be used to generate multi-channel images by repeating a slice across all channels, or by populating 
  the channels with some combination of previous, current and subsequent slices (e.g. to generate 2.5D images).
  
- ### `Examples`
+ * ### Examples
   * Configuration for single channel output  
      * With original image (default)  
        ` "channels": {"imageType":"original", "slice":"current"} `  
@@ -89,5 +89,8 @@ Original H&N CT image             |  Crop to bounding box around patient outline
 ## Configuring pre-processing parameters
 
 Pre-processing parameters are defined through JSON-format configuration files. 
-* [Examples for building segmentation models](https://github.com/cerr/CERR/wiki/Building-Deep-Learning-Segmentation-Models).
-* [Examples for deploying segmentation models]().
+* [Settings](https://github.com/cerr/CERR/wiki/Building-Deep-Learning-Segmentation-Models)
+* Examples 
+  * [basic settings](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/sample_train_params.json) for building segmentation models 
+  * [advanced settings](https://github.com/cerr/CERR/blob/testing/CERR_core/DLSegmentationTraining/sample_train_params_advanced.json) for building segmentation models 
+  * [sample settings](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations)  for deploying segmentation models.
