@@ -1,9 +1,12 @@
 The available pre-processing options for building and deploying deep learning-based segmentation models are described below. 
 
  ### A. Resampling  
- CERR supports resampling to smoothly interpolate images to the voxel resolution (in cm) specified by the user through any of the following methods: sinc, linear, cubic, spline, makima, nearest.
+ CERR's image pre-processing pipeline supports resampling to smoothly interpolate images to the voxel resolution (in cm) specified by the user through any of the following methods: sinc, linear, cubic, spline, makima, nearest.
 
  ### B. Cropping
+ The following cropping methods are supported: "crop_fixed_amt","crop_to_bounding_box", "crop_to_bounding_box_2d", "crop_to_str", "crop_to_str_2d", "crop_around_center", "crop_pt_outline", "crop_pt_outline_2d", "crop_sup_inf", and "none" (default).
+
+ ### `Examples`
 
  * **crop_fixed_amt** : Crop to user-input extents (row_start, row_end, column_start, column_end, slice_start,  slice_end). 	
 
@@ -51,20 +54,40 @@ Original H&N CT image             |  Crop to bounding box around patient outline
  * **pad2d** : Pad with zeros around the bounding box computed on each slice. Used with 2D (slice-wise) crop options.
  * **pad3d** : Pad with zeros around the bounding box computed across slices.  
  Interpolation methods -  'bilinear', 'bicubic' ,'sinc'.  
-
-* *Note*: To resize by padding, the input image dimensions (following cropping, if selected) are required to be smaller than the target dimensions. 
+ *Note*: To resize by padding, the input image dimensions (following cropping, if selected) are required to be smaller than the target dimensions. 
 
  ### D. Transforming image orientation
- Images may be exported in axial, sagittal and coronal orientations as specified through the "view" field.
- *Note*: Input scans are assumed to be in axial orientation.
+ Images may be exported in axial, sagittal and coronal orientations as specified through the "view" field.  
+ *Note*: Input scans are assumed to have axial orientation.
 
  ### E. Populating image channels
- Image channels are specified as a list, with each member the "imageType" and "slice" subfields. The image type field can be used to populate 
- channels with the original or [filtered](https://github.com/cerr/CERR/wiki/Texture-calculation) images. Each channel may populated with the 
- current, previous (current-n) or following (current+n) images as defined 
- in the "slice" field.
+ The pre-processing pipeline can be used to generate single or multi-channel images. Channels are specified as a list, where each 
+ element contains "imageType" and "slice" information. The imageType field can be used to populate a given channel with texture maps 
+ generated from the original scan by applying any of the [supported](https://github.com/cerr/CERR/wiki/Texture-calculation) image 
+ filters. The slice field can be used to generate multi-channel images by repeating a slice across all channels, or by populating 
+ the channels with some combination of previous, current and subsequent slices (e.g. to generate 2.5D images).
+ 
+ ### `Examples`
+  * Configuration for single channel output  
+     * With original image (default)  
+       ` "channels": {"imageType":"original", "slice":"current"} `  
+     * With image texture  
+      ` "channels": {"imageType":{"Wavelets":{"Wavelets":"Coif", "Index":"1", "Direction": "HLH"}},
+                     "slice":"current"} `  
+
+  * Configuration for multi-channel output  
+    * 2.5D  
+      ` "channels": [{"imageType":"original", "slice":"current-1"},`  
+                    `{"imageType":"original", "slice":"current"},`     
+                    `{"imageType":"original", "slice":"current+1"}]`   
+    * Combination of original and derived images (same slice)  
+      ` "channels": [{"imageType":"original", "slice":"current"},`      
+                    `{"imageType":{"Wavelets":{"Wavelets":"Coif", "Index":"1", "Direction": "HLH"}},`    
+                    `"slice":"current"}]`    
+    
 
 ## Configuring pre-processing parameters
 
 Pre-processing parameters are defined through JSON-format configuration files. 
-* [Examples](https://github.com/cerr/CERR/wiki/Building-Deep-Learning-Segmentation-Models).
+* [Examples for building segmentation models](https://github.com/cerr/CERR/wiki/Building-Deep-Learning-Segmentation-Models).
+* [Examples for deploying segmentation models]().
