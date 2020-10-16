@@ -71,5 +71,5 @@ Options 1-4 are valid nested members of the "scan" object:
 6. **passedScanDim** : May be '2D' (one H5 file is written per scan slice) or '3D' (one H5 file for the entire scan volume).  
      *Note*: If multiple channels are specified, the passedScanDim must be '2D'.
 
-## [Description of pre-processing options]
+## Description of pre-processing options
 Additional details of the supported pre-processing methods are listed [here](https://github.com/cerr/CERR/wiki/Image-pre-processing-for-deep-learning-based-segmentation).
