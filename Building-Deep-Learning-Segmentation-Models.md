@@ -52,8 +52,7 @@ Options 1-4 are valid nested members of the "scan" object:
     * **params**: Dictionary of parameters required for selected cropping method.  
     * **operator**: Supported values for chaining cropping methods are ""(none),"union" and "intersection".  
 
-  For additional details on supported cropping methods, see [getMaskForModelConfig.m] 
-  (https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getMaskForModelConfig.m).
+  For additional details on supported cropping methods, see [getMaskForModelConfig.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getMaskForModelConfig.m).
 
 3. **resize** : Dictionary of parameters for resizing. Valid fields include:
     * **methods**: Supported methods include "pad2d", "pad3d", "bilinear", "bicubic", "sinc" and "none" (default).
@@ -72,4 +71,4 @@ Options 1-4 are valid nested members of the "scan" object:
      *Note*: If multiple channels are specified, the passedScanDim must be '2D'.
 
 ## Description of pre-processing options
-Additional details of the supported pre-processing methods are listed [here](https://github.com/cerr/CERR/wiki/Image-pre-processing-for-deep-learning-based-segmentation).
+The supported pre-processing methods are described in further detail [here](https://github.com/cerr/CERR/wiki/Image-pre-processing-for-deep-learning-based-segmentation).
