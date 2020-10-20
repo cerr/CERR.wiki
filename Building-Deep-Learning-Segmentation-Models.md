@@ -87,4 +87,4 @@ Options 1-5 are valid nested members of the "scan" object:
     * **getSegInROI** : Returns intersection of structure with input ROI (roiName). Parameters: roiName.  
       
 ## Description of pre-processing options
-Supported pre-processing methods are described in further detail [here](https://github.com/cerr/CERR/wiki/Image-processing-for-deep-learning-based-segmentation).
+Supported pre-processing methods are described in further detail [here](https://github.com/cerr/CERR/wiki/Image-preprocessing-for-deep-learning-based-segmentation)
