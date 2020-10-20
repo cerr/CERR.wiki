@@ -13,7 +13,7 @@ prepareSegDataset(paramFilename,inputDir,outputDir);
 ```
 ## User configurations
 
-JSON-format configuration files are used to specify input data format, label maps to be exported, and
+JSON-format configuration files are used to specify the input data format, label maps to be exported, and
 various pre-processing options (including cropping, resizing, and populating image channels). HDF5 files may be exported in 2-D slice-wise fashion or as a 3-D volume as required by the user. 
 
 ### A. Sample configuration file
@@ -21,13 +21,14 @@ various pre-processing options (including cropping, resizing, and populating ima
 
 * **For training** : Sample JSON configuration files with [basic](https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmentationTraining/sample_train_params.json) and [advanced](https://github.com/cerr/CERR/tree/testing/CERR_core/DLSegmentationTraining/sample_train_params_advanced.json) settings are distributed with CERR.
 
-* **For testing** : See configuration files for deploying [pre-trained models](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations).
+* **For testing** : See [configuration files](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations)
+ for deploying [pre-trained models](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models).
 
 ### B. Required fields
 
 1. **inputFileType** : May be "DICOM" or "CERR". 
-2. **scan**          : This field contains nested JSON objects, specifying scan identifiers and pre-processing parameters. 
-                       A list of such objects should be configured corresponding to each input scan volume. 
+2. **scan**          : This field contains nested JSON objects to specify scan identifiers and pre-processing parameters. 
+                       Settings for multiple scans can be specified as nested lists.
                        
    Required sub-fields: 
    * **identifier**  :  Identifiers are used to determine the series to be exported. Supported identifiers include "imageType" ("CT 
@@ -37,14 +38,12 @@ various pre-processing options (including cropping, resizing, and populating ima
 
  * **<ins>For training only</ins>**
 
-1. **structList**    : List of structures of interest for training. 
-2. **dataSplit**     : This field is used to randomly split data into training, validation, and testing sets following 
-                      user-specified proportions. A vector of values of the form [%train %val] is expected. Default: [0 0] 
-                      (testing is assumed).
+1. **structList**    : List of structures of interest. Corresponding masks are exported for training. 
+2. **dataSplit**     : This field is used to randomly split data into training, validation, and testing sets following user-specified proportions. An array of values of the form [%train %val] is expected. Default: [0 0] (testing is assumed).
 
  * **<ins>For testing only</ins>**
 
-1. **strNameToLabelMap**: List of returned structure names and corresponding numeric label returned by segmentation model. Required sub-fields: "structureName" and "value".
+1. **strNameToLabelMap**: List of returned structure names and corresponding numeric labels returned by the segmentation model. Required sub-fields: "structureName" and "value".
 `  
 
 ### C. Optional fields
@@ -53,7 +52,7 @@ Options 1-5 are valid nested members of the "scan" object:
 
 1. * **view** : List of output image orientations. Supported options: "axial" (default), "sagittal", "coronal" or combination.
 
-2. **resample**      : Dictionary of resampling parameters  
+2. **resample**      : Dictionary of resampling parameters with fields:  
     * **resolutionXCm, resolutionYcm, resolutionZCm**: Voxel dimensions in cm.  
     * **method**  : Supported methods include "sinc", "linear", "cubic", "spline", "makima", "nearest", and "none". (default). 
 
@@ -64,7 +63,7 @@ Options 1-5 are valid nested members of the "scan" object:
 
   For additional details on supported cropping methods, see [getMaskForModelConfig.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getMaskForModelConfig.m).
 
-4. **resize** : Dictionary of parameters for resizing. Valid fields include:
+4. **resize** : Dictionary of parameters for resizing with fields:
     * **methods**: Supported methods include "pad2d", "pad3d", "bilinear", "bicubic", "sinc" and "none" (default).
     * **size** : [numRows, numCols]
 
@@ -72,10 +71,10 @@ Options 1-5 are valid nested members of the "scan" object:
     For each channel, the following fields may be specified:
     * **imageType**: Valid options include "original" (default) or any of the [supported](https://github.com/cerr/CERR/wiki/Texture-calculation) image filters along with required parameters.
     * **slice** : Supported options include "current", "current-n" for the 'n'th slice above the current slice, and "current+n", for the 'n'th slice below the current slice.
-    * **"intensityOutsideMask**: Replace intensities outside the structure used for cropping with specified value.
+    * **"intensityOutsideMask**: Replace intensities outside the region of interest (structure used in cropping) with user-specified value.
      E.g.: "intensityOutsideMask" : {"val": 0},
 
-6. **exportedFilePrefix** : Prefix for output file name. Default: "inputFileName".
+6. **exportedFilePrefix** : Prefix for exported H5 file names. Default: "inputFileName".
 
 7. **passedScanDim** : May be '2D' (one H5 file is written per scan slice) or '3D' (one H5 file for the entire scan volume).  
      *Note*: If multiple channels are specified, the passedScanDim must be '2D'.
