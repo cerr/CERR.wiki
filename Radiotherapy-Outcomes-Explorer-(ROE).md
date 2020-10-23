@@ -6,7 +6,7 @@ ROE facilitates patient-specific protocol selection by comparing the maximum ach
 
 * [Architecture](https://github.com/cerr/CERR/wiki/ROE-architcture)
 * [Usage](https://github.com/cerr/CERR/wiki/Using-ROE)
-* JSON settings for ROE
+* [JSON settings for ROE](https://github.com/cerr/CERR/wiki/JSON-settings-for-ROE)
 
 ## References 
 
