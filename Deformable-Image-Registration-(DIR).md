@@ -7,7 +7,7 @@ Deformable Image Registration (DIR) is available in CERR. Three commonly availab
 
 The resulting deformation mapping can be used to transform scans, label maps and RT dose into the fixed space. Or, pass the "inverseFlag" to use the deformation inverse to match fixed to moving space.
 * [warp_scan](https://github.com/cerr/CERR/blob/master/CERR_core/ImageRegistration/warp_scan.m) - apply the generated deformation to another scan in moving image space to match target space.
-* [warp_structures](https://github.com/cerr/CERR/blob/master/CERR_core/ImageRegistration/warp_structures.m) - deform a structure  or label map
+* [warp_structures](https://github.com/cerr/CERR/blob/master/CERR_core/ImageRegistration/warp_structures.m) - deform a structure or label map to target space (nearest neighbor interpolation)
 * [warp_dose](https://github.com/cerr/CERR/blob/master/CERR_core/ImageRegistration/warp_dose.m) - warp RT dose distribution
 
 
