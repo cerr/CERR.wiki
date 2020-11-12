@@ -25,17 +25,18 @@ The CERR archive must contain only the relevant DCE-MR images to be analyzed, al
 ### Code
 ```matlab
   
-%Example-1 (using default settings)
-  
 global planC;
 strNum = 1;          %Structure of interest
 createMapsFlag = 1;  % Set flag to generate parametr maps for visualization
                      % Set to 0 to turn off. 
+
+%Example-1 (using default settings)
+
 % Compute parameters
 [planC,statT] = getSemiQuantMetricsForDCEMR(planC,strNum,...
     createMapsFlag);
 
-%Example-2 (define optional inputs)
+%Example-2 (with optional inputs)
   
 tempSmoothFlag = 1;       %Flag for turning on (1) or off (0) temporal smoothing of the time–signal kinetic curve
                           % Note: Default = 0 if not specified.
