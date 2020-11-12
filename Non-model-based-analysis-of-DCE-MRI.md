@@ -1,18 +1,40 @@
-CERR provides tools to compute the time to half-peak (TTHP) and signal at half-peak (SHP) from DCE-MR sequences.
+CERR provides tools to compute semi-quantitative DCE-MR imaging metrics from the relative signal enhancement (RSE) curve. The following parameters are supported:
 
-## Requirements
-The planC archive must include only the required DCE-MR scans (to be analyzed). Scans all time points should be merged into a single CERR file.
 
-## Example 
+| Parameter  | Description |
+|:----------:|:----|
+| Peak enhancement (PE) | Peak relative signal enhancement (RSE) | 
+| Time-to-peak (TTP) | Time at which PE occurs, measured from the start of uptake. |
+| Time to half-peak (TTHP) | Time at which half PE occurs, measured from start of uptake. |
+| Signal at half-peak (SHP) | Signal at TTHP.|
+| Wash-in slope (WIS) | PE divided by TTP . |
+| Wash-out slope (WOS) | Difference between PE and RSE at the last time point (Tend), divided by difference between Tend and TTP. Set to zero if the PE ooccurs at Tend. |
+|Initial gradient (IG)| Gradient estimated through linear regression of all RSEs between 20% and 80% PE. |
+| Wash-out gradient (WOG) | Gradient calculated by linear regression of RSE between PE and 1 min after PE
+| Signal enhancement ratio (SER) | RSE at 0.5 min divided by RSE at 2.5 min from start of uptake. |
+| Integrated area under the curve (IAUCt): | Area under the RSE curve until a stipulated time point "t" from the start of uptake. CERR returns IAUC at t=30s, 60s, 90s, 120s, 150s, 180s, TTP & TTHP. "NaN" values are returned where 't' exceeds the available time points.|
+ 
+Maps of the above parameters are generated for analysis/visualization & summary statistics are returned.
+
+
+## Usage
+
+### Requirements
+The CERR archive must contain only the relevant DCE-MR images to be analyzed, along with segmentations. Scans acquired at the different time points should be merged into a single CERR file.
+
+### Code
 ```matlab
   
 %Example-1 (using default settings)
   
 global planC;
 strNum = 1;          %Structure of interest
-%Compute TTHP, SHP     
-[t50Map3M,s50Map3M,planC] = TTHP_main(planC,strNum);
-  
+createMapsFlag = 1;  % Set flag to generate parametr maps for visualization
+                     % Set to 0 to turn off. 
+% Compute parameters
+[planC,statT] = getSemiQuantMetricsForDCEMR(planC,strNum,...
+    createMapsFlag);
+
 %Example-2 (define optional inputs)
   
 tempSmoothFlag = 1;       %Flag for turning on (1) or off (0) temporal smoothing of the time–signal kinetic curve
@@ -24,16 +46,17 @@ fSigma = 2;
 filtV =  [fSize,fSigma];  %Parameters (filter size & sigma) for spatial smoothing of images prior to analysis
                           %Note: Default: no smoothing if filtV is not specified.
   
-%Compute TTHP, SHP        
-[t50Map3M,s50Map3M,planC] = TTHP_main(planC,strNum,tempSmoothFlag,resampFlag,filtV);
+%Compute parameters        
+[planC, statT] = getSemiQuantMetricsForDCEMR(planC,strNum,...
+    createMapsFlag,tempSmoothFlag,resampFlag,filtV);
 ```
 
-## Usage
-1. Run TTHP_main as in the examples above.
-2. A window pops up, showing the average signal intensity within the selected ROI vs. time points in the acquisition. Enter the no. of time points to skip until the start of the uptake curve when prompted.
+### Running the analyis
+1. Run `getSemiQuantMetricsForDCEMR` as in the examples above.
+2. A pop-window is displayed, showing a plot of the average signal intensity within the selected ROI vs. time points in the acquisition. Enter the no. of time points to skip until the start of the uptake curve when prompted.
 
 <p align = "center">
 <img src = "https://github.com/cerr/wiki-images/blob/master/uptakeCurve.png">
 </p>
 
-3. Maps of TTHP and SHP are stored in planC as pseudo-scans for display using the CERR Viewer.
+3. Maps of the computed parameters are stored in planC as pseudo-scans for display using the CERR Viewer. Table `statT` contains summary statistics for each parameter over the entire ROI.
