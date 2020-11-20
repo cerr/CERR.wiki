@@ -71,7 +71,7 @@ The output DICOM RTSTRUCT and .mat file are written to a user-input results dire
 
 The following command is used to run the container: 
 
-`$ runSegClinic('$input_dicom_dir','$output_dicom_dir','$session_dir','$algorithm','$container_path')`
+`$ runSegClinic('$input_dicom_dir','$output_dicom_dir','$session_dir','$algorithm', '$save_planc', '$container_path')`
 
 Where:
 
@@ -81,7 +81,9 @@ Where:
 
 * **$session_dir** is the path to a temporary session directory.
 
-* **$algorithm** is the name of the segmentation algorithm to execute (see list of valid algotirhm names above). To run multiple algorithms in sequence, separate the names using the "^" sign. Ex. "CT_Heart_DeepLab^CT_Atria_DeepLab"
+* **$algorithm** is the name of the segmentation algorithm to execute (see list of valid algorithm names above). To run multiple algorithms in sequence, separate the names using the "^" sign. Ex. "CT_Heart_DeepLab^CT_Atria_DeepLab"
+
+* **$save_planc** : 'Yes' or 'No', whether to save CERR plan in addition to DICOM
 
 * **$container_path** is the full path to the supplied container.
 
