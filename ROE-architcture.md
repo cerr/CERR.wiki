@@ -11,7 +11,7 @@ CERR archives contain RT/Image objects stored in a MATLAB cell array variable na
   *Note:* binWidth = .05 by default.
   
 ## 2.Treatment protocols, dosimetric models, and clinical criteria
-Treatment protocols, dosimetric model parameters, and clinical criteria are defined via [JSON](http://www.json.org/). For further information see [JSON settings for ROE]() or [sample](https://github.com/cerr/CERR/tree/master/CERR_core/PlanAnalysis/sampleFilesForROE) files distributed with CERR. 
+Treatment protocols, dosimetric model parameters, and clinical criteria are defined via [JSON](http://www.json.org/). For further information see [JSON settings for ROE](https://github.com/cerr/CERR/wiki/JSON-settings-for-ROE) or [sample](https://github.com/cerr/CERR/tree/master/CERR_core/PlanAnalysis/sampleFilesForROE) files distributed with CERR. 
 
 
 ## 3. Predictive models
