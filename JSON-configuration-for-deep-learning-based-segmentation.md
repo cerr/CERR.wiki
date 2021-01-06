@@ -37,33 +37,34 @@ various pre-processing options (including cropping, resizing, and populating ima
 
 Options 1-5 are valid nested members of the "scan" object: 
 
-1. * **view** : List of output image orientations. Supported options: "axial" (default), "sagittal", "coronal" or combination.
+1. **required** : Indicate if scan volume is strictly required ("yes" by default) or optional ("no"). 
+2. **view** : List of output image orientations. Supported options: "axial" (default), "sagittal", "coronal" or combination.
 
-2. **resample**      : Dictionary of resampling parameters with fields:  
+3. **resample**      : Dictionary of resampling parameters with fields:  
     * **resolutionXCm, resolutionYcm, resolutionZCm**: Voxel dimensions in cm.  
     * **method**  : Supported methods include "sinc", "linear", "cubic", "spline", "makima", "nearest", and "none". (default). 
 
-3. **crop** : Dictionary of parameters for cropping. Valid fields include:
+4. **crop** : Dictionary of parameters for cropping. Valid fields include:
     * **method**: Supported methods include "crop_fixed_amt","crop_to_bounding_box", "crop_to_str", "crop_around_center", "crop_pt_outline", "crop_sup_inf", and "none" (default). This field may contain a list of supported methods, which are applied sequentially.  Additionally, cropping on slice-wise basis is supported in some cases, viz., "crop_to_bounding_box_2d", "crop_to_str_2d", "crop_pt_outline_2d".                            
     * **params**: Dictionary of parameters required for selected cropping method.  
     * **operator**: Supported values for chaining cropping methods are ""(none),"union" and "intersection".  
 
   For additional details on supported cropping methods, see [getMaskForModelConfig.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getMaskForModelConfig.m).
 
-4. **resize** : Dictionary of parameters for resizing with fields:
+5. **resize** : Dictionary of parameters for resizing with fields:
     * **methods**: Supported methods include "pad2d", "pad3d", "bilinear", "bicubic", "sinc" and "none" (default).
     * **size** : [numRows, numCols]
 
-5. **channels** : Dictionary of parameters for populating image channels. 
+6. **channels** : Dictionary of parameters for populating image channels. 
     For each channel, the following fields may be specified:
     * **imageType**: Valid options include "original" (default) or any of the [supported](https://github.com/cerr/CERR/wiki/Texture-calculation) image filters along with required parameters.
     * **slice** : Supported options include "current", "current-n" for the 'n'th slice above the current slice, and "current+n", for the 'n'th slice below the current slice.
     * **"intensityOutsideMask**: Replace intensities outside the region of interest (structure used in cropping) with user-specified value.
      E.g.: "intensityOutsideMask" : {"val": 0},
 
-6. **exportedFilePrefix** : Prefix for exported H5 file names. Default: "inputFileName".
+7. **exportedFilePrefix** : Prefix for exported H5 file names. Default: "inputFileName".
 
-7. **passedScanDim** : May be '2D' (one H5 file is written per scan slice) or '3D' (one H5 file for the entire scan volume).  
+8. **passedScanDim** : May be '2D' (one H5 file is written per scan slice) or '3D' (one H5 file for the entire scan volume).  
      *Note*: If multiple channels are specified, the passedScanDim must be '2D'.
 
 * **<ins>For testing only</ins>**
