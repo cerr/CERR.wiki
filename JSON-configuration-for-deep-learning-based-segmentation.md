@@ -68,9 +68,20 @@ Options 1-5 are valid nested members of the "scan" object:
      *Note*: If multiple channels are specified, the passedScanDim must be '2D'.
 
 * **<ins>For testing only</ins>**
-1. **postProc**: List of parameter dictionaries (one per structure) for post-processing segmentations returned by DL models.      
-    Supported methods:
+1. **postProc**: List of parameter dictionaries (one per structure) for post-processing segmentations returned by DL models.  
+
+   Syntax:  
+`
+ "postProc" : {"Struct1": [{"method": "method1", params" : {"param1": val1}}], 
+`  
+`   
+              "Struct2": [{"method": "method2", params" : {"param2": val2}}]}
+`  
+      
+   Supported methods include:
+
     * **getLargestConnComps**:  Returns 'n' largest connected components in structure mask. Parameters: numConnComponents (n). 
     * **getLargestOverlappingComp**: Returns largest connected component that overlaps with input ROI (roiName). Parameters: roiName.
     * **getSegInROI** : Returns intersection of structure with input ROI (roiName). Parameters: roiName.  
       
+    Custom post-processing can be applied by specifying the corresponding function name and parameters through the "method" and "params" fields, respectively. Custom functions should follow the signature `[outputMask3M, planC] = func_name(strNum,paramS,planC)`.
