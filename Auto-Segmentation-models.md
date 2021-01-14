@@ -44,7 +44,7 @@ For detailed instructions for running the above algorithms, please see
 
 
 ## Algorithm Development
-CERR Auto-Segmentation pipelines consist of trained network models and are encapsulated in Singularity containers. To provide information and guidance for incorporating homegrown deep learning models into the CERR, we have created boilerplate code to assist with training and container creation
+CERR Auto-Segmentation pipelines consist of trained network models and are encapsulated in Singularity containers. To provide guidance for incorporating homegrown deep learning models as CERR pipelines, we have created boilerplate code to assist with training and container creation:
 * Deep Learning Segmentation Training Using CERR
 * [Singularity Containers for CERR Auto-Segmentation Pipelines](https://github.com/cerr/autoseg_container_boilerplate)
 
