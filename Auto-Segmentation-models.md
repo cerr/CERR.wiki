@@ -1,6 +1,6 @@
 CERR includes a library of deep Learning-based auto-segmentation models. The models are distributed via [Singularity container](https://sylabs.io/) technology to ensure reproducibility across operating systems. Models for auto-segmenting the following sites/modalities/organs are available.
 
-| SITE          | Modality    | ORGAN/S         | Model/Framework  |  Reference    | Distribution |
+| Imaging Site          | Modality    | Organ/s         | DL Model/Framework  |  Reference    | Distribution |
 | ------------- |:-------------:|:-------------:| -----: |:-------------:|:-------------:|
 |   LUNG    |  CT  | Heart, Heart Structures, Pericardium, Atria, Ventricles      |DeepLab, Pytorch     | Haq et al, Physics and Imaging in Radiation Oncology, Vol 14, pp 61-66, 2020 https://doi.org/10.1016/j.phro.2020.05.009  | [Submit request](https://github.com/cerr/CERR/labels/segmentation%20container%20request) |
 |   LUNG    |  CT|  Nodules     |incremental MRRN, Keras, Tensorflow     | Jiang et al, IEEE Transactions on Medical Imaging, 38(1): 134 – 144  https://doi.org/10.1109/TMI.2018.2857800 | [Submit request](https://github.com/cerr/CERR/labels/segmentation%20container%20request) |
