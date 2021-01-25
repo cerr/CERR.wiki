@@ -14,7 +14,7 @@ The Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR that allows users 
 * [JSON settings for ROE](https://github.com/cerr/CERR/wiki/JSON-settings-for-ROE)
 
 
-## References 
+## Citation 
 
 1. Iyer, A., Jackson, A., Apte, A., Thor, M., & Deasy, J. (2017). ROE: Radiotherapy Outcomes Estimator-An Open-Source Tool for Modeling Radiotherapy Outcomes: SU-I-GPD-T-251. Medical Physics, 44(6).
 
