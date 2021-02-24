@@ -49,6 +49,8 @@ _Note:_ Optional argument can be passed on the call to `vagrant init` to use spe
 
         $ vagrant init $VM --box-version 20190529.0.0'
 
+## 3. Modify Vagrantfile configuration for synced folder
+
 *	In Windows: to mount a local folder in the VM, edit the Vagrant file and add the following just before the “end” at the bottom:
 
         config.vm.synced_folder "SIFfiles", "/vagrant", type: "smb"
