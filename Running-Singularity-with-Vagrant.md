@@ -72,8 +72,8 @@ And create a folder called `SIFfiles` under `$VM_SING`. Alternatively, absolute 
 
         $ vagrant ssh
 
+* Once logged into Vagrant machine prompt, install Singularity 3.5. It is very straightforward to follow in the steps in the [QuickStart guide](https://www.sylabs.io/guides/3.5/user-guide/quick_start.html)
 
 
-* Install Singularity 3.5 or above from (https://www.sylabs.io/guides/3.5/user-guide/quick_start.html)
 
 
