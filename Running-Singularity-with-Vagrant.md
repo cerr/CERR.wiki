@@ -1,16 +1,21 @@
-## Setting Up VirtualBox and Vagrant on Windows
+# Setting Up VirtualBox and Vagrant on Windows or Mac
 
-If you do not have access to a Linux machine and need to create a VM on Windows, use this tutorial go set up a Vagrant-based Linux instance. 
+If you do not have access to a Linux machine and need to run Singularity on Windows or Mac, use this tutorial go set up a Vagrant-based Linux instance. The steps we outline for Vagrant setup and installation are based on the Singularity documentation found here: https://sylabs.io/guides/3.5/admin-guide/installation.html 
 
-### 1.	Install the following prerequisites: 
+Following basic installation of Vagrant, we recommend additional steps for binding a local folder to the VM instance to facilitate running CERR container pipelines. 
+
+## 1.	Install the following prerequisites: 
+### Windows
 * 	[Git for Windows](https://gitforwindows.org/)
 * 	[VirtualBox](https://www.virtualbox.org/wiki/Downloads) (Vagrant is compatible with VirtualBox versions 4.0.x, 4.1.x, 4.2.x, 4.3.x, 5.0.x, 5.1.x, 5.2.x, 6.0.x, and 6.1.x)
 * 	[Vagrant for Windows](https://www.vagrantup.com/downloads.html)
 * [Vagrant Manager for Windows](https://www.vagrantmanager.com/downloads/)
 
+### Mac
+
 ### 2.	Setup Linux Ubuntu VM
 
-Based on Singularity documentation for Vagrant setup: https://sylabs.io/guides/3.5/admin-guide/installation.html
+
 * 	Open git bash in admin mode and find out what your current directory is:
         
         '$ pwd'
