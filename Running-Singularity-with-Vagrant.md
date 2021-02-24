@@ -8,26 +8,33 @@ Following basic installation of Vagrant, we recommend additional steps for bindi
 
 ## 1.	Install the following prerequisites: 
 ### Windows
-* 	[Git for Windows](https://gitforwindows.org/)
+* 	[Git for Windows](https://gitforwindows.org/) provides a bash shell command prompt
 * 	[VirtualBox](https://www.virtualbox.org/wiki/Downloads) (Vagrant is compatible with VirtualBox versions 4.0.x, 4.1.x, 4.2.x, 4.3.x, 5.0.x, 5.1.x, 5.2.x, 6.0.x, and 6.1.x)
 * 	[Vagrant for Windows](https://www.vagrantup.com/downloads.html)
 * [Vagrant Manager for Windows](https://www.vagrantmanager.com/downloads/)
 
 ### Mac
 
-### 2.	Setup Linux Ubuntu VM
+Note: There is a Singularity Desktop for macOS which is currently in Beta and available [here](https://sylabs.io/singularity-desktop-macos/). The instructions on this page are specifically related to usage of Vagrant for running Singularity and do not cover Singularity Desktop.
+
+Vagrant can be installed via Homebrew using the following commands: 
+
+        $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+        $ brew cask install virtualbox && \
+                brew cask install vagrant && \
+                brew cask install vagrant-manager`
+
+## 2.	Setup Singularity Ubuntu (Linux) VM
 
 
-* 	Open git bash in admin mode and find out what your current directory is:
+* 	Open a terminal (in Windows, use git bash in admin mode) and find out what your current directory is:
         
-        '$ pwd'
+        $ pwd
 
 
 *	Create a directory called vm_singularity and cd into it
 
-        '$ mkdir -p /c/work/containers/vm_singularity'
-
-        '$ cd /c/work/containers/vm_singularity'
+        $ mkdir -p /c/work/containers/vm_singularity && cd /c/work/containers/vm_singularity
 
 
 *	Initialize and Download the base image:
