@@ -2,6 +2,8 @@
 
 If you do not have access to a Linux machine and need to run Singularity on Windows or Mac, use this tutorial go set up a Vagrant-based Linux instance. The steps we outline for Vagrant setup and installation are based on the Singularity documentation found here: https://sylabs.io/guides/3.5/admin-guide/installation.html 
 
+https://www.vagrantup.com/docs/synced-folders/basic_usage
+
 Our containers are built on Singularity v3.5, please refer to documentation and VM's for that version.
 
 Following basic installation of Vagrant, we recommend additional steps for binding a local folder to the VM instance to facilitate running CERR container pipelines. 
