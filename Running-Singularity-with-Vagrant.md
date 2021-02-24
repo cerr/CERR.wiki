@@ -1,12 +1,12 @@
 ## Setting Up VirtualBox and Vagrant on Windows or Mac
 
-If you do not have access to a Linux machine and need to run Singularity on Windows or Mac, use this tutorial go set up a Vagrant-based Linux instance. The steps we outline for Vagrant setup and installation are based on the Singularity documentation found here: https://sylabs.io/guides/3.5/admin-guide/installation.html 
+If you do not have access to a Linux machine and need to run Singularity on Windows or Mac, use this tutorial go set up a Vagrant-based Linux instance. 
 
-https://www.vagrantup.com/docs/synced-folders/basic_usage
+The steps we outline for Vagrant initial setup and installation are based on the Singularity documentation found here: https://sylabs.io/guides/3.5/admin-guide/installation.html 
 
-Our containers are built on Singularity v3.5, please refer to documentation and VM's for that version.
+_Note:_ Our containers are built on Singularity v3.5, please refer to documentation and VM's for that version.
 
-Following basic installation of Vagrant, we recommend additional steps for binding a local folder to the VM instance to facilitate running CERR container pipelines. 
+Following basic installation of Vagrant, we recommend additional steps for binding a local folder to the VM instance to facilitate running CERR container pipelines. Documentation for configuring "synced folders" in Vagrant: https://www.vagrantup.com/docs/synced-folders/basic_usage
 
 ## 1.	Install the following prerequisites: 
 ### Windows
