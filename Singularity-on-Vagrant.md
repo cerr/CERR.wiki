@@ -6,9 +6,11 @@ If you do not have access to a Linux machine and need to create a VM on Windows,
 * 	[Git for Windows](https://gitforwindows.org/)
 * 	[VirtualBox](https://www.virtualbox.org/wiki/Downloads) (Vagrant is compatible with VirtualBox versions 4.0.x, 4.1.x, 4.2.x, 4.3.x, 5.0.x, 5.1.x, 5.2.x, 6.0.x, and 6.1.x)
 * 	[Vagrant for Windows](https://www.vagrantup.com/downloads.html)
-*       [Vagrant Manager for Windows](https://www.vagrantmanager.com/downloads/)
+* [Vagrant Manager for Windows](https://www.vagrantmanager.com/downloads/)
 
 ### 2.	Setup Linux Ubuntu VM
+
+Based on Singularity documentation for Vagrant setup: https://sylabs.io/guides/3.5/admin-guide/installation.html
 * 	Open git bash in admin mode and find out what your current directory is:
         
         '$ pwd'
