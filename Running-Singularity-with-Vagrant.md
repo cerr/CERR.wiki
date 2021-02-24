@@ -32,16 +32,22 @@ Vagrant can be installed via Homebrew using the following commands:
         $ pwd
 
 
-*	Create a directory called vm_singularity and cd into it
+*	Create a directory called vm_singularity and cd into it.
 
-        $ mkdir -p /c/work/containers/vm_singularity && cd /c/work/containers/vm_singularity
+        $ VM_SING=/c/work/containers/vm_singularity
+        $ mkdir -p $VAGRANT_SING && cd $VM_SING
 
 
 *	Initialize and Download the base image:
 
-        '$ vagrant init sylabs/singularity-3.2-ubuntu-bionic64 --box-version 20190529.0.0'
+        $ export VM=sylabs/singularity-3.5-ubuntu-bionic64 && \
+                vagrant init $VM 
 
-This will create a Vagrant file in the vm_singularity folder. 
+_Note:_ Optional argument can be passed on the call to `vagrant init` to use specific VirtualBox version, ie: 
+
+        $ vagrant init $VM --box-version 20190529.0.0'
+
+This will create a Vagrant file in the `$VM_SING` folder. 
 
 
 *	To sync a Windows Host folder with the VM, edit the Vagrant file and add the following just before the “end” at the bottom:
