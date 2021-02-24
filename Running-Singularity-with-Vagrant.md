@@ -35,7 +35,7 @@ Vagrant can be installed via Homebrew using the following commands:
 *	Create a directory called vm_singularity and cd into it.
 
         $ export VM_SING=/c/work/containers/vm_singularity && \
-                mkdir -p $VAGRANT_SING && cd $VM_SING
+                mkdir -p $VM_SING && cd $VM_SING
 
 
 *	Initialize and Download the base image:
