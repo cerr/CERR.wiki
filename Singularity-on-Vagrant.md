@@ -10,7 +10,7 @@ If you do not have access to a Linux Machine and need to create a VM on Windows,
 ### 2.	Setup Linux Ubuntu VM
 * 	Open git bash in admin mode and find out what your current directory is:
         
-        `$pwd`
+        '$ pwd'
 
 
 *	Create a directory called vm_singularity and cd into it
