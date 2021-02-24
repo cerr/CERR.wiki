@@ -1,8 +1,8 @@
 ## Setting Up Virtual Box and Vagrant on Windows
 
-If you do not have access to a Linux Machine and need to create a VM on Windows, use this tutorial. 
+If you do not have access to a Linux machine and need to create a VM on Windows, use this tutorial. 
 
-### 1.	Download the following: 
+### 1.	Install the following prerequisites: 
 * 	[Git for Windows](https://gitforwindows.org/)
 * 	[Virtual Box](https://www.virtualbox.org/wiki/Downloads)
 * 	[Vagrant](https://www.vagrantup.com/downloads.html)
