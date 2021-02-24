@@ -13,7 +13,7 @@ Following basic installation of Vagrant, we recommend additional steps for bindi
 * 	[Git for Windows](https://gitforwindows.org/) provides a bash shell command prompt
 * 	[VirtualBox](https://www.virtualbox.org/wiki/Downloads) (Vagrant is compatible with VirtualBox versions 4.0.x, 4.1.x, 4.2.x, 4.3.x, 5.0.x, 5.1.x, 5.2.x, 6.0.x, and 6.1.x)
 * 	[Vagrant for Windows](https://www.vagrantup.com/downloads.html)
-* [Vagrant Manager for Windows](https://www.vagrantmanager.com/downloads/)
+* [Vagrant Manager for Windows](https://www.vagrantmanager.com/downloads/) (optional)
 
 ### Mac
 
