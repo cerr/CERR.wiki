@@ -38,7 +38,7 @@ Vagrant can be installed via Homebrew using the following commands:
                 mkdir -p $VM_SING && cd $VM_SING
 
 
-*	Initialize and Download the base image:
+*	 Download and initialize the base image. This will create a Vagrant file in the `$VM_SING` folder. 
 
         $ export VM=sylabs/singularity-3.5-ubuntu-bionic64 && \
                 vagrant init $VM 
@@ -47,38 +47,34 @@ _Note:_ Optional argument can be passed on the call to `vagrant init` to use spe
 
         $ vagrant init $VM --box-version 20190529.0.0'
 
-This will create a Vagrant file in the `$VM_SING` folder. 
+*	In Windows: to mount a local folder in the VM, edit the Vagrant file and add the following just before the “end” at the bottom:
 
+        config.vm.synced_folder "SIFfiles", "/vagrant", type: "smb"
 
-*	To sync a Windows Host folder with the VM, edit the Vagrant file and add the following just before the “end” at the bottom:
+And create a folder called SIFfiles under $VM_SING
 
-config.vm.synced_folder "vmfiles", "/vagrant", type: "smb"
+        $ mkdir ${VM_SING}/SIFfiles
 
-And create a folder called vmfiles under vm_singularity
-
-        '$ mkdir vmfiles'
-
-* Copy the container to execute into this vmfiles directory. Everything under here is visible in the vagrant VM
-
+* Copy the Singularity container to execute into this SIFfiles directory. Everything under here will be visible in the vagrant VM.
 
 * Install Virtual Box Guest Additions by installing the vagrant plugin for it:
 
-'$ vagrant plugin install vagrant-vbguest'
+        $ vagrant plugin install vagrant-vbguest
 
 
 * Start the Ubuntu VM:
 
-'$ vagrant up'
+        $ vagrant up
 
 You will be prompted for your Windows username and password.
 
 
 * ssh into the VM
 
-'$ vagrant ssh'
+        $ vagrant ssh
 
 
 
-* Install Singularity 3.0 or above from (https://www.sylabs.io/guides/3.0/user-guide/quick_start.html)
+* Install Singularity 3.5 or above from (https://www.sylabs.io/guides/3.5/user-guide/quick_start.html)
 
 
