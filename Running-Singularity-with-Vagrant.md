@@ -43,7 +43,7 @@ Vagrant can be installed via Homebrew using the following commands:
         $ export VM=sylabs/singularity-3.5-ubuntu-bionic64 && \
                 vagrant init $VM 
 
-_Note:_ Optional argument can be passed on the call to `vagrant init` to use specific VirtualBox version, ie: 
+_Note:_ Optional argument can be passed on the call to `vagrant init` to use specific locally-installed version of VirtualBox, ie: 
 
         $ vagrant init $VM --box-version 20190529.0.0'
 
