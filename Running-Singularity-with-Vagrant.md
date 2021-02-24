@@ -58,17 +58,15 @@ And create a folder called `SIFfiles` under `$VM_SING`. Alternatively, absolute 
 
 * Copy the Singularity container to execute into this SIFfiles directory. Everything under here will be visible in the vagrant VM.
 
+## 4. Final steps, start Vagrant instance, install Singularity
+
 * Install Virtual Box Guest Additions by installing the vagrant plugin for it:
 
         $ vagrant plugin install vagrant-vbguest
 
-
 * Start the Ubuntu VM:
 
         $ vagrant up
-
-You will be prompted for your Windows username and password.
-
 
 * ssh into the VM
 
