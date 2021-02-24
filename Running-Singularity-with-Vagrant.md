@@ -48,11 +48,11 @@ _Note:_ Optional argument can be passed on the call to `vagrant init` to use spe
 
 ## 3. Modify Vagrantfile configuration for synced folder
 
-*	In Windows: to mount a local folder in the VM, edit the Vagrant file and add the following just before the “end” at the bottom:
+*	In Windows: to mount a local folder in the VM, edit the Vagrant file and add the following just before the closing “end” at the bottom:
 
-        config.vm.synced_folder "SIFfiles", "/vagrant", type: "smb"
+        config.vm.synced_folder "SIFfiles", "/vagrant"
 
-And create a folder called SIFfiles under $VM_SING
+And create a folder called `SIFfiles` under `$VM_SING`. Alternatively, absolute paths can be used to specify folders outside of the `$VM_SING` root.
 
         $ mkdir ${VM_SING}/SIFfiles
 
