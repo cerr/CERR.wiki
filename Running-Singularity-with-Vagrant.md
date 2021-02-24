@@ -15,7 +15,7 @@ Following basic installation of Vagrant, we recommend additional steps for bindi
 
 ### Mac
 
-Note: There is a Singularity Desktop for macOS which is currently in Beta and available [here](https://sylabs.io/singularity-desktop-macos/). The instructions on this page are specifically related to usage of Vagrant for running Singularity and do not cover Singularity Desktop.
+_Note_: There is a Singularity Desktop client for macOS currently in Beta, available [here](https://sylabs.io/singularity-desktop-macos/). The instructions on this page are specifically related to usage of Vagrant for running Singularity and do not cover Singularity Desktop.
 
 Vagrant can be installed via Homebrew using the following commands: 
 
