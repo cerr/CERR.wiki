@@ -77,6 +77,8 @@ Absolute paths can be used to specify folders outside of the `$VM_SING` root. Th
 
 * Once logged into Vagrant machine prompt, install Singularity 3.5. It is very straightforward to follow in the steps in the [QuickStart guide](https://www.sylabs.io/guides/3.5/user-guide/quick_start.html)
 
+5. Running segmentation routines in CERR via Vagrant
+
 
 
 
