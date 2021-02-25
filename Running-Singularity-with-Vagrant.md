@@ -48,15 +48,18 @@ _Note:_ Optional argument can be passed on the call to `vagrant init` to use spe
 
 ## 3. Modify Vagrantfile configuration for synced folder
 
-*	To mount a local folder in the VM, edit the Vagrantfile and add the following just before the closing “end” at the bottom:
+To mount a local folder in the VM, the Vagrantfile needs to be edited. We will add mount points for two synced folders: one for hosting the containers, and one for CERR session data. Everything in these folders will be visible in the VM.
 
-        config.vm.synced_folder "SIFfiles", "/vagrant"
-
-And create a folder called `SIFfiles` under `$VM_SING`. Alternatively, absolute paths can be used to specify folders outside of the `$VM_SING` root.
+* Create a folder called `SIFfiles` under `$VM_SING`. This folder will be used to store the Singularity container image files ("SIF"). 
 
         $ mkdir ${VM_SING}/SIFfiles
 
-* Copy the Singularity container to execute into this SIFfiles directory. Everything under here will be visible in the vagrant VM.
+* In the Vagrantfile, add the following just before the closing “end” at the bottom:
+
+        config.vm.synced_folder "SIFfiles", "/vagrant"
+        config.vm.synced_folder "/c/user/path/to/session/data", "/sessionData"
+
+Absolute paths can be used to specify folders outside of the `$VM_SING` root. The local folder path `/c/user/path/to/session/data` (mounted to `/sessionData`) will be set as the `sessionPath` when running segmentation routines with CERR.
 
 ## 4. Final steps, start Vagrant instance, install Singularity
 
