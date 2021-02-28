@@ -1,6 +1,6 @@
 ## Setting Up VirtualBox and Vagrant on Windows or Mac
 
-If you do not have access to a Linux machine and need to run Singularity on Windows or Mac, use this tutorial go set up a Vagrant-based Linux instance. 
+If you do not have access to a Linux machine and need to run Singularity on Windows or Mac, use this tutorial go set up a Vagrant-based Linux virtual machine (VM). _Note_: Vagrant VM's will not have access to host GPU devices.
 
 The steps we outline for Vagrant initial setup and installation are based on the Singularity documentation found here: https://sylabs.io/guides/3.5/admin-guide/installation.html 
 
