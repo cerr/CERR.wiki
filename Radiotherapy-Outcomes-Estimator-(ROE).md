@@ -1,4 +1,4 @@
-The Radiotherapy Outcomes Explorer (ROE) is a plug-in to CERR that allows users to interactively explore the impact of altering dose on Tumor Control Probability (TCP) and Normal Tissue Complication Probability (NTCP).  
+The Radiotherapy Outcomes Estimator (ROE) is a plug-in to CERR that allows users to interactively explore the impact of altering dose on Tumor Control Probability (TCP) and Normal Tissue Complication Probability (NTCP).  
 
 ## Features
 
