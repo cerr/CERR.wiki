@@ -31,8 +31,8 @@ planC = runSegForPlanC(planC,clientSessionPath,...
             
 ```
 
-## Client-server workflow
-It is possible to invoke segmentation from a remote server. The remote server has to be non-virtual in order to access GPUs. 
+## Remote server workflow
+It is possible to invoke the segmentation process on a remote server. The remote server has to be non-virtual in order to access GPUs. 
 The following example demonstrates running Matlab/Octave on a Windows Client which hosts CERR and a remote Linux Server with a GPU to execute the container. The Linux Server must have Singularity 3.5 or above installed: [https://sylabs.io/guides/3.5/user-guide/)
 
 1. Make client and server session directories; these are temporary directories used while executing the container.
@@ -58,3 +58,6 @@ sshConfigFile = 'W:\ServerJsonConfig\serverConfig.json';
 containerPath = ''; %defined in serverConfig.json for Client-Server Configuration
 planC = runSegForPlanC(planC,sessionPath,algorithm,sshConfigFile,containerPath)
 ``` 
+
+## Local VM workflow
+If a user on a Windows or Mac client wishes to locally run segmentation routines via Singularity container, in lieu of the native-conda options outlined above, they can set up a Vagrant-based Ubuntu instance via VirtualBox. Note: this method cannot make use of available GPU's on the host system due to limitation from VirtualBox. Installation instructions can be found here: 
