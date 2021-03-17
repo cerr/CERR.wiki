@@ -11,12 +11,14 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 [Submit request](https://github.com/cerr/CERR/labels/segmentation%20container%20request) to get access to Singularity Container or Conda Environment for Windows, Mac or Linux OS.
 
 ## Usage
-### Demo Video
+
+### Demo video
+
+
 ### Detailed instructions to run the above algorithms
 * [Auto-segmentation using Singularity containers](https://github.com/cerr/CERR/wiki/DL-based-auto-segmentation-starting-from-DICOM) 
 * [Auto-segmentation using Conda environments](https://github.com/cerr/CERR/wiki/Starting-DL-Segmentation-from-planC)  
 
-
-## Boilerplate for deploying models in CERR 
+### Boilerplate for deploying models in CERR 
 To provide guidance for incorporating homegrown deep learning segmentation models as CERR pipelines, we have created [boilerplate code](https://github.com/cerr/autoseg_container_boilerplate) to assist with training and container creation.
 
