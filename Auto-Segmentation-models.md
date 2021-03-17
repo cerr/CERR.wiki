@@ -17,8 +17,6 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 * [Auto-segmentation using Conda environments](https://github.com/cerr/CERR/wiki/Starting-DL-Segmentation-from-planC)  
 
 
-## Algorithm Development
-CERR Auto-Segmentation pipelines consist of trained network models and are encapsulated in Singularity containers. To provide guidance for incorporating homegrown deep learning models as CERR pipelines, we have created boilerplate code to assist with training and container creation:
-* Deep Learning Segmentation Training Using CERR
-* Singularity Containers for CERR Auto-Segmentation Pipelines [Documentation] [GitHub Code](https://github.com/cerr/autoseg_container_boilerplate)
+## Boilerplate for deploying models in CERR 
+To provide guidance for incorporating homegrown deep learning segmentation models as CERR pipelines, we have created [boilerplate code](https://github.com/cerr/autoseg_container_boilerplate) to assist with training and container creation.
 
