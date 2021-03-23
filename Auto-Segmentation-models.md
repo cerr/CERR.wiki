@@ -12,7 +12,7 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 ## Usage
 
 ### Demo video
-
+[Running CERR segmentation models in local Anaconda environment](https://www.youtube.com/embed/pr8niSNzAT4) (YouTube)
 
 ### Detailed instructions to run the above algorithms
 * [Auto-segmentation using Singularity containers](https://github.com/cerr/CERR/wiki/DL-based-auto-segmentation-starting-from-DICOM) 
