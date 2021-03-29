@@ -21,3 +21,8 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 ### Boilerplate for deploying models in CERR 
 To provide guidance for incorporating homegrown deep learning segmentation models as CERR pipelines, we have created [boilerplate code](https://github.com/cerr/autoseg_container_boilerplate) to assist with training and container creation.
 
+### Tips on resolving errors while using Conda Environments
+There might be conflicts with system dependencies while running Conda Environments. Here is advice on resolving some of the known issues:
+| Issue | Solution|
+| ------------- |:-------------:|
+|ImportError: DLL load failed: The operating system cannot run %1.| [remove C:\Windows\System32\libiomp5md.dll](https://github.com/pytorch/pytorch/issues/33223)|
