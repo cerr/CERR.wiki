@@ -98,7 +98,7 @@ end
 planC = warp_structures(deformS,strCreationScanNum,movStructNumsV,planD,planC,tmpDirPath);
 
 ````
-Note: plmSettingsFile refers to file containing plastimatch settings. For example, here are [settings with landmark stiffness]() 
+Note: plmSettingsFile refers to file containing plastimatch settings. For example, here are [settings with landmark stiffness](https://github.com/cerr/CERR/blob/master/CERR_core/ImageRegistration/plastimatch_command/plm_reg_settings_with_landmark_stiffness.txt) 
 
 ### Deformable Registration Software Links
 Plastimatch [https://plastimatch.org/](https://plastimatch.org/)
