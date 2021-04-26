@@ -1,6 +1,6 @@
 ## Available models 
 
-| TYPE          | EQUATION    | MODELS      |  SITE    |
+| FUNCTIONAL FORM          | EQUATION    | MODELS      |  SITE    |
 | ------------- |:-------------:|:-------------:|-------------:|
 |  LKB    |  ![](https://github.com/cerr/wiki-images/blob/2de74cd58288fecf5cd0c4b9e46e58c43b48c589/eqn_LKB.png)  | Rectal bleeding<sup>[1]</sup>,<br> late urinary toxicity<sup>[2]</sup>, <br>late urinary toxicity post SBRT<sup>[3]</sup>,<br> Radiation-induced liver disease<sup>[4]</sup> |Prostate<br><br><br>  Abdomen/lung  |
 |   Linear   |  <img src ="https://github.com/cerr/wiki-images/blob/31bc9c099111eabf1a3046b2e80d95789b6fbf05/eqn_linear.png" height="30">| Erectile dysfunction<sup>[5]</sup>  | Prostate |
@@ -20,13 +20,13 @@
 
 Dosimetric models are defined using JSON-format files, which are converted to parameter dictionaries in CERR. Dose and volume bins are computed from plans and structures available in planC. The model specified in the parameter dictionary can then be evaluated as described in the following sections. 
 
-* ### Location of available models
+* ### Supported functional forms
 
   [CERR_core/ModelImplementationLibrary/DosimetricModels](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/DosimetricModels)
   
 
 * ### JSON Configuration files
-  Parameters for various prediction models are set up via configuration files located at   [CERR_core/ModelImplementationLibrary/DosimetricModels/Models](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/DosimetricModels/Models)
+  Parameters for various prediction models are defined via JSON files located at   [CERR_core/ModelImplementationLibrary/DosimetricModels/Models](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/DosimetricModels/Models)
 
 
 * ### Function signature
