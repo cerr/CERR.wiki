@@ -63,7 +63,7 @@ Options 1-6 below are valid members of the "scan" field:
  `crop_to_bounding_box` OR `crop_to_bounding_box_2d` | `label` | `"label" : L (numeric)`|
  `crop_to_st` OR `crop_to_str_2d`| `structureName` | `"structureName" : "str1"`|
  `crop_around_center` | `margins` | `"margins": [numRows,numCols]` |
- `crop_pt_outline` OR `crop_pt_outline_2d` | Required: `outlineThreshold`,  <br>Optional: `structureName`</br> | `"outlineThreshold": N` (HU),<br> `"structureName": "outlineStrName"`</br> |
+ `crop_pt_outline` OR `crop_pt_outline_2d` | Required: `outlineThreshold`, `structureName`</br> | `"outlineThreshold": N` (HU),<br> `"structureName": "outlineStrName"`</br> |
  `crop_sup_inf` | - | - |
  `custom method (specify function name)` | - | - |
  `none` | - | - |
