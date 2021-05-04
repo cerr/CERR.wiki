@@ -15,7 +15,7 @@ various pre-processing options (including cropping, resizing, and populating ima
 
 1. ***inputFileType*** : May be "DICOM" or "CERR". 
 2. ***scan***          : This field contains nested JSON objects specifying scan identifiers and pre-processing parameters. 
-                       Settings for multiple scans can be input using nested lists.
+                       Settings for multiple scans can be input using nested lists.  
                        *Note* :  Exported CT images are converted to HU (offset subtracted by default).
 
    **Required sub-fields**
@@ -44,7 +44,9 @@ various pre-processing options (including cropping, resizing, and populating ima
 Options 1-6 below are valid members of the "scan" field: 
 
 1. ***required*** : Indicate if scan volume is strictly required ("yes" by default) or optional ("no"). 
-2. ***view*** : List of output image orientations. Supported options: "axial" (default), "sagittal", "coronal" or combination.
+2. ***view*** : List of output image orientations. Supported options: "axial" (default), "sagittal", "coronal" or combination.  
+                    *E.g.* Single view:  "view" : ["axial"],  
+                           Multi-view: "view" = ["axial","sagittal"],
 
 3. ***resample***      : Dictionary of resampling parameters with fields:  
     * *resolutionXCm, resolutionYcm, resolutionZCm*: Voxel dimensions in cm.  
