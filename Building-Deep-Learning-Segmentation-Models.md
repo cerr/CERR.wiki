@@ -29,3 +29,13 @@ inputDir = 'path/to/input/files';                    %Directory with DICOM or CE
 outputDir = 'path/to/output/directory';
 prepareSegDataset(paramFilename,inputDir,outputDir);
 ```
+
+## Reading the exported files
+``` matlab
+% Read exported scans
+I = h5read('path/to/scan/file','/scan');
+% Read exported masks
+M = h5read('path/to/mask/file','/mask');
+```
+
+
