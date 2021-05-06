@@ -30,7 +30,7 @@ outputDir = 'path/to/output/directory';
 prepareSegDataset(paramFilename,inputDir,outputDir);
 ```
 
-## Reading the exported files
+### Reading exported files
 ``` matlab
 % Read exported scans
 I = h5read('path/to/scan/file','/scan');
