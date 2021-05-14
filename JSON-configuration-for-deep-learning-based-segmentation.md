@@ -70,6 +70,14 @@ Options 1-6 below are valid members of the "scan" field:
  `custom method (specify function name)` | - | - |
  `none` | - | - |
 
+          To save the ROI mask(s) returned by the selected cropping method(s) to planC (including auto-generated patient outline), include the 
+          following under "params":
+
+<blockquote>
+
+          "saveStrToPlanCFlag": 1,  
+          "outStrName": "roi_out" 
+</blockquote>
 
 5. ***resize*** : Dictionary of parameters for resizing with fields:
     * *methods*: Supported methods include "pad2d", "pad3d", "bilinear", "bicubic", "sinc" and "none" (default).
