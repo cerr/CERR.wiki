@@ -2,15 +2,29 @@
 Models are distributed as packaged [Conda environments](https://conda.io/projects/conda/en/latest/user-guide/concepts/environments.html). The environment files are distributed via [MSKCC Box](https://www.box.com/home) per request. To  [untar](https://ss64.com/nt/tar.html) the environment file, for example in Windows, open the Command Prompt and run the following with correct paths of the tar file and the destination directory:
 `tar -xf CT_heart_sub_structs.tar.gz -C CT_heart_sub_structs`
 
-After loading a plan in CERR Viewer, run the following:
-```octave
+Access planC from the Viewer or file. 
+
+To access planC from Viewer,
+````octave
 global planC
+````
+To access planC from file,
+```octave
+lungExampleCerrFile = fullfile(getCERRPath,'..','Unit_Testing',...
+    'data_for_cerr_tests','CERR_plans','lung_ex1_20may03.mat.bz2');
+planC = loadPlanC(lungExampleCerrFile,tempdir);
+planC = updatePlanFields(planC);
+planC = quality_assure_planC(baseCerrFile,planC);
+````
+Run segmentation using model from Conda environment.
+
+```octave
 indexS = planC{end};
 sessionPath = 'C:\Temp\seg_sessions'; % chnage this to your sessions dir
 condaEnvName = 'C:\CT_heart_sub_structs'; % chnage this to the location of unzipped envirnment directory
-condaEnvName = repmat({condaEnvName},1,5);
 algorithm = {'CT_Atria_DeepLab','CT_Pericardium_DeepLab','CT_Ventricles_DeepLab',...
     'CT_HeartStructure_DeepLab','CT_HeartSubStructures_DeepLab'};
+condaEnvName = repmat({condaEnvName},1,length(algorithm));
 planC = runSegForPlanCInCondaEnv(planC,sessionPath,algorithm,condaEnvName);
 ```
 
