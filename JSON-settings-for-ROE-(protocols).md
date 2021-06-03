@@ -36,4 +36,4 @@ Paths to to directories containing the protocol/model/criteria files should be s
 }
 ```
 ### Sample JSON files
-* [Sample protocols] (https://github.com/cerr/CERR/tree/master/CERR_core/PlanAnalysis/sampleFilesForROE/Protocols)
+* [Sample protocols](https://github.com/cerr/CERR/tree/master/CERR_core/PlanAnalysis/sampleFilesForROE/Protocols)
