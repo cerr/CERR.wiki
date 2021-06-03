@@ -7,7 +7,7 @@ Paths to to directories containing the protocol/model/criteria files should be s
 "ROEModelPath" : "your/path/to/modelsDir",  
 "ROECriteriaPath" : "your/path/to/criteriaDir",  
 
-## Syntax
+## Syntax for treatment protocols
 ```
 {  
  "name": "Protocol1",  
@@ -21,7 +21,7 @@ Paths to to directories containing the protocol/model/criteria files should be s
 }  
 ```
 
-## Example
+### Example
 ```
 {  
  "name": "Protocol 4Gyx15",  
@@ -34,3 +34,6 @@ Paths to to directories containing the protocol/model/criteria files should be s
             },  
  "criteriaFile": "LungCriteria_15x4.json"  
 }
+```
+### Sample JSON files
+* [Sample protocols] (https://github.com/cerr/CERR/tree/master/CERR_core/PlanAnalysis/sampleFilesForROE/Protocols)
