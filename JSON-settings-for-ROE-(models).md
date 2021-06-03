@@ -1,4 +1,4 @@
-The functional forms of [several](https://github.com/cerr/CERR/wiki/Dosimetric-models) dosimetric models are distributed with CERR, and required parameters are input through JSON files. Additionally, the fraction number or fraction size used in developing the model is specified for bio-normalization of planned doses.
+The functional forms of several [dosimetric models](https://github.com/cerr/CERR/wiki/Dosimetric-models)  are distributed with CERR. Associated model parameters are specified through [JSON](https://www.json.org/json-en.html) format files. This includes parameters required for bio-normalization of planned doses, i.e., the fraction number or fraction size used in developing the model.
 
 
 ## JSON fields
@@ -16,8 +16,11 @@ The functional forms of [several](https://github.com/cerr/CERR/wiki/Dosimetric-m
 
 
 ### Functional form
-* **function**: Function name defining model form. 
-            Model forms distributed with CERR are detailed [here](https://github.com/cerr/CERR/wiki/Dosimetric-models). Custom implementations following the established function signature can be used.
+* **function**: Function name defining model form.   
+            Model forms distributed with CERR are detailed [here](https://github.com/cerr/CERR/wiki/Dosimetric-models). Custom implementations should follow the [established](https://github.com/cerr/CERR/wiki/ROE-architcture) function signature:
+```matlab
+   outcome = functionName(paramS, doseBinsV, volBinsV)
+```
 
 ### Model parameters
 
@@ -26,7 +29,9 @@ Each parameter is specified through 4 fields
 * **weight** : Coefficient. Set to fixed value for constant parameters.  
 * **type** : An array of values specifying data types of value & weight inputs, respectively.  
         May be "string", "bin"(for binary) or "cont" (for numeric inputs).  
-* **cteg**: Specify categorical variables  
+* **cteg**: Specify supported values (e.g.: cteg =[0,1]) for binary type variables.  
+* **desc**: Map labels to descriptions (e.g.: desc =["No","Yes"]) for binary type variables only.
+
 
 * Syntax for **structure-specific** parameters 
 ```
