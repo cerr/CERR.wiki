@@ -1,4 +1,4 @@
-Clinical criteria (guidelines and hard constraints) on dose-volume metrics or NTCP are defined through JSON files following the syntax below.
+Clinical criteria (guidelines and hard limits) on dose-volume metrics or NTCP are defined through JSON files following the syntax below.
 
 ## Syntax
 ```
@@ -30,13 +30,7 @@ Clinical criteria (guidelines and hard constraints) on dose-volume metrics or NT
 				      
 ```
 
-*Note* : For limits on NTCP, the function name should be listed as "ntcp".
+*Note* : For limits on NTCP, the function name must be set to "ntcp".
 
 ## Example
 See [sample](https://github.com/cerr/CERR/blob/master/CERR_core/PlanAnalysis/sampleFilesForROE/Criteria/LungCriteria_4x15.json) JSON file with clinical criteria for the 4Gy x 15 conventional lung treatment protocol.
-
-
-## Paths to JSON files
-Paths to to directory containing JSON-format criteria files should be specified in [CERROptions.json](https://github.com/cerr/CERR/blob/master/CERR_core/CERROptions.json):
-
-"ROECriteriaPath" : "your/path/to/criteriaDir",
