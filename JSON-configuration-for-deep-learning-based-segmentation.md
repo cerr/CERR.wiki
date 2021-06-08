@@ -20,7 +20,7 @@ various pre-processing options (including cropping, resizing, and populating ima
 
    **Required sub-fields**
    * ***identifier***  :  Identifiers are used to determine the series to be exported. Supported identifiers include "imageType" ("CT 
-                        SCAN" or "MR"), "seriesDescription", "scanType", and "scanNum". For further details, see 
+                        SCAN" or "MR SCAN"), "seriesDescription", "scanType", and "scanNum". For further details, see 
                         [getScanNumFromIdentifiers.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getScanNumFromIdentifiers.m).  
   
    Sub-fields with parameters used in image pre-processing ( ***"resample"***, ***"crop"***, ***"resize"***, ***"view"***, and 
