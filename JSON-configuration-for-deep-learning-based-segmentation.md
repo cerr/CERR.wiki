@@ -1,7 +1,7 @@
 ## User configurations
 
 JSON-format configuration files are used to specify the input data format, label maps to be exported, and
-various pre-processing options (including cropping, resizing, and populating image channels). Processed data may be exported in 2-D slice-wise fashion or as a 3-D volume in NRRD or HDF5 format, as required by the user. 
+various pre-processing options (including cropping, resizing, and populating image channels). Processed data may be exported to NIfTI (3D volume), NRRD (3D volume) or HDF5 (2-D slice-wise fashion or 3-D volume) format, as required by the user. 
 
 ## Sample configuration files
 <img src ="https://github.com/cerr/wiki-images/blob/master/sample_train_params_DL.png" height="550">
@@ -99,8 +99,9 @@ Other optional fields include:
 
 8. ***exportedFilePrefix*** : Prefix for exported H5 file names. Default: "inputFileName".
 
-9. ***passedScanDim*** : May be '2D' (one H5 file is written per scan slice) or '3D' (one H5 file for the entire scan volume).  
-     *Note*: If multiple channels are specified, passedScanDim must be '2D'.
+9. ***passedScanDim*** : May be '2D' (one H5 file per scan slice) or '3D' (one NIfTI/NRRD/H5 file per scan volume).  
+     *Note*: (1) passedScanDim is assumed to be '3D' for 'NIfTI' or 'NRRD' model I/O formats.   
+             (2)  If multiple channels are specified, passedScanDim must be '2D'. This produces one 3D (multi-channel) H5 file per slice.
 
 * **<ins>For inference only</ins>**
 1. ***postProc***: List of parameter dictionaries (one per structure) for post-processing segmentations returned by DL models.    
