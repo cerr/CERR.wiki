@@ -1,7 +1,7 @@
 ## User configurations
 
 JSON-format configuration files are used to specify the input data format, label maps to be exported, and
-various pre-processing options (including cropping, resizing, and populating image channels). HDF5 files may be exported in 2-D slice-wise fashion or as a 3-D volume as required by the user. 
+various pre-processing options (including cropping, resizing, and populating image channels). Processed data may be exported in 2-D slice-wise fashion or as a 3-D volume in NRRD or HDF5 format, as required by the user. 
 
 ## Sample configuration files
 <img src ="https://github.com/cerr/wiki-images/blob/master/sample_train_params_DL.png" height="550">
