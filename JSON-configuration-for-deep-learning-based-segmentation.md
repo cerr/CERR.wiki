@@ -95,9 +95,11 @@ Options 1-6 below are valid members of the "scan" field:
 
 Other optional fields include:          
 
-7. ***exportedFilePrefix*** : Prefix for exported H5 file names. Default: "inputFileName".
+7. ***modelInputFormat, modelOutputFormat*** : Data formats input to & output by the segmentation model. Supported options: "NRRD","H5"(default).
 
-8. ***passedScanDim*** : May be '2D' (one H5 file is written per scan slice) or '3D' (one H5 file for the entire scan volume).  
+8. ***exportedFilePrefix*** : Prefix for exported H5 file names. Default: "inputFileName".
+
+9. ***passedScanDim*** : May be '2D' (one H5 file is written per scan slice) or '3D' (one H5 file for the entire scan volume).  
      *Note*: If multiple channels are specified, passedScanDim must be '2D'.
 
 * **<ins>For inference only</ins>**
