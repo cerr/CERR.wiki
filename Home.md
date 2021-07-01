@@ -34,7 +34,7 @@ CERR (pronounced 'sir'), stands for Computational Environment for Radiological R
 * [IMRTP: Intensity Modulated Radiation Therapy Planning](https://github.com/cerr/CERR/wiki/IMRT-optimization-interfacing-with-an-external-solver)
 * [Batch Scripts for Import and DVH extraction for various outcomes analysis projects](https://github.com/cerr/CERR/wiki)
 * [GUI-based metrics extraction and cohort visualization](https://github.com/cerr/CERR/wiki/CERR-Extractor:-Fusing-DVH-data-with-outcomes)
-* [ROE: Radiotherapy Outcomes Explorer](https://github.com/cerr/CERR/wiki/Radiotherapy-Outcomes-Explorer-(ROE))
+* [ROE: Radiotherapy Outcomes Estimator](https://github.com/cerr/CERR/wiki/Radiotherapy-Outcomes-Estimator-(ROE))
 * **Model Implementation Library**
   * [Dosimetric models](https://github.com/cerr/CERR/wiki/Dosimetric-models)
   * [Radiomics models](https://github.com/cerr/CERR/wiki/Radiomics-models)
