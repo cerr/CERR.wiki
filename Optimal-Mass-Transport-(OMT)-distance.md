@@ -11,6 +11,7 @@ Wasserstein distance is a metric for distributions derived from optimal mass tra
 ### Compare images
 
 ## Example 
+See [Jupyter notebook](https://github.com/cerr/CERR/blob/octave_dev/Jupyter_Notebooks/demo_OMT_distance_between_dose_distributions.ipynb) demonstrating OMT distance between two dose distributions, computed using CERRx.
 
 ## References
 1. Jean-David Benamou and Yann Brenier. A computational fluid mechanics solution to the Monge-Kantorovich mass transfer problem. Numerische Mathematik, 84(3):375{393, 2000.
