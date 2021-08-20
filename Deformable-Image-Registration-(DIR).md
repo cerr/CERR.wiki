@@ -12,16 +12,48 @@ The resulting deformation mapping can be used to transform scans, label maps and
 
 ### Example
 ````matlab
+% Filename of base scan
+baseCerrFile = '/path/to/base/basePlanCfile.mat';
+
+% Filename of moving scan
+movCerrFile = '/path/to/base/movPlanCfile.mat';
+
+% Filename to save registered images
+registeredFileName = '/path/to/base/registeredPlanCfile.mat';
+
+% Plastimatch settings file
+% ---- settings files that uses alignment of centers of scan volumes.
+% Useful when initialTranslationXyzV is not passed to register_scans.m
+% plmSettingsFile = fullfile(getCERRPath,'ImageRegistration',...
+%     'plastimatch_command','bspline_register_cmd_dir.txt');
+
+% ---- settings files that uses initial input transform constructed by
+% passing initialTranslationXyzV to register_scans.m. Use this settings file
+% in order to pass initial translation tranform defined by passing 
+% initialTranslationXyzV to register_scans.m
+plmSettingsFile = fullfile(getCERRPath,'ImageRegistration',...
+    'plastimatch_command','plm_reg_settings_with_starting_transform.txt');
+
+
+% temporary directory for cerr/plastimatch i/o
+tmpDirPath = '/path/to/temp';
+
+% index of scan to be used in base and moving planC's
+baseScanNum = 1;
+movScanNum = 1;
+
+% Define structures to deform from moving to base scan
+strsToDeformC = {'Struct1','Struct2'};
+strCreationScanNum = baseScanNum;
+
 
 % Load base image as planC
-baseCerrFile = '/path/to/base/cerrfile.mat';
 planC = loadPlanC(baseCerrFile,tempdir);
 planC = updatePlanFields(planC);
 planC = quality_assure_planC(baseCerrFile,planC);
 indexS = planC{end};
  
 % Load moving image as planD
-movCerrFile = '/path/to/mov/cerrfile.mat';
 planD = loadPlanC(movCerrFile,tempdir);
 planD = updatePlanFields(planD);
 planD = quality_assure_planC(movCerrFile,planD);
@@ -32,22 +64,18 @@ indexSD = planD{end};
 
 % Define registration settings
 registration_tool = 'PLASTIMATCH';
-plmSettingsFile = '/path/to/plastimatch_registration_settings/plm_reg_settings_with_landmark_stiffness.txt';
 baseMask3M = [];
 movMask3M = [];
 threshold_bone = -800;
 inBspFile = '';
 outBspFile = '';
-tmpDirPath = '/path/to/temp/dir_registration_temp';
 algorithm = 'BSPLINE PLASTIMATCH';
  
 % Generate landmarks
-baseLandmarkStrC = {'DL_PERICARDIUM'};
-movLandmarkStrC = {'DL_PERICARDIUM'};
+baseLandmarkStrC = {''};
+movLandmarkStrC = {''};
  
 % Register planD to planC
-baseScanNum = scanNum;
-movScanNum  = scanNum;
 strBaseC = {planC{indexS.structures}.structureName};
 strMovC = {planD{indexSD.structures}.structureName};
 landmarkListM = [];
@@ -72,16 +100,27 @@ for iStr = 1:length(baseLandmarkStrC)
     landmarkListM(iStr,:,1) = [iStr-1, [-baseX,-baseY,-baseZ]*10];
     landmarkListM(iStr,:,2) = [iStr-1, [-movX,-movY,-movZ]*10];
 end
- 
+
+% Initial transform
+% Get center of scan volumes. This can be changed, for example, 
+% to get geometric centers to structures.
+[xV,yV,zV] = getScanXYZVals(planC{indexS.scan}(baseScanNum));
+xyzBaseV = [mean(xV), mean(yV), mean(zV)];
+[xV,yV,zV] = getScanXYZVals(planD{indexSD.scan}(movScanNum));
+xyzMovV = [mean(xV), mean(yV), mean(zV)];
+initialTranslationXyzV = xyzMovV - xyzBaseV;
+initialTranslationXyzV(1) = initialTranslationXyzV(1);
+initialTranslationXyzV(2) = -initialTranslationXyzV(2); %planC to mha coords
+initialTranslationXyzV(3) = -initialTranslationXyzV(3); %planC to mha coords
+
 % Invoke Registration
 planC = register_scans(planC, baseScanNum, planD, movScanNum,...
     algorithm, registration_tool, tmpDirPath, baseMask3M,...
     movMask3M, threshold_bone, plmSettingsFile, inBspFile,...
-    outBspFile, landmarkListM);
- 
+    outBspFile, landmarkListM, initialTranslationXyzV);
+
+
 % Warp structures from moving to the base scan (Note that scan is warped in register_scans.m
-strsToDeformC = {'Struct1','Struct2'};
-strCreationScanNum = scanNum;
  
 % Access the resulting defomration
 deformS = planC{indexS.deform}(end);
@@ -97,8 +136,13 @@ end
 % Invoke function to warp structures
 planC = warp_structures(deformS,strCreationScanNum,movStructNumsV,planD,planC,tmpDirPath);
 
+
+% Save planC
+planC = save_planC(planC,[],'passed',registeredFileName);
+
+
 ````
-Note: plmSettingsFile refers to file containing plastimatch settings. For example, here are [settings with landmark stiffness](https://github.com/cerr/CERR/blob/master/CERR_core/ImageRegistration/plastimatch_command/plm_reg_settings_with_landmark_stiffness.txt) 
+Note: plmSettingsFile refers to file containing plastimatch settings. These can be adjusted as per the image types. Users can choose from the [sample settings files](https://github.com/cerr/CERR/blob/master/CERR_core/ImageRegistration/plastimatch_command/plm_reg_settings_with_landmark_stiffness.txt) or use them as templates to adjust settings.
 
 ### Deformable Registration Software Links
 Plastimatch [https://plastimatch.org/](https://plastimatch.org/)
