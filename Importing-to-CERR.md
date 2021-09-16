@@ -52,8 +52,42 @@ The following code can be used to convert DICOM / RTOG files in a directory (inc
     zipFlag = 'No'; %Set to 'Yes' for compression to bz2 zip 
     mergeFlag = 'No'; %Set to 'Yes' to merge all scans into a single series
 
-    %Batch import
+    % For each sub-directory in srcDir, combine its contents into a planC.
+    srcDir --
+           dir1 ---
+               file1
+               file2
+               subdir1
+               subdir2
+           dir2 ---
+               ...
+               ...
+    dstDir (result of import) -- 
+           dir1.mat
+           dir2.mat
+
+    init_ML_DICOM
+    singleCerrFileFlag = 'no';
+    batchConvertWithSubDirs(srcDir,dstDir,zipFlag,mergeFlag,singleCerrFileFlag)
+
+    %For each sub-directory in srcDir, create separate planC's.
+    srcDir --
+           dir1 ---
+               file1
+               file2
+               subdir1
+               subdir2
+           dir2 ---
+               ...
+               ...
+    dstDir (result of import) -- 
+           dir1.mat
+           subdir1.mat
+           subdir2.mat
+           dir2.mat
+
     init_ML_DICOM;
     batchConvert (srcDir,dstDir,zipFlag,mergeFlag);
+
 ```
 This also generates a spreadsheet listing the conversion status for each file, placed in the output folder.
