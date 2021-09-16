@@ -111,8 +111,13 @@ Other optional fields include:
 
    Supported methods include:
 
-    * *getLargestConnComps*:  Returns 'n' largest connected components in structure mask. Parameters: numConnComponents (n). 
-    * *getLargestOverlappingComp*: Returns largest connected component that overlaps with input ROI (roiName). Parameters: roiName.
-    * *getSegInROI* : Returns intersection of structure with input ROI (roiName). Parameters: roiName.  
+    * *getLargestConnComps*:  Returns 'n' largest connected components in structure mask.  
+      Parameters: numCC (n). 
+    * *getLargestOverlappingComp*: Returns largest connected component that overlaps with input ROI (roiName).  
+      Parameters: roiName.
+    * *getSegInROI* : Returns intersection of structure with input ROI (roiName).  
+      Parameters: roiName.  
+    * *removeBackgroundFP* : Removes false positive detections outside the patient's outline.
+      Parameters: threshold (HU) (Intensity threshold used to identify background (air) voxels). 
       
     Custom post-processing can be applied by specifying the corresponding function name and parameters through the "method" and "params" fields, respectively. Custom functions should follow the signature `[outputMask3M, planC] = func_name(strNum,paramS,planC)`.
