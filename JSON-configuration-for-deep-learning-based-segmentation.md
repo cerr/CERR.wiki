@@ -59,7 +59,7 @@ Options 1-6 below are valid members of the "scan" field:
     
     For descriptions and examples of the cropping methods listed below, see section on [pre-processing methods](https://github.com/cerr/CERR/wiki/Image-preprocessing-for-deep-learning-based-segmentation). For further details, see [getMaskForModelConfig.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getMaskForModelConfig.m).
 
- | Method | Parameter name | Usage |
+ | Method | Parameters | Usage |
  |---------|----------|----------|
  `crop_fixed_amt` | `margins` | ` "margins" : [rowStart,rowEnd,colStart,colEnd,slcStart,slcEnd]`
  `crop_to_bounding_box` OR `crop_to_bounding_box_2d` | `label` | `"label" : L (numeric)`|
@@ -107,17 +107,20 @@ Other optional fields include:
 1. ***postProc***: List of parameter dictionaries (one per structure) for post-processing segmentations returned by DL models.    
           <blockquote>***Syntax**:   
           "postProc" : {"Struct1": [{"method": "method1", params" : {"param1": val1}}],   
-                        "Struct2": [{"method": "method2", params" : {"param2": val2}}]}*</blockquote>
+                        "Struct2": [{"method": "method2", params" : {"param2": val2}}]}*</blockquote>  
+   Supported methods and associated parameters are listed in the table below.  
 
-   Supported methods include:
+| Method | Parameters | Description | Usage |
+|--------|--------|------------------|--------|
+ `getLargestConnComps` | `numCC ` | Returns 'numCC' largest connected components in structure mask.| ` "numCC" : n (numeric)`
+ `getLargestOverlappingComp` | `roiName` |Returns largest connected component that overlaps with selected ROI.| `"roiName" : "str1"`|
+ `getSegInROI`| `roiName` |Returns intersection of auto-segmented structure with selected ROI.| `"roiName" : "str1"`|
+ `removeBackgroundFP` | `threshold` |Removes false positive detections outside the patient's outline. "threshold" (HU) is the intensity used to separate background (air) voxels.| `"threshold ": -400` |  
+  
+Additionally, custom post-processing can be applied by specifying the 
+corresponding function name and parameters through the "method" and "params" fields, respectively. Custom functions should follow the signature 
+`[outputMask3M, planC] = func_name(strNum,paramS,planC)`.  
+                   <blockquote>***Example**:   
+                     "postProc" : {"LungNodule": [{"method": "getLargestConnComps", "params" : {"numCC": 1}}]}*</blockquote>
 
-    * *getLargestConnComps*:  Returns 'n' largest connected components in structure mask.  
-      Parameters: numCC (n). 
-    * *getLargestOverlappingComp*: Returns largest connected component that overlaps with input ROI (roiName).  
-      Parameters: roiName.
-    * *getSegInROI* : Returns intersection of structure with input ROI (roiName).  
-      Parameters: roiName.  
-    * *removeBackgroundFP* : Removes false positive detections outside the patient's outline.
-      Parameters: threshold (HU) (Intensity threshold used to identify background (air) voxels). 
-      
-    Custom post-processing can be applied by specifying the corresponding function name and parameters through the "method" and "params" fields, respectively. Custom functions should follow the signature `[outputMask3M, planC] = func_name(strNum,paramS,planC)`.
+For additional examples, see [segmentation model configurations](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations).
