@@ -1,4 +1,4 @@
-Temporal changes in MR signal intensity after contrast injection produce a dynamic curve S(t) at each voxel. The relative signal enhancement (RSE) at time **t** after contrast uptake is computed by normalizing with respect to signal baseline (S0):
+Temporal changes in MR signal intensity after contrast injection produce a dynamic curve S(t) at each voxel. The relative signal enhancement (RSE) at time *t* after contrast uptake is computed by normalizing with respect to signal baseline (S0):
 
 RSE = (S(t) - S0)/ S0
 
