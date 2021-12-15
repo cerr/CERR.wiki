@@ -1,3 +1,10 @@
+Temporal changes in MR signal intensity after contrast injection produce a dynamic curve S(t) at each voxel. The relative signal enhancement (RSE) at time **t** after contrast uptake is computed by normalizing with respect to signal baseline (S0):
+
+RSE = (S(t) - S0)/ S0
+
+S0 is computed by averaging signal intensities prior to the start of contrast uptake. 
+
+## Semi-quantitative DCE-MR imaging metrics 
 CERR provides tools to compute semi-quantitative DCE-MR imaging metrics from the relative signal enhancement (RSE) curve. The following parameters are supported:
 
 
