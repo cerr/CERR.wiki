@@ -2,7 +2,7 @@ Temporal changes in MR signal intensity after contrast injection produce a dynam
 
        RSE = (S(t) - S(0))/ S(0)
 
-*S0* is computed by averaging signal intensities prior to the start of contrast uptake. 
+*S(0)* is computed by averaging signal intensities prior to the start of contrast uptake. 
 
 ## Semi-quantitative DCE-MR imaging metrics 
 CERR provides tools to compute semi-quantitative DCE-MR imaging metrics from the relative signal enhancement (RSE) curve. The following parameters are supported:
