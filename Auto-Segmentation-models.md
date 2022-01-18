@@ -7,7 +7,7 @@ CERR includes a library of deep Learning-based auto-segmentation models. The mod
 |   LUNG    |  CT|  Nodules     |incremental MRRN, Keras, Tensorflow     | Jiang et al, IEEE Transactions on Medical Imaging, 38(1): 134 – 144  https://doi.org/10.1109/TMI.2018.2857800 | CT_Lung_incrMRRN |
 |   Prostate    |  MRI  | Bladder, Prostate and Seminal Vesicles (CTV), Penile Bulb, Rectum, Urethra and Rectal Spacer     |DeepLabV3+, Tensorflow-GPU     | Elguindi et al, Physics and Imaging in Radiation Oncology, Vol.12, pp. 80-86, 2019, https://doi.org/10.1016/j.phro.2019.11.006  | MR_Prostate_DeepLab |
 |   Head & Neck    |  CT  | Parotids (left, right),  Submandibulars (left, right), Mandible and Brain Stem     |Self Attention, Pytorch     |   Jiang et al, https://arxiv.org/abs/1909.05054  | CT_HeadAndNeck_SelfAttention |
-|   Head & Neck    |  CT  | Masseters (left, right),  medial pterygoids (left, right), pharyngeal constrictor muscle and larynx     |DeepLabV3+, Pytorch     |   Iyer et al, https://www.biorxiv.org/content/10.1101/772178v2.full  | CT_ChewingStructures_DeepLabV3, CT_Larynx_DeepLabV3, CT_PharyngealConstrictor_DeepLabV3 <br><br> [Colab notebook](https://github.com/cerr/CT_SwallowingAndChewing_DeepLabV3/blob/master/demo_DLseg_swallowing_and_chewing_structures.ipynb)   |
+|   Head & Neck    |  CT  | Masseters (left, right),  medial pterygoids (left, right), pharyngeal constrictor muscle and larynx     |DeepLabV3+, Pytorch     |   Iyer et al, https://doi.org/10.1088/1361-6560/ac4000  | CT_ChewingStructures_DeepLabV3, CT_Larynx_DeepLabV3, CT_PharyngealConstrictor_DeepLabV3 <br><br> [Colab notebook](https://github.com/cerr/CT_SwallowingAndChewing_DeepLabV3/blob/master/demo_DLseg_swallowing_and_chewing_structures.ipynb)   |
 
 ## Usage
 
