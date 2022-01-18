@@ -20,8 +20,8 @@ various pre-processing options (including cropping, resizing, and populating ima
 
    **Required sub-fields**
    * ***identifier***  :  Identifiers are used to determine the series to be exported. Supported identifiers include "imageType" ("CT 
-                        SCAN" or "MR SCAN"), "seriesDescription", "scanType", and "scanNum". For further details, see 
-                        [getScanNumFromIdentifiers.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getScanNumFromIdentifiers.m).  
+                        SCAN" or "MR SCAN"), "seriesDescription", "scanType", "scanNum", and "assocStructure". For further details, see 
+                        [getScanNumFromIdentifiers.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getScanNumFromIdentifiers.m). Derived images (filtered/registered using this pipeline) can be identified by setting the "filtered" or "warped" flags (default: 0 (off)).
   
    Sub-fields with parameters used in image pre-processing ( ***"resample"***, ***"crop"***, ***"resize"***, ***"view"***, and 
  ***"channels"***)  are optional. 
@@ -39,15 +39,37 @@ various pre-processing options (including cropping, resizing, and populating ima
                                    {"structureName" : "structName2", "value" : 2}]"    
           (b) "strNameToLabelMap": "labelMapFileName.json"*</blockquote>
 
-### Optional settings
+## Optional settings
 
-Options 1-6 below are valid members of the "scan" field: 
+### Pre-processing settings
+The following optional parameters are used to specify pre-processing operations applicable to the input scans.
+
+- <ins>**Settings applied across input scans**</ins>:
+
+1. ***filter*** : Dictionary specifying "imageType" (any of the [supported](https://github.com/cerr/CERR/wiki/Texture-calculation) image filters) along with required parameters.
+
+2. ***register*** : Dictionary of parameters for image registration. Required sub-fields include:`baseScan`, `movingScan`, (registration) `tool`, and`method`. `inputCmdFile` and `copyStr` may also be specified. Base and moving scans are specified through supported identifiers, with the optional addition of a binary `filtered` flag (default:0) if using the result of the previous "filter" stage. 
+
+    * *baseScan*: Dictionary specifying "identifier" and (optional) "filtered" flag.          
+    * *movingScan*: Dictionary specifying "identifier" and (optional) "filtered" flag.                         
+    * *tool*: Define registration tool: "plastimatch","elastix","ants", or "custom"
+    * *method*: "align center", "rigid", "bspline", "demons plastimatch"
+    * *inputCmdFile*: Path to text file containing registration commands. 
+    * *copyStr*: List of structures to deform from moving to base scan frame of reference.  
+          <blockquote>***Example**:   
+          "register" : {"baseScan": {"identifier":{"name":"value", "filtered":1}},  
+          "movingScan":{"identifier":{"name":"value", "filtered":0}},  
+          "tool": "plastimatch",  
+          "method": "rigid",  
+          "inputCmdFile":"[plastimatch_command/plm_reg_settings_with_starting_transform.txt](https://github.com/cerr/CERR/blob/master/CERR_core/ImageRegistration/plastimatch_command/plm_reg_settings_with_starting_transform.txt)",     
+          "copyStr":["Str1","Str2"]}*</blockquote>  
+   
+- <ins>**Settings for individual input scans**</ins>:  
 
 1. ***required*** : Indicate if scan volume is strictly required ("yes" by default) or optional ("no"). 
 2. ***view*** : List of output image orientations. Supported options: "axial" (default), "sagittal", "coronal" or combination.  
                     *E.g.* Single view:  "view" : ["axial"],  
                            Multi-view: "view" = ["axial","sagittal"],
-
 3. ***resample***      : Dictionary of resampling parameters with fields:  
     * *resolutionXCm, resolutionYcm, resolutionZCm*: Voxel dimensions in cm.  
     * *method*  : Supported methods include "sinc", "linear", "cubic", "spline", "makima", "nearest", and "none". (default). 
@@ -68,11 +90,10 @@ Options 1-6 below are valid members of the "scan" field:
  `crop_pt_outline` OR `crop_pt_outline_2d` | Required: `outlineThreshold`, `structureName`</br> | `"outlineThreshold": N` (HU),<br> `"structureName": "outlineStrName"`</br> |
  `crop_sup_inf` | - | - |
  `custom method (specify function name)` | - | - |
- `none` | - | - |
-
-          To save the ROI mask(s) returned by the selected cropping method(s) to planC (including auto-generated patient outline), include the 
+ `none` | - | - |  
+  
+To save the ROI mask(s) returned by the selected cropping method(s) to planC (including auto-generated patient outline), include the 
           following under "params":
-
 <blockquote>
 
           "saveStrToPlanCFlag": 1,  
@@ -85,21 +106,21 @@ Options 1-6 below are valid members of the "scan" field:
 
 6. ***channels*** : Dictionary of parameters for populating image channels. 
     For each channel, the following fields may be specified:
-    * *imageType*: Valid options include "original" (default) or any of the [supported](https://github.com/cerr/CERR/wiki/Texture-calculation) image filters along with required parameters.
-    * *slice* : Supported options include "current", "current-n" for the 'n'th slice above the current slice, and "current+n", for the 'n'th slice below the current slice.  
+    * ***imageType***: Valid options include "original" (default) or any of the [supported](https://github.com/cerr/CERR/wiki/Texture-calculation) image filters along with required parameters.
+    * ***slice*** : Supported options include "current", "current-n" for the 'n'th slice above the current slice, and "current+n", for the 'n'th slice below the current slice.  
           <blockquote>***Syntax**:   
           "channels":{"imageType": validType, "slice": validSlice}*</blockquote>
   
     Optional input:
     * ***"intensityOutsideMask***: Replace intensities outside the region of interest (structure used in cropping) with user-specified value. E.g.: "intensityOutsideMask" : {"val": 0},
 
-Other optional fields include:          
+<ins>Other optional fields</ins>:          
 
-7. ***modelInputFormat, modelOutputFormat*** : Data formats input to & output by the segmentation model. Supported options: "NRRD","H5"(default).
+1. ***modelInputFormat, modelOutputFormat*** : Data formats input to & output by the segmentation model. Supported options: "NRRD","H5"(default).  
 
-8. ***exportedFilePrefix*** : Prefix for exported H5 file names. Default: "inputFileName".
+2. ***exportedFilePrefix*** : Prefix for exported H5 file names. Default: "inputFileName".  
 
-9. ***passedScanDim*** : May be '2D' (one H5 file per scan slice) or '3D' (one NIfTI/NRRD/H5 file per scan volume).  
+3. ***passedScanDim*** : May be '2D' (one H5 file per scan slice) or '3D' (one NIfTI/NRRD/H5 file per scan volume).  
      *Note*: (1) passedScanDim is assumed to be '3D' for 'NIfTI' or 'NRRD' model I/O formats.   
              (2)  If multiple channels are specified, passedScanDim must be '2D'. This produces one 3D (multi-channel) H5 file per slice.
 
@@ -117,10 +138,15 @@ Other optional fields include:
  `getSegInROI`| `roiName` |Returns intersection of auto-segmented structure with selected ROI.| `"roiName" : "str1"`|
  `removeBackgroundFP` | `threshold` |Removes false positive detections outside the patient's outline. "threshold" (HU) is the intensity used to separate background (air) voxels.| `"threshold ": -400` |  
   
-Additionally, custom post-processing can be applied by specifying the 
-corresponding function name and parameters through the "method" and "params" fields, respectively. Custom functions should follow the signature 
-`[outputMask3M, planC] = func_name(strNum,paramS,planC)`.  
+Additionally, custom post-processing can be applied by specifying the corresponding function name and parameters through the "method" and "params" fields, respectively. Custom functions should follow the signature `[outputMask3M, planC] = func_name(strNum,paramS,planC)`.
                    <blockquote>***Example**:   
                      "postProc" : {"LungNodule": [{"method": "getLargestConnComps", "params" : {"numCC": 1}}]}*</blockquote>
 
+2. ***inputStrNameToLabelMap*** : For models requiring input label maps, structure names, associated scan identifiers and labels are specified.  
+        <blockquote>***Syntax**:   
+                     "inputStrNameToLabelMap" :[{"structureName": "Str1","value": 1,
+                      "assocScanIdentifier":{"scan_identifier":"value"}},  
+                     {"structureName": "Str2","value": 2, "assocScanIdentifier":{"scan_identifier":"value"}}]*</blockquote>  
+
+## Sample configuration files
 For additional examples, see [segmentation model configurations](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations).
