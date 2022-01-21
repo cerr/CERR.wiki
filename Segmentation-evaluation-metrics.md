@@ -1,4 +1,4 @@
-CERR provides functions to compute various similarity metrics for evaluating segmentations, viz., Dice similarity coefficient (DSC), Hausdorff distance (HD), and deviance.
+CERR provides functions to compute various similarity metrics for evaluating segmentations, viz., Dice similarity coefficient (DSC), Hausdorff distance (HD), deviance, and added path length (APL)<sup>[1]</sup>.
 
 ### DSC
 ```matlab
@@ -36,7 +36,7 @@ deviance = calc_deviance(trueStructNum,testStructNum,tolMargin,planC)
 
 
 ### Surface dice similarity metric<sup>[1]</sup>
-CERR  provides wrappers to the [DeepMind library](https://github.com/deepmind/surface-distance) for computing surface distance-based performance metrics for segmentation tasks.
+Additionally, wrappers to the [DeepMind library](https://github.com/deepmind/surface-distance) for computing surface distance-based performance metrics for segmentation tasks are provided.
 
 ```matlab
 global planC
