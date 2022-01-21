@@ -1,4 +1,4 @@
-CERR provides functions to compute various similarity metrics for evaluating segmentations, viz., Dice similarity coefficient (DSC), Hausdorff distance (HD), deviance, and added path length (APL)<sup>[1]</sup>.
+CERR provides functions to compute similarity metrics between segmentations, viz., Dice similarity coefficient (DSC), Hausdorff distance (HD), deviance, and added path length (APL)<sup>[1]</sup>.
 
 ### DSC
 ```matlab
@@ -9,20 +9,20 @@ structNum2 = 2;
 dice = calc_DiceMetric(structNum1,structNum2,planC);
 ```
 
-### 95th percentile HD
+### 95<sup>th</sup> percentile HD (HD<sub>95</sub>)
 ```matlab
 global planC
 %Provide structure nos. for comparison
 structNum1 = 1;
 structNum2 = 2;
-hd95 = calc_HausdorffMetric(structNum1,structNum2,planC);
+hd95 = calc_HausdorffMetric(structNum1,structNum2,planC); %Returns HD95 in cm
 ```
 
 ### Deviance
 Deviance is the ratio of the volume of the true structure in excess of the test structure + the excess volume of the test structure over the true
 structure to the volume of the true structure.
 
-* **Margin of tolerance**: The true structure is expanded and contracted (in 3D) by a user-specified margin while computing the excess volume of the true (test) structure over the test(true) structure. 
+* **Margin of tolerance**: The true structure is expanded and contracted (in 3D) by a user-specified margin (cm) while computing the excess volume of the true (test) structure over the test(true) structure. 
 
 ```matlab
 global planC
@@ -33,7 +33,6 @@ testStructNum = 2;
 tolMargin = 0.1;
 deviance = calc_deviance(trueStructNum,testStructNum,tolMargin,planC)
 ```
-
 
 ### Surface dice similarity metric<sup>[1]</sup>
 Additionally, wrappers to the [DeepMind library](https://github.com/deepmind/surface-distance) for computing surface distance-based performance metrics for segmentation tasks are provided.
