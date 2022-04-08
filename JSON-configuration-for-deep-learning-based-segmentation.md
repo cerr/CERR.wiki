@@ -116,7 +116,7 @@ To save the ROI mask(s) returned by the selected cropping method(s) to planC (in
 
 <ins>Other optional fields</ins>:          
 
-1. ***modelInputFormat, modelOutputFormat*** : Data formats input to & output by the segmentation model. Supported options: "NRRD","H5"(default).  
+1. ***modelInputFormat, modelOutputFormat*** : Data formats input to & output by the segmentation model. Supported options: "NRRD","NIFTI","H5"(default).  
 
 2. ***exportedFilePrefix*** : Prefix for exported H5 file names. Default: "inputFileName".  
 
