@@ -20,11 +20,12 @@ various pre-processing options (including cropping, resizing, and populating ima
 
    **Required sub-fields**
    * ***identifier***  :  Identifiers are used to determine the series to be exported. Supported identifiers include "imageType" ("CT 
-                        SCAN" or "MR SCAN"), "seriesDescription", "scanType", "scanNum", and "assocStructure". For further details, see 
-                        [getScanNumFromIdentifiers.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getScanNumFromIdentifiers.m). Derived images (filtered/registered using this pipeline) can be identified by setting the "filtered" or "warped" flags (default: 0 (off)).
-  
-   Sub-fields with parameters used in image pre-processing ( ***"resample"***, ***"crop"***, ***"resize"***, ***"view"***, and 
- ***"channels"***)  are optional. 
+                        SCAN" or "MR SCAN"), "seriesDescription", "scanType", "scanNum", "scanDate" ("first" or "last") and "assocStructure" (list of structure names or "none"). Derived images (filtered/registered) generated using this pipeline can be selected by setting the "filtered" or "warped" flags (default: 0 (off)). For further details, see [getScanNumFromIdentifiers.m](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/getScanNumFromIdentifiers.m)
+          <blockquote>***Syntax**:   
+          "identifier":{"identifier_name": "value",  "warped" : 1,  "filtered" : 1}"*</blockquote>      
+        
+   **Optional sub-fields** containing parameters for image pre-processing (***"filter"***, ***"register"***, ***"resample"***, ***"crop"***, ***"resize"***, ***"view"***, and 
+ ***"channels"***) are described below.
    
  * **<ins>For training only</ins>**
 
@@ -114,8 +115,8 @@ To save the ROI mask(s) returned by the selected cropping method(s) to planC (in
     Optional input:
     * ***"intensityOutsideMask***: Replace intensities outside the region of interest (structure used in cropping) with user-specified value. E.g.: "intensityOutsideMask" : {"val": 0},
 
-<ins>Other optional fields</ins>:          
-
+### Data export settings
+     
 1. ***modelInputFormat, modelOutputFormat*** : Data formats input to & output by the segmentation model. Supported options: "NRRD","NIFTI","H5"(default).  
 
 2. ***exportedFilePrefix*** : Prefix for exported H5 file names. Default: "inputFileName".  
@@ -124,11 +125,13 @@ To save the ROI mask(s) returned by the selected cropping method(s) to planC (in
      *Note*: (1) passedScanDim is assumed to be '3D' for 'NIfTI' or 'NRRD' model I/O formats.   
              (2)  If multiple channels are specified, passedScanDim must be '2D'. This produces one 3D (multi-channel) H5 file per slice.
 
-* **<ins>For inference only</ins>**
-1. ***postProc***: List of parameter dictionaries (one per structure) for post-processing segmentations returned by DL models.    
+### Other supported fields (for inference only)  
+
+1. ***postProc***: List of parameter dictionaries (one per structure) for post-processing segmentations returned by DL models.      
           <blockquote>***Syntax**:   
           "postProc" : {"Struct1": [{"method": "method1", params" : {"param1": val1}}],   
                         "Struct2": [{"method": "method2", params" : {"param2": val2}}]}*</blockquote>  
+
    Supported methods and associated parameters are listed in the table below.  
 
 | Method | Parameters | Description | Usage |
@@ -138,15 +141,15 @@ To save the ROI mask(s) returned by the selected cropping method(s) to planC (in
  `getSegInROI`| `roiName` |Returns intersection of auto-segmented structure with selected ROI.| `"roiName" : "str1"`|
  `removeBackgroundFP` | `threshold` |Removes false positive detections outside the patient's outline. "threshold" (HU) is the intensity used to separate background (air) voxels.| `"threshold ": -400` |  
   
-Additionally, custom post-processing can be applied by specifying the corresponding function name and parameters through the "method" and "params" fields, respectively. Custom functions should follow the signature `[outputMask3M, planC] = func_name(strNum,paramS,planC)`.
-                   <blockquote>***Example**:   
-                     "postProc" : {"LungNodule": [{"method": "getLargestConnComps", "params" : {"numCC": 1}}]}*</blockquote>
+Additionally, custom post-processing can be applied by specifying the corresponding function name and parameters through the "method" and "params" fields, respectively. Custom functions should follow the signature `[outputMask3M, planC] = func_name(strNum,paramS,planC)`.  
 
-2. ***inputStrNameToLabelMap*** : For models requiring input label maps, structure names, associated scan identifiers and labels are specified.  
-        <blockquote>***Syntax**:   
-                     "inputStrNameToLabelMap" :[{"structureName": "Str1","value": 1,
-                      "assocScanIdentifier":{"scan_identifier":"value"}},  
-                     {"structureName": "Str2","value": 2, "assocScanIdentifier":{"scan_identifier":"value"}}]*</blockquote>  
+***Example***:     
+             "postProc" : {"LungNodule": [{"method": "getLargestConnComps", "params" : {"numCC": 1}}]}  
+
+2. ***inputStrNameToLabelMap*** : For models requiring input label maps, structure names, associated scan identifiers and labels are specified.
+         <blockquote>***Syntax**:   
+     "inputStrNameToLabelMap" :[{ "structureName" : "Str1", "value" : 1, "assocScanIdentifier": { "scan_identifier" : "value" }},  
+                                {"structureName": "Str2","value": 2, "assocScanIdentifier":{"scan_identifier":"value"}}]*</blockquote>    
 
 ## Sample configuration files
 For additional examples, see [segmentation model configurations](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations).
