@@ -61,35 +61,44 @@ Dosimetric models are defined using JSON-format files, which are converted to pa
    ```matlab  
 
       global planC;
-      binWidth = 0.05;
+      binWidth = 0.05;      % DVH bin width
+      numFrx = 15;          % No. fractions delivered
       CERRpath = getCERRPath;
 
-      %Example 1 : Wijsman Esophagitis model
-
+      %% Example 1 : Wijsman Esophagitis model
+ 
+      %Read model parameters
       modelPath = fullfile(CERRpath,'ModelImplementationLibrary\DosimetricModels\Models\Esophagitis (Wijsman).json');
       modelS = loadjson(modelPath);
       paramS = modelS.parameters;
+
+      % Calc. DVH
       structNum = 1; %Structure no. corresponding to esophagus
       planNum = 1;   
-
       [dosesV,volsV] = getDVH(structNum,planNum,planC);
       [doseBinsV,volHistV] = doseHist(dosesV,volsV,binWidth); 
-      ntcp =  feval(modelS.function,paramS,doseBinsV,volHistV);
+
+      % Fractionation correction
+      correctedDoseC = frxCorrectROE(modelS,structNum,numFrx,{doseBinsV});
+      correctedDoseV = correctedDoseC{1};
+      ntcp =  feval(modelS.function,paramS,correctedDoseV,volHistV);
 
 
-      %Example 2 : Appelt Pneumonitis model
+      %% Example 2 : Appelt Pneumonitis model
 
+      %Read model parameters
       modelPath = fullfile(CERRpath,'ModelImplementationLibrary\DosimetricModels\Models\Pneumonitis (Appelt).json');
       modelS = loadjson(modelPath);
       paramS = modelS.parameters;
-      structNum = 2; %Structure no. corresponding to Lung-GTV
-      planNum = 1;   
 
-      %-- E.g. altering model parameters via code---
+      % E.g. altering model parameters via code:
       % For a former smoker aged > 63 years:
       paramS.formerSmoker.val = 1;
       paramS.over63yrs.val = 1;
 
+      % Calc. DVH
+      structNum = 2; %Structure no. corresponding to Lung-GTV
+      planNum = 1;   
       [dosesV,volsV] = getDVH(structNum,planNum,planC);
       [doseBinsV,volHistV] = doseHist(dosesV,volsV,binWidth); 
       ntcp =  feval(modelS.function,paramS,doseBinsV,volHistV);
