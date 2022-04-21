@@ -49,6 +49,6 @@ scanInfoS.sliceThickness = [sliceThicknessV,sliceThicknessV(end)];
 % Add resampled mask to planC
 planC = scan2CERR(outScan3M,'scan1_resampled','',scanInfoS,'',planC);
 newScanNum = length(planC{indexS.scan});
-strName = 'heart_resampled';
+strName = 'struct_resampled';
 planC = maskToCERRStructure(outMask3M,0,newScanNum,strName,planC);
 ```
