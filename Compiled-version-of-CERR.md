@@ -9,7 +9,7 @@ Any CERR routine can be compiled  as follows:
 % Add CERR to Matlab path
 addpath(genpath('/path/to/CERR'))
 
-% Location of target exceutable
+% Location of target executable
 compileDir = '/path/to/target_executable_dir';
 
 % Additional dependencies not directly referencedin CERR software. These might have been invoked using the eval function.
