@@ -4,7 +4,26 @@ The first step is to download the "master" branch of CERR. This can be done usin
 
 ` git clone git@github.com:cerr/CERR.git --branch master --single-branch `
 
-After downloading the "master" branch, follow the steps listed below to generate the CERR Exceutable file.
+Any CERR routine can be compiled  as follows:
+````
+% Location of CERR
+addpath(genpath('/path/to/CERR'))
+
+% Location of target exceutable
+compileDir = '/path/to/target_executable_dir';
+
+% Additional dependencies not directly referencedin CERR software. These might have been invoked using the eval function.
+dirS = dir(fullfile(getCERRPath,'Contouring/customProcessing/*.m'));
+addFuncC = {dirS.name};
+
+% To compile the DL segmentation wrapper
+compile_func('runSegClinic.m',compileDir,addFuncC);
+
+% To compile CERR GUI
+compile_func('CERR.m',compileDir,addFuncC);
+````
+
+The above steps can also be performed from Matlab GUI as follows.
 
 1. Fire up Matlab. Go to the "Apps" tab at the top and click on "Application Compiler". This opens a new window.
 2. In the Application Compiler Window, select the "+" sign at the top and browse to the "CERR.m" file in the CERR 
@@ -23,7 +42,7 @@ Here's a video of the entire process (View in full screen and HD):
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=bDcj4TfS1Vo" target="_blank"><img src="http://img.youtube.com/vi/bDcj4TfS1Vo/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
 
 
-Note that it might take couple of minutes for the CERR GUI to load, if this is the first time you are invoking `!CERR`. Subsequent calls to the executable should be fast to load the GUI.
+Note that it might take a couple of minutes for the CERR GUI to load, if this is the first time you are invoking `!CERR`. Subsequent calls to the executable should be fast to load the GUI.
 
 
 ### Deploying the compiled version
