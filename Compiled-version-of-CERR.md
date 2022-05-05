@@ -6,7 +6,7 @@ The first step is to download the "master" branch of CERR. This can be done usin
 
 Any CERR routine can be compiled  as follows:
 ````
-% Location of CERR
+% Add CERR to Matlab path
 addpath(genpath('/path/to/CERR'))
 
 % Location of target exceutable
