@@ -1,5 +1,5 @@
 ## Requirements
-
+* CERR
 * Python
 * Compatible Simple ITK package
 
@@ -19,5 +19,3 @@ strNum = 1;
 configFilePath = '/path/to/config.json';
 planC = generateTextureMapFromPlanC(planC,strNum,configFilePath );
 ```
-
-## Usage 
