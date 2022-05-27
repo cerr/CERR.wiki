@@ -3,6 +3,7 @@ CERR provides a [wrapper](https://github.com/cerr/CERR/blob/31fea0881d4e4c8652d1
 ## Requirements
 * CERR
 * Python [compatible with Matlab version](https://www.mathworks.com/content/dam/mathworks/mathworks-dot-com/support/sysreq/files/python-compatibility.pdf)
+* [NumPy](https://numpy.org/install/)
 * [SimpleITK](https://simpleitk.readthedocs.io/en/master/gettingStarted.html#python-binary-files) 
 
 ## Usage
