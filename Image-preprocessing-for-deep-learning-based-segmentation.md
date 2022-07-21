@@ -89,7 +89,7 @@ Original H&N CT image             |  Crop to bounding box around patient outline
 ## Configuring pre-processing parameters
 
 Pre-processing parameters are defined through JSON-format configuration files. 
-* [Settings](https://github.com/cerr/CERR/wiki/Building-Deep-Learning-Segmentation-Models)
+* [Settings](https://github.com/cerr/CERR/wiki/JSON-configuration-for-deep-learning-based-segmentation)
 * Examples 
   * [basic settings](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/sample_train_params.json) for building segmentation models 
   * [advanced settings](https://github.com/cerr/CERR/blob/testing/CERR_core/DLSegmentationTraining/sample_train_params_advanced.json) for building segmentation models 
