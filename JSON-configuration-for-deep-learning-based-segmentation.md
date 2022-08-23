@@ -50,7 +50,7 @@ various pre-processing options (including cropping, resizing, and populating ima
 
 ## Optional settings
 
-### Pre-processing settings
+### For pre-processing 
 The following optional parameters are used to specify pre-processing operations applicable to the input scans.
 
 - <ins>**Settings applied across input scans**</ins>:
@@ -123,17 +123,17 @@ To save the ROI mask(s) returned by the selected cropping method(s) to planC (in
     Optional input:
     * ***"intensityOutsideMask***: Replace intensities outside the region of interest (structure used in cropping) with user-specified value. E.g.: "intensityOutsideMask" : {"val": 0},
 
-### Data export settings
+### For data export 
      
 1. ***modelInputFormat, modelOutputFormat*** : Data formats input to & output by the segmentation model. Supported options: "NRRD","NIFTI","H5"(default).  
 
 2. ***exportedFilePrefix*** : Prefix for exported H5 file names. Default: "inputFileName".  
 
-3. ***passedScanDim*** : May be '2D' (one H5 file per scan slice) or '3D' (one NIfTI/NRRD/H5 file per scan volume).  
-     *Note*: (1) passedScanDim is assumed to be '3D' for 'NIfTI' or 'NRRD' model I/O formats.   
-             (2)  If multiple channels are specified, passedScanDim must be '2D'. This produces one 3D (multi-channel) H5 file per slice.
+3. ***passedScanDim*** : May be "2D" (one H5 file per scan slice) or "3D" (one NIfTI/NRRD/H5 file per scan volume).  
+     *Note*: (1) passedScanDim is assumed to be "3D" for NIfTI or NRRD model I/O formats.   
+             (2)  If multiple channels are specified, passedScanDim must be "2D". This produces one 3D (multi-channel) H5 file per slice.
 
-## Output fields 
+## Output settings
 
 Optional fields for inference only:
 
