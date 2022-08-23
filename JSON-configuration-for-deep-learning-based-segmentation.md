@@ -24,8 +24,8 @@ various pre-processing options (including cropping, resizing, and populating ima
 
 
 ## I/O
-* Valid input types: **scan**, **structure**
-* Valid output types: **labelMap**  
+* Supported input types: "scan", "structure"
+* Supported output types: "labelMap"  
 
 
 ## Required input settings
