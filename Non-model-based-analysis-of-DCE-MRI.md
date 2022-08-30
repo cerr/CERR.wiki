@@ -33,14 +33,15 @@ The CERR archive must contain only the relevant DCE-MR images to be analyzed, al
 ```matlab
   
 global planC;
-strNum = 1;          %Structure of interest
-createMapsFlag = 1;  % Set flag to generate parametr maps for visualization
+strNum = 1;          % Structure of interest.
+shift  = [];         % No. time points to start of uptake. Leave empty for interactive selection.
+createMapsFlag = 1;  % Set flag to generate parameter maps for visualization.
                      % Set to 0 to turn off. 
 
 %Example-1 (using default settings)
 
 % Compute parameters
-[planC,statT] = getSemiQuantMetricsForDCEMR(planC,strNum,...
+[planC,statT] = getSemiQuantMetricsForDCEMR(planC,strNum,shift,...
     createMapsFlag);
 
 %Example-2 (with optional inputs)
@@ -55,7 +56,7 @@ filtV =  [fSize,fSigma];  %Parameters (filter size & sigma) for spatial smoothin
                           %Note: Default: no smoothing if filtV is not specified.
   
 %Compute parameters        
-[planC, statT] = getSemiQuantMetricsForDCEMR(planC,strNum,...
+[planC, statT] = getSemiQuantMetricsForDCEMR(planC,strNum,shift,...
     createMapsFlag,tempSmoothFlag,resampFlag,filtV);
 ```
 
