@@ -4,7 +4,7 @@
 | ------------- |:-------------:|:-------------:|-------------:|
 |  LKB    |  ![](https://github.com/cerr/wiki-images/blob/2de74cd58288fecf5cd0c4b9e46e58c43b48c589/eqn_LKB.png)  | Rectal bleeding<sup>[1]</sup>,<br> late urinary toxicity<sup>[2]</sup>, <br>late urinary toxicity post SBRT<sup>[3]</sup>,<br> Radiation-induced liver disease<sup>[4]</sup> |Prostate<br><br><br>  Abdomen/lung  |
 |   Linear   |  <img src ="https://github.com/cerr/wiki-images/blob/31bc9c099111eabf1a3046b2e80d95789b6fbf05/eqn_linear.png" height="30">| Erectile dysfunction<sup>[5]</sup>  | Prostate |
-|   Logistic  |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_logistic.png)  | Esophagitis<sup>[6-8]</sup>,<br> dysphagia<sup>[9]</sup>,<br> TCP<sup>[10]</sup>  | Lung |
+|   Logistic  |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_logistic.png)  | Esophagitis<sup>[6-8]</sup>,<br> dysphagia<sup>[9]</sup>, Lobar Stenosis,<br> Pulmonary toxicity<sup>[18]</sup>, <br> Radiation pneumonitis,<br> TCP<sup>[10]</sup>  | Lung |
 |   Biexponential    |  ![](https://github.com/cerr/wiki-images/blob/master/eqn_biexp.png)  | Xerostomia<sup>[11]</sup>  | Head and neck |
 |  |  |  |  |
 | **Others** |   |   |   |  
@@ -155,3 +155,5 @@ Dosimetric models are defined using JSON-format files, which are converted to pa
 16. Oh, J. H. (2018).  
 
 17. Walsh, S., Roelofs, E., Kuess, P., Lambin, P., Jones, B., Georg, D., & Verhaegen, F. (2016). A validated tumor control probability model based on a meta‐analysis of low, intermediate, and high‐risk prostate cancer patients treated by photon, proton, or carbon‐ion radiotherapy. Medical physics, 43(2), 734-747.  
+
+18. Tekatli H., Duijm M., Oomen-de Hoop E., Verbakel W., Schillemans W., Slotman B.J., Nuyttens J.J., Senan S. Normal Tissue Complication Probability Modeling of Pulmonary Toxicity After Stereotactic and Hypofractionated Radiation Therapy for Central Lung Tumors. Int J Radiat Oncol Biol Phys. 2018 Mar 1;100(3):738-747. doi: 10.1016/j.ijrobp.2017.11.022. Epub 2017 Nov 21. PMID: 29413285.
