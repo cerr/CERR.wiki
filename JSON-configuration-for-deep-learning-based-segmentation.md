@@ -96,7 +96,8 @@ The following optional parameters are used to specify pre-processing operations 
  `crop_to_bounding_box` OR `crop_to_bounding_box_2d` | `label` | `"label" : L (numeric)`|
  `crop_to_st` OR `crop_to_str_2d`| `structureName` | `"structureName" : "str1"`|
  `crop_around_center` | `margins` | `"margins": [numRows,numCols]` |
- `crop_pt_outline` OR `crop_pt_outline_2d` | Required: `outlineThreshold`, `structureName`</br> | `"outlineThreshold": N` (HU),<br> `"structureName": "outlineStrName"`</br> |
+ `crop_around_structure_center` | `structureName`,`margins` | `"structureName" : "str1"`, </br> `"margins": [numRows,numCols]` </br> |
+ `crop_pt_outline` OR `crop_pt_outline_2d` | Required: `outlineThreshold`, `structureName`</br> | `"outlineThreshold": N` (HU),<br> `"structureName": "outlineStrName"`c |
  `crop_sup_inf` | - | - |
  `custom method (specify function name)` | - | - |
  `none` | - | - |  
