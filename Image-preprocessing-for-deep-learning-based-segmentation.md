@@ -4,7 +4,7 @@ The available pre-processing options for building and deploying deep learning-ba
  CERR's image pre-processing pipeline supports resampling to smoothly interpolate images to the voxel resolution (in cm) specified by the user through any of the following methods: sinc, linear, cubic, spline, makima, nearest.
 
  ### B. Cropping
- The following cropping methods are supported: "crop_fixed_amt","crop_to_bounding_box", "crop_to_bounding_box_2d", "crop_to_str", "crop_to_str_2d", "crop_around_center", "crop_around_center_of_mass", crop_pt_outline", "crop_pt_outline_2d", "crop_sup_inf", and "none" (default).
+ The following cropping methods are supported: "crop_fixed_amt","crop_to_bounding_box", "crop_to_bounding_box_2d", "crop_to_str", "crop_to_str_2d", "crop_around_center", "crop_around_structure_center", "crop_around_center_of_mass", crop_pt_outline", "crop_pt_outline_2d", "crop_sup_inf", and "none" (default).
 
  * ### Examples
 
@@ -34,6 +34,9 @@ Original image             |  Crop to bounding box around lungs
 Original H&N CT image             |  Crop around center
 :-------------------------:|:-------------------------:
 ![](https://github.com/cerr/wiki-images/blob/master/orig_img_for_crop_fixed_amt.png)  |  ![](https://github.com/cerr/wiki-images/blob/master/crop_around_center.png)
+
+   * **crop_around_structure_center**   :  Crop by user-input margin from the center of the specified structure. 
+
 
    * **crop_pt_outline**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed from 3D mask (uniform across slices).
   * **crop_pt_outline_2d**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed on each slice.
