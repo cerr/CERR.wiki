@@ -13,7 +13,7 @@
 
 ## Computing texture maps
 
-### Graphical interface
+* ## Graphical interface
 The texture browser GUI operates on scans and segmentations available in the CERR archive. It be accessed from Scan --> Texture Browser.
 <p align="center">
 <img src="https://github.com/aditiiyer/wiki-images/blob/master/TextureGUI.png" alt>  
@@ -23,16 +23,16 @@ Eg.: 3-D wavelets filter.</em>
 </p>
 
 
-## Sample code
+* ## Sample code
 
 ``` matlab
 planC = createTextureMaps(scanNum,structNum,ftype,paramS,label,planC);  
 ```
 `ftype` is the class of texture to be computed. Supported classes include `HaralickCooccurance`, `Wavelets`, `Sobel`, `LoG` (ITK-compliant), `LoG_IBSI` (IBSI-compliant), `Gabor`, `Mean`, `FirstOrderStatistics`, `LawsConvolution`, `LawsEnergy`, and `CoLlage`. Selected SimpleITK filters can be invoked by specifying `SimpleITK` as the filter type. 
 
-`paramS` is a dictionary of parameters specific to each texture class:
+`paramS` is a dictionary of parameters specific to each texture class, listed below.
 
-**1. Haralick co-occurrence**
+### Haralick co-occurrence
 
  Required
 * paramS.NumLevels.val       :  No. gray levels
@@ -46,7 +46,7 @@ Optional parameters for image quantization:
 * paramS.maxIntensity.val   
 * paramS.binWidth.val   
          
-**2. Wavelets**
+### Wavelets
 Supported wavelet types include Daybechies, Haar, Coiflets, FejerKorovkin, Symlets, Discrete meyer, Biorthogonal, and Reverse biorthogonal. 
 
 Required
@@ -60,18 +60,17 @@ Optional
 * paramS.Index.val      :  See wfilters.m for supported subtypes
 
 
-**3. Sobel**  
+### Sobel
 None  
   
-**4. LoG**  (ITK-compatible, recursive filter implementation)
+### LoG  (ITK-compatible, recursive filter implementation)
 * paramS.Sigma_mm.val  : Gaussian smoothing width in physical units (mm)
 
-**5. LoG_IBSI**  (IBSI2-compatible implementation)
+### LoG_IBSI**  (IBSI2-compatible implementation)
 * paramS.Sigma_mm.val   : Gaussian smoothing width in physical units (mm)
 * paramS.Cutoff_mm.val  : Filter radius in physical units (mm)
 
- 
-**6. Gabor**  (IBSI2 compliant)
+### Gabor (IBSI2 compliant)
 
 Required
 *   paramS.Sigma_mm.val            :  Gaussian smoothing width in mm
@@ -85,16 +84,16 @@ Optional
 *   paramS.ImagePlane.val             : "Axial" (default), "Sagittal" or "Coronal". Specify list of planes to approximate 3D computation.
 *   paramS.PlaneAggregation.val       : "average", "max", or "std". Used to aggregate responses over input image planes.
  
-**7. Mean**  
+### Mean
   *   paramS.KernelSize.val        :  Patch size [numRows, numCols, numSlices]  
 
 
-**8. Laws' convolution filters**  
+### Laws' convolution filters
 *    paramS.Direction.val          : 1- 2D 2- 3D 3- All
 *    paramS.Type.val               : 1- 3, 2- 5, 3- All 
 *    paramS.Normalize.val          : 'Yes', 'No'
   
-**9. Laws energy** 
+### Laws energy
 
 *    paramS.Direction.val        : 1- 2D 2- 3D 3- All
 *    paramS.Type.val             : 1- 3, 2- 5, 3- All 
@@ -103,7 +102,7 @@ Optional
 *    paramS.EnergyPadMethod.val  : Padding method for mean filter
 *    paramS.EnergyPadSize.val    : 3x1 vector specifying padding dimensions for mean filter (set last element to 0 for 2D)
 
-**10. CoLlage**  
+### CoLlage
   
 *    paramS.Dimension.val              : 1- 2D 2- 3D
 *    paramS.Dominant_Dir_Radius.val    : Patch size [numRows, numCols, numSlices]
@@ -111,7 +110,7 @@ Optional
 *    paramS.Number_Gray_Levels.val     : No. gray levels
   
 
-**11. SimpleITK**
+### SimpleITK
 Select SimpleITK filters can be applied via CERR. The path to your SimpleITK installation must be specified in CERROptions.json (`sitkLibPath`).
 See sitkWrapper.m for supported filters.
 
