@@ -27,4 +27,4 @@ CERR provides the 2-D and 3-D kernels generated using all possible combinations 
 
 ## References <a name="Lawsref"></a> 
 [1] Rodojevic, G. L. M. Texture segmentation: Co-occurrence matrix and Laws’ texture masks methods. Energy, 1, 1.
-
+[2] IBSI-2 [https://www.overleaf.com/project/5da9e0b82f399f0001ad3970]
