@@ -14,95 +14,117 @@
 
 ## Computing texture maps
 
-### A. Graphical interface
-After loading the scan and segmentation in CERR, the interface to compute texture maps can be accessed from Scan --> Texture Browser.
-
+### Graphical interface
+The texture browser GUI operates on scans and segmentations available in the CERR archive. It be accessed from Scan --> Texture Browser.
 <p align="center">
 <img src="https://github.com/aditiiyer/wiki-images/blob/master/TextureGUI.png" alt>  
 
-<em> Graphical user interface to select from the available pre-processing filters and textures and define associated parameters.  
+<em> Graphical user interface to select supported pre-processing filters/textures and define associated parameters.  
 Eg.: 3-D wavelets filter.</em>
 </p>
 
 
-
-### B. Code
+## Sample code
 
 ``` matlab
 planC = createTextureMaps(scanNum,structNum,ftype,paramS,label,planC);  
 ```
-`ftype` is the class of texture to be computed. Supported classes include `HaralickCooccurance`, `Wavelets`, `Sobel`, `LoG`, `Gabor`, `FirstOrderStatistics`, `LawsConvolution`, `CoLlage`, `Mean`, and `LawsEnergy`. SITK filters can be invoked by specifying `SimpleITK` as the filter type.
+`ftype` is the class of texture to be computed. Supported classes include `HaralickCooccurance`, `Wavelets`, `Sobel`, `LoG` (ITK-compliant), `LoG_IBSI` (IBSI-compliant), `Gabor`, `Mean`, `FirstOrderStatistics`, `LawsConvolution`, `LawsEnergy`, and `CoLlage`. Selected SimpleITK filters can be invoked by specifying `SimpleITK` as the filter type. 
 
 `paramS` is a dictionary of parameters specific to each texture class:
 
 **1. Haralick co-occurrence**
- 
-Optional parameters (for image quantization)
-      
-* paramS.minIntensity.val   
-* paramS.maxIntensity.val   
-* paramS.binWidth.val   
-         
-Required parameters:  
-  
+
+ Required
 * paramS.NumLevels.val       :  No. gray levels
 * paramS.PatchSize.val       :  Patch size [numRows, numCols, numSlices]   
 * paramS.Directionality.val  :  1- 3D, 2 - 2D
 * paramS.Type.val            :  Entropy','Energy','Sum Avg','Homogeneity','Contrast','Correlation','Cluster 
                                 Shade','Cluster Promincence', 'Haralick Correlation' or 'All'
-  
+     
+Optional parameters for image quantization: 
+* paramS.minIntensity.val   
+* paramS.maxIntensity.val   
+* paramS.binWidth.val   
+         
 **2. Wavelets**
 Supported wavelet types include Daybechies, Haar, Coiflets, FejerKorovkin, Symlets, Discrete meyer, Biorthogonal, and Reverse biorthogonal. 
 
+Required
 * paramS.Wavelets.val   : 'db','haar','coif','fk','sym','dmey','bior','rbio'
 * paramS.Index.val      :  See wfilters.m for supported subtypes
 * paramS.Direction.val  : ''HHH','LHH','HLH','HHL','LLH','LHL','HLL','LLL', 'All'
-* paramS.Normalize.val  : 'Yes','No'        
-  
+* paramS.Normalize.val  : 'Yes','No'     
+
+Optional   
+* paramS.Level.val      : Decomposition levels (1,2,3,...). Default:1
+* paramS.Index.val      :  See wfilters.m for supported subtypes
+
+
 **3. Sobel**  
-none  
+None  
   
-**4. LoG**  
+**4. LoG**  (ITK-compatible, recursive filter implementation)
 * paramS.Sigma_mm.val  : Gaussian smoothing width in physical units (mm)
 
-  
-**5. Gabor**  
-*   paramS.Radius.val      :  Radius to define mask size (2*radius+1 x 2*radius+1)
-*   paramS.Sigma.val       :  Gaussian smoothing width
-*   paramS.AspectRatio.val :  Elongation of Gaussian mask
-*   paramS.Orientation.val :  Orientation (in degrees) 
-*   paramS.Wavlength.val   :  Wavelength of underlying sinusoid (should be >=1)
-  
-**6. FirstOrderStatistics**  
-  *   paramS.PatchSize.val   :  Patch size [numRows, numCols, numSlices]  
+**5. LoG_IBSI**  (IBSI2-compatible implementation)
+* paramS.Sigma_mm.val   : Gaussian smoothing width in physical units (mm)
+* paramS.Cutoff_mm.val  : Filter radius in physical units (mm)
+
+ 
+**6. Gabor**  (IBSI2 compliant)
+
+Required
+*   paramS.Sigma_mm.val            :  Gaussian smoothing width in mm
+*   paramS.SpatialAspectRatio.val  :  Elongation of Gaussian mask
+*   paramS.Orientation.val         :  Orientation in degrees (may be a vector)
+*   paramS.Wavlength_mm.val        :  Wavelength of sinusoid 
+
+Optional
+*   paramS.Radius_mm.val              :  Filter radius (default: 
+*   paramS.OrientationAggregation.val : "average", "max", or "std". Used to aggregate responses over a range of input orientations.
+*   paramS.ImagePlane.val             : "Axial" (default), "Sagittal" or "Coronal". Specify list of planes to approximate 3D computation.
+*   paramS.PlaneAggregation.val       : "average", "max", or "std". Used to aggregate responses over input image planes.
+ 
+**7. Mean**  
+  *   paramS.KernelSize.val        :  Patch size [numRows, numCols, numSlices]  
 
 
-**7. Laws' convolution filters**  
-*    paramS.Direction.val  : 1- 2D 2- 3D 3- All
-*    paramS.Type.val : 1- 3, 2- 5, 3- All 
-*    paramS.Normalize.val  : 'Yes', 'No'
+**8. Laws' convolution filters**  
+*    paramS.Direction.val          : 1- 2D 2- 3D 3- All
+*    paramS.Type.val               : 1- 3, 2- 5, 3- All 
+*    paramS.Normalize.val          : 'Yes', 'No'
   
-**8. CoLlage**  
+**9. Laws energy** 
+
+*    paramS.Direction.val        : 1- 2D 2- 3D 3- All
+*    paramS.Type.val             : 1- 3, 2- 5, 3- All 
+*    paramS.Normalize.val        : 'Yes', 'No'
+*    paramS.EnergyKernelSize.val : 3x1 vector specifying mean filter dimensions (set last element to 0 for 2D)
+*    paramS.EnergyPadMethod.val  : Padding method for mean filter
+*    paramS.EnergyPadSize.val    : 3x1 vector specifying padding dimensions for mean filter (set last element to 0 for 2D)
+
+**10. CoLlage**  
   
 *    paramS.Dimension.val              : 1- 2D 2- 3D
 *    paramS.Dominant_Dir_Radius.val    : Patch size [numRows, numCols, numSlices]
 *    paramS.Cooccur_Radius.val         : Patch size [numRows, numCols, numSlices]
 *    paramS.Number_Gray_Levels.val     : No. gray levels
   
-**9. Mean** 
-
-*    paramS.KernelSize.val             : Patch size (scalar)
-
-**10. Laws' energy** 
-
-*    paramS.Direction.val  : 1- 2D 2- 3D 3- All
-*    paramS.KernelSize.val : 1- 3, 2- 5, 3- All 
-*    paramS.Normalize.val  : 'Yes', 'No'
 
 **11. SimpleITK**
+Select SimpleITK filters can be applied via CERR. The path to your SimpleITK installation must be specified in CERROptions.json (`sitkLibPath`).
+See sitkWrapper.m for supported filters.
 
 *    paramS.sitkFilterName.val  : SITK filter name
 *    paramS.(parName).val       : Required parameters ('parName') for SITK filter
+
+CERR also supports rotation-invariant filtering by pooling filter responses obtained from rotated versions of the input image. This includes 4 right-angle rotations in 2D or 24 right-angle rotations in 3D.
+** Usage**
+rotS = paramS.RotationInvariance.val
+`rotS` is a dictionary with fields:
+rotS.Dim                : '2d' or '3d'
+rotS.AggregationMethod  : 'max', 'avg', or 'std'
 
 ### Examples
 
