@@ -10,7 +10,6 @@
 * [Gabor filter](https://github.com/cerr/CERR/wiki/Gabor-filter)
 * [Laplacian of Gaussian filter](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter)
 * [CoLlAGe](https://github.com/cerr/CERR/wiki/CoLlAGe)
-* Laws' Energy
 
 ## Computing texture maps
 
