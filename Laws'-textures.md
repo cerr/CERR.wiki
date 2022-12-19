@@ -1,4 +1,4 @@
-These features are computed by convolutions with small (typically 5x5) integer coefficient masks, followed by a moving-window absolute average operation [ [[1|Law's-textures#Lawsref]] ].
+Laws textures are computed by convolutions with small (3x3 or 5x5) integer coefficient masks. Laws Energy maps are computed using a moving-window absolute average operation on Laws texture maps[ [[1|Law's-textures#Lawsref]] ].
 
 ## List of available features 
 
@@ -21,7 +21,7 @@ R5   = [ 1,  -4,   6,  -4,   1]
 
 2-D & 3-D convolution kernels are computed by combining these 1-D convolution kernels using outer products.
 
-CERR provides the 2-D and 3-D kernels generated using all possible combinations of these 1-D masks. Kernels are normalized if the normFlag input is set to 'Yes'.
+CERR provides the 2-D and 3-D kernels generated using all possible combinations of these 1-D masks. Kernels are normalized if the normFlag input is set to 'Yes' (required for IBSI compliance).
 
 ***
 
