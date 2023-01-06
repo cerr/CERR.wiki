@@ -105,5 +105,10 @@ The output DICOM RTSTRUCT (and .mat file if selected) are written to a user-prov
 ### Sample execution 
 Click to view a video demonstrating the application of the Heart and Atria segmentation hosted in a container (View in full screen and HD):  
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=U6ldYq3L0v4" target="_blank"><img src="http://img.youtube.com/vi/U6ldYq3L0v4/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=U6ldYq3L0v4" target="_blank"><img src="http://img.youtube.com/vi/U6ldYq3L0v4/0.jpg" alt="Navigate to the Model Config file in CERR" width="240" height="180" border="10" /></a>  
 
+---
+
+## Citation
+1. See [documentation](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models) for references to individual models.
+2. *Portable framework to deploy deep learning segmentation models for medical images.* Aditi Iyer, Eve Locastro, Aditya P. Apte, Harini Veeraraghavan, Joseph O. Deasy. bioRxiv 2021.03.17.435903; doi: https://doi.org/10.1101/2021.03.17.435903
