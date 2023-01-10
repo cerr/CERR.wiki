@@ -1,4 +1,4 @@
-## Distribution 
+## Pre-trained models
 ### Windows and Mac OS  
   AI models are distributed as packaged [Conda environments](https://conda.io/projects/conda/en/latest/user-guide/concepts/environments.html), available upon request through [MSKCC Box](https://www.box.com/home).   
 
@@ -7,6 +7,8 @@ To  [untar](https://ss64.com/nt/tar.html) the environment file, for example in W
 
 ### Linux-based OS
   Models are distributed as Conda environments as well as [Singularity](https://sylabs.io/docs/) containers. 
+
+---
 
 ## Requirements
 
@@ -25,11 +27,9 @@ AI models can be executed in CPU-only or GPU-mode.  For the latter, an NVIDIA GP
 * **AI model**  
 AI models along with dependencies are available in ready-to-use Singularity containers (Linux) or Conda archives (Windows, Mac, Linux) hosted at MSKCC. Please submit a request for access to pre-trained models. 
  
-  If using Singularity containers, download [Singularity](https://www.sylabs.io/guides/3.0/user-guide/quick_start.html) 3.0 or higher on your Linux machine. For Windows OS we provide [instructions](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) to set-up Singularity over Vagrant.
-
-
-## AI models
-See [documentation](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models) on currently available pre-trained models.
+  If using Singularity containers, download [Singularity](https://sylabs.io/guides/3.5/user-guide/) 3.5 or higher on your Linux machine. For Windows OS we provide [instructions](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) to set-up Singularity over Vagrant.
+ 
+  See [documentation](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models) on currently available pre-trained models.
 
 
 ## Usage
@@ -62,7 +62,7 @@ planC = quality_assure_planC(baseCerrFile,planC);
 
 The following command is used to run the container 
 
-**For DICOM input**  
+#### With DICOM-format input
 
 ``` matlab
 runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,save_flag,container_path);
@@ -70,7 +70,7 @@ runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,sa
 
 where * `input_dicom_dir` is the path to the input directory containing images (DICOM) to be segmented for a single patient, `output_dicom_dir` is the path to which output segmentations are written, and `save_flag` is set to `'Yes'` to save CERR-format (`planC`) archives in addition to DICOM (or `'No'` to skip). Outputs e.g. DICOM RTSTRUCTs/CERR archives are written to the user-provided `output_dicom_dir`. We suggest making a new writable directory to house these results.
 
-**For `planC` input**  
+#### With `planC`-format input
 ``` matlab
 runAIforPlanC(planC,session_dir,algorithm,cmd_flag,1,[],[],container_path);
 ```  
@@ -86,7 +86,7 @@ runAIforPlanC(planC,session_dir,algorithm,cmd_flag,1,[],[],container_path);
 * `container_path` is the full path to the supplied Singularity container.  
 
 
-***Optional inputs***
+#### *Optional inputs*
 
 **DICOM-based**
 ``` matlab
@@ -104,8 +104,22 @@ The following inputs are additionally supported (not required in most cases):
 * `output_scan_no` is the index of the scan to be associated with model output. This field is relevant for multi-input models. It can be instead inferred from the `outputAssocScan` field of configuration file if provided. 
 * `skip_mask_export` flag is set to '0' if structure masks must be input to the model (turned off ('1') by default).
 * `new_session` flag is set to '0' to use existing session directory (e.g. for sequential application of models) or '1' to create a new directory.
-* `ssh_config` is the path to a JSON file with SSH configurations
 * `waitbar_handle` is a handle to a progress bar
+* `ssh_config` It is possible to invoke the segmentation process on a remote (Linux) server. The server must have Singularity 3.5 or above installed. Note: For Windows/Mac users running a Vagrant-based Ubuntu instance via VirtualBox, GPU's on the host system are not accessible due to the limitations of VirtualBox. The remote server must be non-virtual in order to access GPUs.
+
+  Sample server config file with the following fields:
+```json
+ {
+  "ssh_key": "/path/to/key/on/client_machine",
+  "ssh_server_name": "",
+  "ssh_uname": "",
+  "server_session_dir": "/path/to/sessionDir/on/client_machine",
+  "container_path": "/path/to/container/on/server/",
+  "bat_file_path": "/path/to/batFile/sshContainerExecScript.bat",
+  "putty_path":"C:\\Program Files (x86)\\PuTTY"
+ }
+```
+
 
 ## Examples
 
