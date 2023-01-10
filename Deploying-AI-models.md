@@ -1,0 +1,120 @@
+## Distribution 
+### Windows and Mac OS  
+  AI models are distributed as packaged [Conda environments](https://conda.io/projects/conda/en/latest/user-guide/concepts/environments.html), available upon request through [MSKCC Box](https://www.box.com/home).   
+
+To  [untar](https://ss64.com/nt/tar.html) the environment file, for example in Windows, open the Command Prompt and run the following with correct paths of the tar file and the destination directory:
+`tar -xf CT_heart_sub_structs.tar.gz -C CT_heart_sub_structs`
+
+### Linux-based OS
+  Models are distributed as Conda environments as well as [Singularity](https://sylabs.io/docs/) containers. 
+
+## Requirements
+
+* **MATLAB or GNU-Octave**  
+CERR's AI model deployment pipeline is compatible with Matlab as well as Octave for license-free use.
+
+* **CERR**  
+[Download](https://github.com/cerr/CERR/wiki/Source-code-version-of-CERR) CERR and add it to your MATLAB/Octave path: 
+``` matlab
+addpath(genpath('/your/path/to/CERR/'));
+```
+
+* **CUDA**  
+AI models can be executed in CPU-only or GPU-mode.  For the latter, an NVIDIA GPU and the associated CUDA-capable driver are required.
+
+* **AI model**  
+AI models along with dependencies are available in ready-to-use Singularity containers (Linux) or Conda archives (Windows, Mac, Linux) hosted at MSKCC. Please submit a request for access to pre-trained models. 
+ 
+  If using Singularity containers, download [Singularity](https://www.sylabs.io/guides/3.0/user-guide/quick_start.html) 3.0 or higher on your Linux machine. For Windows OS we provide [instructions](https://github.com/cerr/CERR/wiki/Singularity-on-Vagrant) to set-up Singularity over Vagrant.
+
+
+## AI models
+See [documentation](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models) on currently available pre-trained models.
+
+
+## Usage
+
+### Editing the configuration file
+  CERR uses JSON-format configuration files to specify pre/post processing transformations to models inputs/outputs). Configuration files for pretrained models are [distributed](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations) with CERR. 
+
+  Configurations may need to be tailored to your dataset, e.g. if preprocessing involves cropping around a structure prior, the structure name may need to be modified to match the labeling conventions of your dataset. This is done by modifying the `structureName` value under the `crop` field in the configuration file. 
+
+  Further details of supported configurations are described [here](https://github.com/cerr/CERR/wiki/JSON-configuration-for-deep-learning-based-segmentations).
+
+### Accessing `planC`  
+* **From GUI**  
+
+Load the CERR file in the Viewer and run:
+````octave
+global planC
+````  
+* **From file**  
+```octave
+lungExampleCerrFile = fullfile(getCERRPath,'..','Unit_Testing',...
+    'data_for_cerr_tests','CERR_plans','lung_ex1_20may03.mat.bz2');
+planC = loadPlanC(lungExampleCerrFile,tempdir);
+planC = updatePlanFields(planC);
+planC = quality_assure_planC(baseCerrFile,planC);
+````
+
+
+### Executing the container
+
+The following command is used to run the container 
+
+**For DICOM input**  
+
+``` matlab
+runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,save_flag,container_path);
+```  
+
+where * `input_dicom_dir` is the path to the input directory containing images (DICOM) to be segmented for a single patient, `output_dicom_dir` is the path to which output segmentations are written, and `save_flag` is set to `'Yes'` to save CERR-format (`planC`) archives in addition to DICOM (or `'No'` to skip). Outputs e.g. DICOM RTSTRUCTs/CERR archives are written to the user-provided `output_dicom_dir`. We suggest making a new writable directory to house these results.
+
+**For `planC` input**  
+``` matlab
+runAIforPlanC(planC,session_dir,algorithm,cmd_flag,1,[],[],container_path);
+```  
+
+* `session_dir` Running the segmentation container creates a temporary session directory which is deleted once execution ends. The user must provide a "writable" location to create this temporary directory. We suggest making a new directory on the server to house temporary sessions.  
+
+
+* `algorithm` is the name of the segmentation algorithm to execute (see list of valid algorithm names above). To run multiple algorithms in sequence, separate the names using the "^" sign, e.g. `'CT_Heart_DeepLab^CT_Atria_DeepLab'`
+
+* `cmd_flag` is set to `singContainer` (Singularity Containers) or `condaEnv` (Conda Environemnts).
+
+
+* `container_path` is the full path to the supplied Singularity container.  
+
+
+***Optional inputs***
+
+**DICOM-based**
+``` matlab
+runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,save_flag,container_path,input_scan_nos,output_scan_no,skip_mask_export);
+```  
+
+**`planC`-based**
+
+``` matlab
+runAIforPlanC(planC,session_dir,algorithm,cmd_flag,new_session,ssh_config,waitbar_handle,container_path,input_scan_nos,output_scan_no,skip_mask_export);
+```  
+
+The following inputs are additionally supported (not required in most cases): 
+* `input_scan_nos` is a vector of scan indices input to the model (inferred from scan `identifier` field of configuration file by default).
+* `output_scan_no` is the index of the scan to be associated with model output. This field is relevant for multi-input models. It can be instead inferred from the `outputAssocScan` field of configuration file if provided. 
+* `skip_mask_export` flag is set to '0' if structure masks must be input to the model (turned off ('1') by default).
+* `new_session` flag is set to '0' to use existing session directory (e.g. for sequential application of models) or '1' to create a new directory.
+* `ssh_config` is the path to a JSON file with SSH configurations
+* `waitbar_handle` is a handle to a progress bar
+
+## Examples
+
+This video demonstrates the deployment of an AI model to segment cardiac substructures in CT using a packaged conda environment
+
+[![AI model deployment with CERR](http://img.youtube.com/vi/pr8niSNzAT4/0.jpg)](http://www.youtube.com/watch?feature=player_embedded&v=pr8niSNzAT4)
+
+---
+
+## Citation
+1. See [documentation](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models) for references to specific models.
+2. *Portable framework to deploy deep learning segmentation models for medical images.* Aditi Iyer, Eve Locastro, Aditya P. Apte, Harini Veeraraghavan, Joseph O. Deasy. bioRxiv 2021.03.17.435903; doi: https://doi.org/10.1101/2021.03.17.435903
