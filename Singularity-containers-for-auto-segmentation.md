@@ -1,20 +1,20 @@
-## Algorithms
+# Algorithms
 The following pre-trained segmentation models are currently available:
 
-1. CT_Atria_DeepLab
-2. CT_Heart_DeepLab
-3. CT_HeartStructure_DeepLab
-4. CT_Pericardium_DeepLab
-5. CT_Ventricles_DeepLab
-6. MR_Prostate_DeepLab
-7. MR_Lung_TumorAware
-8. CT_Lung_incrMRRN
-9. CT_ChewingStructures_DeepLabV3  
-10. CT_Larynx_DeepLabV3  
-11. CT_PharyngealConstrictor_DeepLabV3  
-12. CT_HeadAndNeck_SelfAttention  
+* CT_Atria_DeepLab
+* CT_Heart_DeepLab
+* CT_HeartStructure_DeepLab
+* CT_Pericardium_DeepLab
+* CT_Ventricles_DeepLab
+* MR_Prostate_DeepLab
+* MR_Lung_TumorAware
+* CT_Lung_incrMRRN
+* CT_ChewingStructures_DeepLabV3  
+* CT_Larynx_DeepLabV3  
+* CT_PharyngealConstrictor_DeepLabV3  
+* CT_HeadAndNeck_SelfAttention  
 
-## **Requirements**
+# **Requirements**
 
 You will need a Linux system to run Singularity containers. 
 
@@ -38,7 +38,7 @@ Deep learning-based segmentation models along with all the dependencies are avai
 CERR's AI model deployment pipeline is compatible with Matlab as well as Octave for license-free use.
 
 
-## User configurations
+# User configurations
 
 **1. Editing the configuration File**  
 Configuration files specify various settings required to pre/post-process models inputs/outputs. Template configuration files come with CERR and are located at [CERR/CERR_core/Contouring/models/ModelConfigurationFiles](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations). The configuration file provided for your desired algorithm may need to be edited with settings specific to your dataset.   
@@ -48,7 +48,7 @@ E.g. if preprocessing involves cropping around a structure prior, the structure 
 A detailed explanation of various supported configurations specified via the JSON file is provided [here](https://github.com/cerr/CERR/wiki/JSON-configuration-for-deep-learning-based-segmentations).
 
 
-## Executing the container
+# Executing the container
 
 The following command is used to run the container: 
 
@@ -56,34 +56,32 @@ The following command is used to run the container:
 runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,save_flag,container_path);
 ```  
 
-Where:
+* `input_dicom_dir` is the path to the input directory containing images (DICOM) to be segmented for a single patient.
 
-* **input_dicom_dir** is the path to the input directory containing images (DICOM) to be segmented for a single patient.
+* `output_dicom_dir` is the path to which output segmentations are written.
 
-* **output_dicom_dir** is the path to which output segmentations are written.
+* `session_dir` is the path to which intermediate files are written temporarily.
 
-* **session_dir** is the path to which intermediate files are written temporarily.
+* `algorithm` is the name of the segmentation algorithm to execute (see list of valid algorithm names above). To run multiple algorithms in sequence, separate the names using the "^" sign, e.g. `'CT_Heart_DeepLab^CT_Atria_DeepLab'`
 
-* **algorithm** is the name of the segmentation algorithm to execute (see list of valid algorithm names above). To run multiple algorithms in sequence, separate the names using the "^" sign, e.g. `'CT_Heart_DeepLab^CT_Atria_DeepLab'`
+* `cmd_flag` is set to `singContainer`.
 
-* **cmd_flag** is set to `singContainer`.
+* `save_flag` is set to `'Yes'` to save CERR-format (`planC`) archives in addition to DICOM or `'No'` to skip.
 
-* **save_flag** is set to `'Yes'` to save CERR-format (`planC`) archives in addition to DICOM or `'No'` to skip.
+* `container_path` is the full path to the supplied Singularity container.  
 
-* **container_path** is the full path to the supplied Singularity container.
-
-### Optional inputs  
+### Optional inputs
 ``` matlab
 runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,save_flag,container_path,input_scan_nos,output_scan_no,skip_mask_export);
 ```  
 
 The following inputs are additionally supported (not required in most cases): 
-* **input_scan_nos** is a vector of scan indices input to the model (inferred from scan `identifier` field of configuration file by default).
-* **output_scan_no** is the index of the scan to be associated with model output. This field is relevant for multi-input models. It can be instead inferred from the `outputAssocScan` field of configuration file if provided. 
-* **skip_mask_export** flag is set to `0` if structure masks must be input to the model (turned off (`1`) by default).
+* `input_scan_nos` is a vector of scan indices input to the model (inferred from scan `identifier` field of configuration file by default).
+* `output_scan_no` is the index of the scan to be associated with model output. This field is relevant for multi-input models. It can be instead inferred from the `outputAssocScan` field of configuration file if provided. 
+* `skip_mask_export` flag is set to `0` if structure masks must be input to the model (turned off ('1') by default).
 
 
-## Examples
+# Examples
 
 ### Model configuration  
 * Sample file  
