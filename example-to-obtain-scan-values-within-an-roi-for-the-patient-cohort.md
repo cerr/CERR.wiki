@@ -2,7 +2,7 @@
 
 ````matlab
 dirName = 'path/to/dir/containing/cerr/files';
-strName = 'myPTV';
+strName = 'GTV';
 
 dirS = dir(dirName);
 dirS(1:2) = [];
@@ -16,7 +16,7 @@ for i = 1:length(dirS)
     fullFname = fullfile(dirName,fname);
     
     planC = loadPlanC(fullFname, tempdir);
-    
+    planC = updatePlanFields(planC);
     planC = quality_assure_planC(fullFname, planC);
         
     indexS = planC{end};    
@@ -27,18 +27,13 @@ for i = 1:length(dirS)
     
     scanNum = getStructureAssociatedScan(structNum , planC);
         
-    % Get the clipped scan volume. can be filtered, de-noised etc.
-    [rasterSegments, planC, isError]    = getRasterSegments(structNum,planC);
-    [mask3M, uniqueSlices]              = rasterToMask(rasterSegments, scanNum, planC);
-    scanArray3M                         = getScanArray(planC{indexS.scan}(scanNum));
-    scanArray3M = double(scanArray3M) - planC{indexS.scan}(scanNum).scanInfo(1).CTOffset;    
-    SUVvals3M                           = mask3M.*double(scanArray3M(:,:,uniqueSlices));
-    [minr, maxr, minc, maxc, mins, maxs]= compute_boundingbox(mask3M);
-    maskBoundingBox3M                   = mask3M(minr:maxr,minc:maxc,mins:maxs);
-    volToEval                           = SUVvals3M(minr:maxr,minc:maxc,mins:maxs);
-       
+    % Get scan volume
+    structMask3M = getStrMask(structNum,planC);
+    scanArray3M  = getScanArray(planC{indexS.scan}(scanNum));
+    scanArray3M  = double(scanArray3M) - planC{indexS.scan}(scanNum).scanInfo(1).CTOffset;    
+    
     % add entry to the scan vector
-    scanV = [scanV; volToEval(maskBoundingBox3M)];
+    scanV = [scanV; scanArray3M(structMask3M)];
 
 end
 ````
