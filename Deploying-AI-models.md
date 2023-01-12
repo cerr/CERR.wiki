@@ -72,7 +72,7 @@ where * `input_dicom_dir` is the path to the input directory containing images (
 
 #### With `planC`-format input
 ``` matlab
-runAIforPlanC(planC,session_dir,algorithm,cmd_flag,1,[],[],container_path);
+planC = runAIforPlanC(planC,session_dir,algorithm,cmd_flag,1,[],[],container_path);
 ```  
 
 * `session_dir` Running the segmentation container creates a temporary session directory which is deleted once execution ends. The user must provide a "writable" location to create this temporary directory. We suggest making a new directory on the server to house temporary sessions.  
@@ -96,7 +96,7 @@ runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,sa
 **`planC`-based**
 
 ``` matlab
-runAIforPlanC(planC,session_dir,algorithm,cmd_flag,new_session,ssh_config,waitbar_handle,container_path,input_scan_nos,output_scan_no,skip_mask_export);
+planC = runAIforPlanC(planC,session_dir,algorithm,cmd_flag,new_session,ssh_config,waitbar_handle,container_path,input_scan_nos,output_scan_no,skip_mask_export);
 ```  
 
 The following inputs are additionally supported (not required in most cases): 
@@ -132,3 +132,4 @@ This video demonstrates the deployment of an AI model to segment cardiac substru
 ## Citation
 1. See [documentation](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models) for references to specific models.
 2. *Portable framework to deploy deep learning segmentation models for medical images.* Aditi Iyer, Eve Locastro, Aditya P. Apte, Harini Veeraraghavan, Joseph O. Deasy. bioRxiv 2021.03.17.435903; doi: https://doi.org/10.1101/2021.03.17.435903
+3. Aditya P. Apte, Aditi Iyer, Maria Thor, Rutu Pandya, Rabia Haq, Jue Jiang, Eve LoCastro, Amita Shukla-Dave, Nishanth Sasankan, Ying Xiao, Yu-Chi Hu, Sharif Elguindi, Harini Veeraraghavan, Jung Hun Oh, Andrew Jackson, Joseph O. Deasy, Library of deep-learning image segmentation and outcomes model-implementations, Physica Medica, Volume 73, 2020, Pages 190-196, ISSN 1120-1797, https://doi.org/10.1016/j.ejmp.2020.04.011.
