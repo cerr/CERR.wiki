@@ -86,7 +86,7 @@ planC = runAIforPlanC(planC,session_dir,algorithm,cmd_flag,1,[],[],container_pat
 * `container_path` is the full path to the supplied Singularity container.  
 
 
-#### Advanced options 
+### Advanced options 
 
 **DICOM-based**
 ``` matlab
@@ -130,6 +130,6 @@ This video demonstrates the deployment of an AI model to segment cardiac substru
 ---
 
 ## Citation
-1. See [documentation](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models) for references to specific models.
-2. *Portable framework to deploy deep learning segmentation models for medical images.* Aditi Iyer, Eve Locastro, Aditya P. Apte, Harini Veeraraghavan, Joseph O. Deasy. bioRxiv 2021.03.17.435903; doi: https://doi.org/10.1101/2021.03.17.435903
-3. Aditya P. Apte, Aditi Iyer, Maria Thor, Rutu Pandya, Rabia Haq, Jue Jiang, Eve LoCastro, Amita Shukla-Dave, Nishanth Sasankan, Ying Xiao, Yu-Chi Hu, Sharif Elguindi, Harini Veeraraghavan, Jung Hun Oh, Andrew Jackson, Joseph O. Deasy, Library of deep-learning image segmentation and outcomes model-implementations, Physica Medica, Volume 73, 2020, Pages 190-196, ISSN 1120-1797, https://doi.org/10.1016/j.ejmp.2020.04.011.
+1. See [documentation](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models) for references to pretrained models.
+2. Iyer, A., Locastro, E., Apte, A. P., Veeraraghavan, H., &amp; Deasy, J. O. (2021). *Portable framework to deploy deep learning segmentation models for medical images.* bioRxiv. https://doi.org/10.1101/2021.03.17.435903
+3. Apte, A. P., Iyer, A., Thor, M., Pandya, R., Haq, R., Jiang, J., LoCastro, E., Shukla-Dave, A., Sasankan, N., Xiao, Y., Hu, Y. C., Elguindi, S., Veeraraghavan, H., Oh, J. H., Jackson, A., & Deasy, J. O. (2020). *Library of deep-learning image segmentation and outcomes model-implementations.* Physica Medica, 73, 190-196. https://doi.org/10.1016/j.ejmp.2020.04.011.
