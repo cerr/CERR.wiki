@@ -60,7 +60,7 @@ planC = quality_assure_planC(baseCerrFile,planC);
 
 ### Executing the container
 
-The following command is used to run the container 
+The following command can be used to deploy AI models in most cases:
 
 #### With DICOM-format input
 
@@ -86,7 +86,7 @@ planC = runAIforPlanC(planC,session_dir,algorithm,cmd_flag,1,[],[],container_pat
 * `container_path` is the full path to the supplied Singularity container.  
 
 
-#### *Optional inputs*
+#### Advanced options 
 
 **DICOM-based**
 ``` matlab
@@ -105,7 +105,7 @@ The following inputs are additionally supported (not required in most cases):
 * `skip_mask_export` flag is set to '0' if structure masks must be input to the model (turned off ('1') by default).
 * `new_session` flag is set to '0' to use existing session directory (e.g. for sequential application of models) or '1' to create a new directory.
 * `waitbar_handle` is a handle to a progress bar
-* `ssh_config` It is possible to invoke the segmentation process on a remote (Linux) server. The server must have Singularity 3.5 or above installed. Note: For Windows/Mac users running a Vagrant-based Ubuntu instance via VirtualBox, GPU's on the host system are not accessible due to the limitations of VirtualBox. The remote server must be non-virtual in order to access GPUs.
+* `ssh_config` **This functionality is currently untested and we recommend passing an empty (`[]`) value.** This flag is intended to support invoking the model on a remote (Linux) server. The server must have Singularity 3.5 or above installed. Note: For Windows/Mac users running a Vagrant-based Ubuntu instance via VirtualBox, GPU's on the host system are not accessible due to the limitations of VirtualBox. The remote server must be non-virtual in order to access GPUs.
 
   Sample server config file with the following fields:
 ```json
