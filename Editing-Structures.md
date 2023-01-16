@@ -56,19 +56,25 @@ returns a matrix `coordsM ` containing coordinates of the points in the segment 
 
 ## Frequently-used functions
 
-### 1. Extract list of available structures
+### 1. Extract labels for all available structures in `planC`
 
 ```matlab   
 structureListC = {planC{indexS.structures}.structureName};
 ```
 
-### 2. Get structure number from name
+### 2. Get index of structure in `planC` from its label
 ```matlab   
 structureListC = {planC{indexS.strctures}.structureName};
-structNum = getMatchingIndex(lower(structName),lower(structureListC),'exact');
+structIdx = getMatchingIndex(lower(structName),lower(structureListC),'exact');
 ```
 
-### 3. Extract binary mask (3D) of structure 
+### 3. Renaming a structure
+```matlab   
+structIdx = 1; %Changes label of first structure
+planC{indexS.strctures}(structIdx).structureName = 'New_name';
+```
+
+### 4. Extract binary mask (3D) of structure 
 ```matlab   
 structNum = 5;
 mask3M = getStrMask(strNum , planC);
@@ -76,23 +82,23 @@ mask3M = getStrMask(strNum , planC);
 returns the 3D mask corresponding to structure `structNum `.  
 `structNum ` may also be a vector of multiple structures, in which case the union of the masks of those structures is returned.
 
-### 4. Extract uniformized binary mask (3D) of structure 
+### 5. Extract uniformized binary mask (3D) of structure 
 ```matlab   
 structNum = 2;
 mask3M = getUniformStr(strNum,planC);
 ```
 
-### 5. Get scan number associated with structure
+### 6. Get associated scan index 
 ```matlab  
-structsV = [1,2,3];
+structsV = [1,2,3]; %Vector of structure indices
 [assocScansV, relStructNumV] = getStructureAssociatedScan(structsV, planC);
 ```
 
-Returns a vector with the corresponding associated scan index for each structure number passed in `structsV`. The structure number passed are checked for associated scan set based on the scan UID associated with that structure number.
+This returns a vector `assocScansV` with scan indices corersponding to each structure index in `structsV`. Correspondence is determined based on the scan UID associated with input structure numbers.
 
-Also returns `relStructureNumV`, a list of "relative" structure indices for the passed `structsV`.  This is the index of the structure within the list of all structures with the same associated scan.
+This function also returns `relStructureNumV`, a list of "relative" structure indices for the passed `structsV`.  This is the index of the structure within the list of all structures associated with the same scan.
 
-### 6. Import binary mask to planC
+### 6. Convert binary mask array to planC structure
 ```matlab 
 global planC
 isUniform = 0;
