@@ -1,6 +1,10 @@
-Several [sample scripts](https://github.com/cerr/CERR/tree/master/Unit_Testing/tests_for_cerr) are provided to compare radiomics calculations between CERR and Pyradiomics. Corresponding configurations are located in the [settings_for_comparisons](https://github.com/cerr/CERR/tree/master/Unit_Testing/settings_for_comparisons) directory. The [IBSI Lung Phantom](https://github.com/cerr/CERR/tree/master/Unit_Testing/data_for_cerr_tests/IBSI1_CT_phantom) is used in the following examples.
+[Sample scripts](https://github.com/cerr/CERR/tree/master/Unit_Testing/tests_for_cerr) are provided to compare radiomics calculations between CERR and Pyradiomics.  
 
-##  1. Radiomics feature calculation using CERR vs. Pyradiomics.
+Associated configuration files (`JSON` format for CERR and `YAML` for Pyradiomics) are [distributed](https://github.com/cerr/CERR/tree/master/Unit_Testing/settings_for_comparisons) with CERR. 
+
+The following examples use a Lung CT Phantom provided by the [IBSI](https://github.com/cerr/CERR/tree/master/Unit_Testing/data_for_cerr_tests/IBSI1_CT_phantom) to compare the two implementations.
+
+##  1. Scalar radiomic feature calculation using CERR vs. Pyradiomics.
 
 ### A. Using the original image
 * **Sample settings** : CERR : cerrOrigNoInterp.json    |   Pyradiomics: pyOrigNoInterp.yaml
@@ -8,7 +12,7 @@ Several [sample scripts](https://github.com/cerr/CERR/tree/master/Unit_Testing/t
 ```matlab
 [cerrFeatS,pyFeatS] = compareRadiomicsWithPyradOriginalImgNoInterp;
 ```
-### B. Using filtered images
+### B. On filtered images
 
 * **Sample settings**: CERR : cerrWaveletNoInterp.json    |   Pyradiomics: pyWaveletNoInterp.yaml
 * **Running the comparison**
@@ -16,7 +20,7 @@ Several [sample scripts](https://github.com/cerr/CERR/tree/master/Unit_Testing/t
 % Compare features from image filtered using 'coif1' wavelet('HHH' decomposition)
 [cerrFeatS,pyFeatS] = compareRadiomicsWithPyradWaveletImgNoInterp;
 ```
-Wrapper function pyFeatureExtraction.py is used to extract features using Pyradiomics. Computed features are stored in  matlab structures, accessible using:
+The wrapper function `pyFeatureExtraction.py` enables feature extraction using Pyradiomics. Results are stored as MATLAB structures, accessible as shown below:
 
 ``` matlab
 %E.g. Retrieve values for 'entropy' feature computed on the original image
@@ -29,14 +33,13 @@ cerrFeatVal = cerrFeatS.(imageType).(featureClass).(featureName);
 
 ## 2. Image pre-processing using CERR vs. Pyradiomics
 
-A sample script to compare LoG and wavelet filters is provided. The wrapper function 'pyProcessImage' is used for pre-processing using pyradiomics.
+A sample script for comparing LoG and Wavelet filters is provided. The wrapper function `pyProcessImage.m` handles pre-processing using Pyradiomics.
 
 ```matlab
 % Comparing pre-processing using (1) LoG filter with sigma = 3.0mm, 4.0mm  (2) 'Coif1' wavelet filter 
 [pyFiltS,cerrFiltS] = comparePyradFilters;
-
 ```
 
 ## 3. Comparing against IBSI benchmarks
-Sample scripts for comparing CERR radiomics and Pyradiomics against IBSI benchmarks are detailed in 
+Sample scripts for comparing CERR radiomics and Pyradiomics calculations against IBSI benchmarks are detailed in 
 [Benchmarking CERR Radiomics with other software](https://github.com/cerr/CERR/wiki/Benchmarking-CERR-Radiomics-with-other-software).
