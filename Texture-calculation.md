@@ -26,11 +26,15 @@ Eg.: 3-D wavelets filter.</em>
 * ## Sample code
 
 ``` matlab
-planC = createTextureMaps(scanNum,structNum,ftype,paramS,label,planC);  
+planC = generateTextureMapFromPlanC(planC,scanNum,strNum,configFilePath)
 ```
-`ftype` is the class of texture to be computed. Supported classes include `HaralickCooccurance`, `Wavelets`, `Sobel`, `LoG` (ITK-compliant), `LoG_IBSI` (IBSI-compliant), `Gabor`, `Mean`, `FirstOrderStatistics`, `LawsConvolution`, `LawsEnergy`, and `CoLlage`. Selected SimpleITK filters can be invoked by specifying `SimpleITK` as the filter type. 
+where `strNum` maybe the index of a structure in `planC` or a binary mask (3D). In the latter case, the associated scan index should be passed through `scanNum`. If the structure index is provided, `scanNum` should be left empty (`[]`). `configFilePath` is the path to the JSON file specifying filter types & associated parameters.
 
-`paramS` is a dictionary of parameters specific to each texture class, listed below.
+The JSON settings file is parsed to produce a parameter dictionary `paramS`:  
+```matlab
+paramS = getRadiomicsParamTemplate(configFilePath);
+```
+Supported settings (`paramS`) for the available filters are described below:  
 
 ### Haralick co-occurrence
 
