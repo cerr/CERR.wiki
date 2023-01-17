@@ -45,7 +45,7 @@
                  }  
      ```
  
-  * Wavelets
+  * Wavelets (requires Matlab's Wavelet toolbox)
 
     ```json    
 
@@ -84,7 +84,7 @@
 	          }
     ```
 
-  * CoLlage
+  * CoLlage (not standardized in IBSI)
 
     ```json
     "imageType": {
