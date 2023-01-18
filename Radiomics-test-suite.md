@@ -1,4 +1,4 @@
-Inter-software tests are written to match CERR's radiomics calculation with ITK and pyradiomics. ITK and pyradiomics should be installed in order to run these tests. The test wrappers for ITK and pyradiomics are provided. 
+CERR provides tests to compare CERR's radiomics calculation with [ITK](https://itk.org/) and [Pyradiomics](https://github.com/Radiomics/pyradiomics) ITK and pyradiomics. ITK and pyradiomics should be installed separately in order to run these tests. 
 
 Test functions use a randomly generated matrix as the input image and a bounded mask. The same matrix and mask are passed to pyradiomics/ITK. Each feature value is compared between with CERR and a percentage value of difference is calculated and displayed. 
 
