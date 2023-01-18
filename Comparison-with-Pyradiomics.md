@@ -39,7 +39,3 @@ A sample script for comparing LoG and Wavelet filters is provided. The wrapper f
 % Comparing pre-processing using (1) LoG filter with sigma = 3.0mm, 4.0mm  (2) 'Coif1' wavelet filter 
 [pyFiltS,cerrFiltS] = comparePyradFilters;
 ```
-
-## 3. Comparing against IBSI benchmarks
-Sample scripts for comparing CERR radiomics and Pyradiomics calculations against IBSI benchmarks are detailed in 
-[Benchmarking CERR Radiomics with other software](https://github.com/cerr/CERR/wiki/Benchmarking-CERR-Radiomics-with-other-software).
