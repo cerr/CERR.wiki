@@ -1,5 +1,3 @@
-## Calculate global radiomics features.
-
 **1.** [Import DICOM to CERR](https://github.com/cerr/CERR/wiki/Importing-to-CERR) 
 
 **2.** Ensure uniform structure names across the cohort.
