@@ -1,5 +1,5 @@
 ## Introduction
-Radiomics involves reducing the image within the region of interest (anaotmical structure) to scalar features. This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels. The radiomics features can be calculated for the original or the [texture](https://github.com/cerr/CERR/wiki/Texture-calculation) (or pre-processed) images.
+Radiomics involves extracting scalar features from an image within the region of interest (anaotmical structure). This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels. The radiomics features can be calculated for the original or the [texture](https://github.com/cerr/CERR/wiki/Texture-calculation) (or pre-processed) images. The image feature definitions follow [IBSI standardization](https://ibsi.readthedocs.io/en/latest/03_Image_features.html).
 
 ## Features
 * [First order (intensity)](https://github.com/cerr/CERR/wiki/First-order-statistics)
@@ -8,13 +8,33 @@ Radiomics involves reducing the image within the region of interest (anaotmical 
 * [Intensity Volume Histogram (IVH)](https://github.com/cerr/CERR/wiki/Intensity-volume-histogram-(IVH)-features)
 * [Higher order (texture)](https://github.com/cerr/CERR/wiki/Higher-order-radiomics-features)
 
-## Feature extraction
-#### [Batch calculate Global Radiomics features](https://github.com/adityaapte/CERR/wiki/Example1-batch-calculate-global-radiomics-features-for-the-patient-cohort): This is an example to calculate global radiomics for a cohort of patients. It assumes that the anatomical structure is consistently named across the entire cohort.
-#### [Wrapper function for radiomics calculation](https://github.com/adityaapte/CERR/wiki/example-wrapper_function_for_radiomics_calculation): This is an example to demonstrate using the `calcGlobalRadiomicsFeatures` wrapper function to extract radiomics features.
-#### [Obtain scan values within an ROI for the patient cohort](https://github.com/adityaapte/CERR/wiki/example-to-obtain-scan-values-within-an-roi-for-the-patient-cohort): This is an example to obtain the scan values from each and every voxel within the region of interest for the cohort of patients. This can be useful to determine the optimal number of discretization levels required for feature calculation.
+## Use cases
+### Extracting radiomics for a single image and ROI:  
+`calcGlobalRadiomicsFeatures` is the wrapper function for extracting scalar Radiomics features. It requires the follownig input parameters:
+  * scanNum: The index of the scan or the texture map (stored as pseudo scan).  
+  * structNum: The index of the structure number (as in `planC{indexS.structures}`).  
+  * paramS: [The parameters used for feature calculation](https://github.com/adityaapte/CERR/wiki/Global-radiomics-feature-calculation-parameters). 
+  * planC: CERR's planC object. Can be accessed by `global planC` or by loading the CERR file in GNU Octave or Matlab. 
+
+The following demonstrates calling `calcGlobalRadiomicsFeatures` for feature calculation.
+```` matlab
+paramFileName = 'path/to/json/file/containing/radiomics_settings.json';
+paramS = getRadiomicsParamTemplate(paramFileName);
+global planC
+indexS = planC{end};
+strC = {planC{indexS.structures}.structureName};
+structNum = getMatchingIndex(paramS.structuresC{1},strC,'exact');
+scanNum = getStructureAssociatedScan(structNum,planC);
+featS = calcGlobalRadiomicsFeatures(scanNum, structNum, paramS, planC);
+````
+### Extracting radiomics for a patient cohort: 
+[This](https://github.com/cerr/CERR/wiki/Extracting-radiomics-features-for-a-patient-cohort) example demonstrates the use of `batchExtractRadiomics` wrapper function to extract radiomics features for a patient cohort. The anatomical structure for which features are extracted must be consistently named across the entire cohort and defined in the extraction settings file.
+
+### Obtaining scan intensities for the patient cohort: 
+It is often useful to extract image intensities within the ROI to set the optimal number of discretization levels for feature calculation. [This](https://github.com/cerr/CERR/wiki/example-to-obtain-scan-values-within-an-roi-for-the-patient-cohort) example demonstrates obtaining the scan values from each and every voxel within the region of interest for the cohort of patients. 
 
 ## Signatures
-Feature calculation used to generate various radiomics signatures is provided. For example, the following code computes the features used in [Aerts et al](https://www.nature.com/articles/ncomms5006)'s  radiomics signature:
+CERR provides access to features used in published radiomics signatures. This facilitates their validation on user-collected datasets. For example, the following code computes the features used in [Aerts et al](https://www.nature.com/articles/ncomms5006)'s radiomics signature:
 ```` matlab
 % Structure index
 structNum = 1;
@@ -26,8 +46,9 @@ global planC
 featureS = getNcomms5006Feature(structNum,planC)
 ````
 
-## Inter-software test suite
-The [radiomics test suite](https://github.com/adityaapte/CERR/wiki/Radiomics-test-suite) tests CERR's radiomics feature calculation with open-source software [ITK](https://itk.org/). Sample scripts for comparison of radiomics calculations between CERR and [Pyradiomics](https://github.com/Radiomics/pyradiomics) are also [available](https://github.com/cerr/CERR/wiki/Comparison-with-Pyradiomics). Additionally, test script for comparing CERR's radiomics implementation against IBSI benchmarks is [provided](https://github.com/cerr/CERR/wiki/Benchmarking-CERR-Radiomics-with-other-software).
+## Benchmarking radiomics calculation
+CERR's radiomics implementation is benchmarked with [IBSI](https://github.com/cerr/CERR/wiki/Benchmarking-CERR-Radiomics-with-other-software), [ITK](https://github.com/cerr/CERR/wiki/Radiomics-test-suite) and [Pyradiomics](https://github.com/cerr/CERR/wiki/Comparison-with-Pyradiomics).
+
 
 ## Citing CERR radiomics:  
 Apte AP, Iyer A, Crispin-Ortuzar M, Pandya R, V.van Dijk L, Spezi E, Thor M, Um H, Veeraraghavan H, Oh JH, Shukla-Dave A, Deasy JO (2018). Technical Note: Extension of CERR for computational radiomics: a comprehensive MATLAB platform for reproducible radiomics research, Med. Phys., 45 (8), pp. 3713–3720, August 2018. PMID: 29896896
