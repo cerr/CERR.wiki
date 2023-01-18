@@ -1,6 +1,6 @@
 [Sample scripts](https://github.com/cerr/CERR/tree/master/Unit_Testing/tests_for_cerr) are provided to compare radiomics calculations between CERR and [Pyradiomics](https://github.com/Radiomics/pyradiomics)
 
-Associated configuration files (`JSON` format for CERR and `YAML` for Pyradiomics) are [distributed](https://github.com/cerr/CERR/tree/master/Unit_Testing/settings_for_comparisons) with CERR. 
+Associated configuration files (`JSON` format for CERR and `YAML` for Pyradiomics) are [distributed](https://github.com/cerr/CERR/tree/master/Unit_Testing/settings_for_comparisons) with CERR. Customizing these settings is possible by modifying this file following the [pyradiomics documentation](http://pyradiomics.readthedocs.io/en/latest/customization.html?highlight=yaml). 
 
 The following examples use a Lung CT Phantom provided by the [IBSI](https://github.com/cerr/CERR/tree/master/Unit_Testing/data_for_cerr_tests/IBSI1_CT_phantom) to compare the two implementations.
 
