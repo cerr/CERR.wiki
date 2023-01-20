@@ -64,6 +64,8 @@ The following command can be used to deploy AI models in most cases:
 
 #### With DICOM-format input
 
+**Input structure**: A single, flat directory containing DICOM images and associated RT objects for all the modalities required by the model.
+
 ``` matlab
 runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,save_flag,container_path);
 ```  
