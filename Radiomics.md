@@ -18,14 +18,33 @@ Radiomics involves extracting scalar features from an image within the region of
 
 The following demonstrates calling `calcGlobalRadiomicsFeatures` for feature calculation.
 ```` matlab
-paramFileName = 'path/to/json/file/containing/radiomics_settings.json';
+paramFileName = fullfile(getCERRPath,'ModelImplementationLibrary',...
+    'RadiomicsModels','Settings','paramsForCtRadiomics.json');
+planCFile = fullfile(getCERRPath,'..','Unit_Testing','data_for_cerr_tests',...
+    'CERR_plans','head_neck_ex1_20may03.mat.bz2');
+strName = 'Target 1';
+
+% Load planC
+planC = loadPlanC(planCFile,tempdir);
+planC = updatePlanFields(planC);
+planC = quality_assure_planC(planCFile, planC);
+
+% Obtain settings
 paramS = getRadiomicsParamTemplate(paramFileName);
-global planC
+
+% Find matching structure index in planC
 indexS = planC{end};
 strC = {planC{indexS.structures}.structureName};
-structNum = getMatchingIndex(paramS.structuresC{1},strC,'exact');
+structNum = getMatchingIndex(strName,strC,'exact');
 scanNum = getStructureAssociatedScan(structNum,planC);
+
+% Call feature calculator
 featS = calcGlobalRadiomicsFeatures(scanNum, structNum, paramS, planC);
+
+% Write to CSV
+csvFile = 'test_radiomics_features.csv';
+writeFeaturesToCSV(featS,csvFile,{'test'})
+
 ````
 ### Extracting radiomics for a patient cohort: 
 [This](https://github.com/cerr/CERR/wiki/Extracting-radiomics-features-for-a-patient-cohort) example demonstrates the use of `batchExtractRadiomics` wrapper function to extract radiomics features for a patient cohort. The anatomical structure for which features are extracted must be consistently named across the entire cohort and defined in the extraction settings file.
