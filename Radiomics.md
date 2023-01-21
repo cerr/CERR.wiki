@@ -10,19 +10,21 @@ Radiomics involves extracting scalar features from an image within the region of
 
 ## Use cases
 ### Extracting radiomics for a single image and ROI:  
-`calcGlobalRadiomicsFeatures` is the wrapper function for extracting scalar Radiomics features. It requires the follownig input parameters:
-  * scanNum: The index of the scan or the texture map (stored as pseudo scan).  
-  * structNum: The index of the structure number (as in `planC{indexS.structures}`).  
-  * paramS: [The parameters used for feature calculation](https://github.com/adityaapte/CERR/wiki/Global-radiomics-feature-calculation-parameters). 
-  * planC: CERR's planC object. Can be accessed by `global planC` or by loading the CERR file in GNU Octave or Matlab. 
-
-The following demonstrates calling `calcGlobalRadiomicsFeatures` for feature calculation.
+The following demonstrates extraction of radiomics for a `planC` object. The parameters used for feature calculation are passed via a [JSON format settings file](https://github.com/adityaapte/CERR/wiki/Global-radiomics-feature-calculation-parameters). 
 ```` matlab
+% Settings file in JSON format
 paramFileName = fullfile(getCERRPath,'ModelImplementationLibrary',...
     'RadiomicsModels','Settings','paramsForCtRadiomics.json');
+
+% planC object to load from file
 planCFile = fullfile(getCERRPath,'..','Unit_Testing','data_for_cerr_tests',...
     'CERR_plans','head_neck_ex1_20may03.mat.bz2');
+
+% Structure name to extract radiomics
 strName = 'Target 1';
+
+% Path/name of CSV file to write extracted features
+csvFile = 'test_radiomics_features.csv';
 
 % Load planC
 planC = loadPlanC(planCFile,tempdir);
@@ -42,12 +44,41 @@ scanNum = getStructureAssociatedScan(structNum,planC);
 featS = calcGlobalRadiomicsFeatures(scanNum, structNum, paramS, planC);
 
 % Write to CSV
-csvFile = 'test_radiomics_features.csv';
 writeFeaturesToCSV(featS,csvFile,{'test'})
 
 ````
 ### Extracting radiomics for a patient cohort: 
-[This](https://github.com/cerr/CERR/wiki/Extracting-radiomics-features-for-a-patient-cohort) example demonstrates the use of `batchExtractRadiomics` wrapper function to extract radiomics features for a patient cohort. The anatomical structure for which features are extracted must be consistently named across the entire cohort and defined in the extraction settings file.
+This example demonstrates the use of `batchExtractRadiomics` wrapper function to [batch extract radiomics](https://github.com/cerr/CERR/wiki/Extracting-radiomics-features-for-a-patient-cohort) for a patient cohort. The anatomical structure for which features are extracted must be consistently named across the entire cohort and defined in the extraction settings file. If structure is not consistent named, structurte index can be specified via strFileMapC as shown below. 
+
+```` matlab
+% Directory containing CERR files
+dirName = fullfile(getCERRPath,'..','Unit_Testing','data_for_cerr_tests',...
+    'CERR_plans');
+ 
+% Settings file containing radiomics settings 
+paramFileName = fullfile(getCERRPath,'ModelImplementationLibrary',...
+    'RadiomicsModels','Settings','paramsForCtRadiomics.json');
+
+% File path/name to write the extracted features
+csvFile = 'test_batch_radiomics_features.csv';
+
+% Specify structure index per planC file if structure name is not consistent across the patient cohort.
+strFileMapC(1,1:2) = {'head_neck_ex1_20may03',11};
+strFileMapC(2,1:2) = {'lung_ex1_20may03',3};
+strFileMapC(3,1:2) = {'prostex_9may03',4};
+
+% Call batch feature calculator
+featureS = batchExtractRadiomics(dirName,paramFileName,strFileMapC);
+
+% Write batch to CSV
+numIds = length(featureS);
+idC = cell(numIds,1);
+for iFile = 1:numIds
+    [~,idC{iFile}] = fileparts(featureS(iFile).fileName);
+end
+writeFeaturesToCSV(featureS,csvFile,idC)
+
+````
 
 ### Obtaining scan intensities for the patient cohort: 
 It is often useful to extract image intensities within the ROI to set the optimal number of discretization levels for feature calculation. [This](https://github.com/cerr/CERR/wiki/example-to-obtain-scan-values-within-an-roi-for-the-patient-cohort) example demonstrates obtaining the scan values from each and every voxel within the region of interest for the cohort of patients. 
