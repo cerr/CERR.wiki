@@ -81,20 +81,8 @@ writeFeaturesToCSV(featureS,csvFile,idC)
 ````
 
 ### Obtaining scan intensities for the patient cohort: 
-It is often useful to extract image intensities within the ROI to set the optimal number of discretization levels for feature calculation. [This](https://github.com/cerr/CERR/wiki/example-to-obtain-scan-values-within-an-roi-for-the-patient-cohort) example demonstrates obtaining the scan values from each and every voxel within the region of interest for the cohort of patients. 
+It is often useful to extract image intensities within the ROI to set the optimal number of discretization levels for feature calculation. [This example](https://github.com/cerr/CERR/wiki/example-to-obtain-scan-values-within-an-roi-for-the-patient-cohort) demonstrates obtaining the scan values from each and every voxel within the region of interest for the cohort of patients. 
 
-## Signatures
-CERR provides access to features used in published radiomics signatures. This facilitates their validation on user-collected datasets. For example, the following code computes the features used in [Aerts et al](https://www.nature.com/articles/ncomms5006)'s radiomics signature:
-```` matlab
-% Structure index
-structNum = 1;
-
-% Access the planC object
-global planC
-
-% Calculate the signature features
-featureS = getNcomms5006Feature(structNum,planC)
-````
 
 ## Benchmarking radiomics calculation
 CERR's radiomics implementation is benchmarked with [IBSI](https://github.com/cerr/CERR/wiki/Benchmarking-CERR-Radiomics-with-other-software), [ITK](https://github.com/cerr/CERR/wiki/Radiomics-test-suite) and [Pyradiomics](https://github.com/cerr/CERR/wiki/Comparison-with-Pyradiomics).
