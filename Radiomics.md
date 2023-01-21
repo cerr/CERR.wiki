@@ -63,7 +63,7 @@ paramFileName = fullfile(getCERRPath,'ModelImplementationLibrary',...
 csvFile = 'test_batch_radiomics_features.csv';
 
 % Specify structure index per planC file if structure name is not consistent across the patient cohort.
-strFileMapC(1,1:2) = {'head_neck_ex1_20may03',11};
+strFileMapC(1,1:2) = {'head_neck_ex1_20may03.mat.bz2',11};
 strFileMapC(2,1:2) = {'lung_ex1_20may03',3};
 strFileMapC(3,1:2) = {'prostex_9may03',4};
 
