@@ -15,7 +15,7 @@ CToffset = planC{indexS.scan}(scanNum).scanInfo(1).CTOffset;
 scan3M = scan3M - double(CToffset);
 mask3M = getStrMask(strNum,planC);
 
-% Get input grid & resolution
+% Get input grid, origin & resolution
 [xValsV, yValsV, zValsV] = getScanXYZVals(planC{indexS.scan}(scanNum));
 if yValsV(1) > yValsV(2)
     yValsV = fliplr(yValsV);
@@ -23,6 +23,7 @@ end
 dx = median(diff(xValsV));
 dy = median(diff(yValsV));
 dz = median(diff(zValsV));
+originV = [xValsV(1),yValsV(1),zValsV(end)];
 inputResV = [dx,dy,dz]
 
 
@@ -33,7 +34,7 @@ resampleMethod = 'linear'; %select from: 'linear','cubic','nearest',
 gridAlignMethod = 'center';
 
 [xResampleV,yResampleV,zResampleV] = ...
-    getResampledGrid(outputResV,xValsV,yValsV,zValsV,gridAlignMethod);
+    getResampledGrid(outputResV,xValsV,yValsV,zValsV,originV,gridAlignMethod);
 [outScan3M,outMask3M] = resampleScanAndMask(double(scan3M),double(mask3M),xValsV,yValsV,zValsV,...
     xResampleV,yResampleV,zResampleV,resampleMethod);
 
