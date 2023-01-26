@@ -20,23 +20,26 @@ mask3M = getStrMask(strNum,planC);
 if yValsV(1) > yValsV(2)
     yValsV = fliplr(yValsV);
 end
-dx = median(diff(xValsV));
-dy = median(diff(yValsV));
-dz = median(diff(zValsV));
 originV = [xValsV(1),yValsV(1),zValsV(end)];
-inputResV = [dx,dy,dz]
 
 
 % Specify resampling parameters
 outputResV =  [0.1 0.1 0.15]
 resampleMethod = 'linear'; %select from: 'linear','cubic','nearest',
                            %'makima','spline','sinc'.
+roiResampleMethod = 'linear';
 gridAlignMethod = 'center';
+extrapVal = 0;
 
 [xResampleV,yResampleV,zResampleV] = ...
     getResampledGrid(outputResV,xValsV,yValsV,zValsV,originV,gridAlignMethod);
-[outScan3M,outMask3M] = resampleScanAndMask(double(scan3M),double(mask3M),xValsV,yValsV,zValsV,...
-    xResampleV,yResampleV,zResampleV,resampleMethod);
+
+outScan3M = imgResample3d(double(scan3M),xValsV,yValsV,zValsV,...
+    xResampleV,yResampleV,zResampleV,resampleMethod,extrapVal);
+
+outMask3M = imgResample3d(single(mask3M),xValsV,yValsV,...
+    zValsV,xResampleV,yResampleV,zResampleV,roiResampleMethod) >= 0.5;
+
 
 % Add resampled scan to to planC
 scanInfoS.horizontalGridInterval = outputResV(1);
