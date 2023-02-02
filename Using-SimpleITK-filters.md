@@ -1,4 +1,5 @@
-CERR provides a [wrapper](https://github.com/cerr/CERR/blob/31fea0881d4e4c8652d127f34da789d443fcea07/CERR_core/PlanMetrics/heterogenity_metrics/sitkWrapper.m) to extend access to image filters in the SimpleITK package.
+CERR provides a [wrapper](https://github.com/cerr/CERR/blob/31fea0881d4e4c8652d127f34da789d443fcea07/CERR_core/PlanMetrics/heterogenity_metrics/sitkWrapper.m) to extend access to seelct image filters in the SimpleITK package. See `sitkWrapper.m` for supported filters.
+
 
 ## Requirements
 * CERR
