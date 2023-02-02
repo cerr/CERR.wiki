@@ -25,7 +25,8 @@ Radiomic features can be calculated using the original scanned image or derived 
 
 The pages linked above provide descriptions of individual filter settings and sample configurations.
 
-### Example 1. Feature extraction from `Original` and `Wavelet` image types
+**Example 1.**
+Feature extraction from `Original` and `Wavelet` image types
 ````
 "imageType": {
   		  "Original": {},
@@ -35,9 +36,11 @@ The pages linked above provide descriptions of individual filter settings and sa
 				"Direction": "HLH"
 			      }
 
-              }
+              }  
 ````
-It is possible to specify multiple settings for the same filter type as a list of parameter dictionaries. For example, to extract radiomics from different directional filtered ````wavelet```` images:
+
+**Example 2**  It is possible to specify multiple settings for the same filter type as a list of parameter dictionaries. For example, to extract radiomics from different directional filtered ````wavelet```` images, e.g.:
+
 ````
 "imageType": {
   		  "Original": {},
@@ -55,8 +58,10 @@ It is possible to specify multiple settings for the same filter type as a list o
 	    }
 ````
 
-## Settings for various features:
-Settings for various types of radiomics features are specified within the ````settings```` dictionary. Additionally, the ````perturbation```` dictionary specifies the sequence of perturbation chains ([Zwanenburg et al](https://www.nature.com/articles/s41598-018-36938-4)) to be applied before feature extraction. This dictionary can be left empty in case no perturbation is to be applied. Note that this dictionary will be left empty for radiomics extraction for outcomes modeling.
+## Settings for radiomic feature extraction:
+Pre-processing settings including `padding`, `resampling` and `perturbation` are specified within the **settings** dictionary. The ````perturbation```` dictionary specifies the sequence of perturbation chains ([Zwanenburg et al](https://www.nature.com/articles/s41598-018-36938-4)) to be applied before feature extraction. This dictionary can be left empty in case no perturbation is to be applied. Note that this dictionary should be left empty for radiomics extraction for outcomes modeling.  
+
+This section additionally supports settings specific to different radiomics feature classes, i.e, `firstOrder`, `texture`, `shape`, `peakValley`, and `ivh`. Supported configurations are described below.  
 
 ````
 "settings": {	
