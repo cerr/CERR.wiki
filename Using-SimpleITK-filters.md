@@ -28,6 +28,5 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:path/to/python
 ```matlab
 global planC
 strNum = 1;
-configFilePath = '/path/to/config.json';
-planC = generateTextureMapFromPlanC(planC,strNum,configFilePath );
+planC = generateTextureMapFromPlanC(planC,[],strNum,paramS);
 ```
