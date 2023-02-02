@@ -10,6 +10,7 @@
 * [Gabor filter](https://github.com/cerr/CERR/wiki/Gabor-filter)
 * [Laplacian of Gaussian filter](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter)
 * [CoLlAGe](https://github.com/cerr/CERR/wiki/CoLlAGe)
+* [SimpleITK](https://github.com/cerr/CERR/wiki/Using-SimpleITK-filters)
 
 ## Computing texture maps
 
