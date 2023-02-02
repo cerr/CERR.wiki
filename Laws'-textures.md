@@ -49,7 +49,6 @@ The following settings can be used to (1) apply the L5E5 Laws Energy filter with
                 "EnergyKernelSize": [15,15],
                 "EnergyPadMethod": "mirror",
                 "EnergyPadSize" : [7,7,0]
-			  }
 	    },
 
 "settings": {		   
@@ -65,7 +64,7 @@ The following settings can be used to (1) apply the L5E5 Laws Energy filter with
                                      "binNumEntropy":0
                                  }
 
-    }
+            }
 }
 
 ```
