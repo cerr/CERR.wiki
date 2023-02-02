@@ -26,6 +26,10 @@ OrientationAggregation.: "average", "max", or "std". Used to aggregate responses
 ImagePlane.: "Axial" (default), "Sagittal" or "Coronal". Specify list of planes to approximate 3D computation.
 PlaneAggregation: "average", "max", or "std". Used to aggregate responses over input image planes.
 
+* 3D implementation  
+To approximate 3D filtering, a 2D Gabor filter is applied to each orthogonal plane, followed by averaging response maps across the planes.
+
+
 ## Usage  
 Filters can be applied by manually creating a dictionary of parameters or passing them via JSON-format configuration files.  
 
@@ -74,7 +78,7 @@ The following settings can be used to (1) apply Gabor filters at a number of ori
 
 ```
 
-## 3D implementation
+* Modification for 3D implementation  
 To approximate 3D filtering, a 2D Gabor filters is applied to each orthogonal plane, followed by averaging response maps across the planes.
 
 ```json
