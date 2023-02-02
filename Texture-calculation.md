@@ -12,9 +12,22 @@
 * [CoLlAGe](https://github.com/cerr/CERR/wiki/CoLlAGe)
 * [SimpleITK](https://github.com/cerr/CERR/wiki/Using-SimpleITK-filters)
 
+### Rotational invariance   
+CERR also supports rotation-invariant filtering by pooling filter responses obtained from rotated versions of the input image. This includes 4 right-angle rotations in 2D or 24 right-angle rotations in 3D.  In addition to the filter settings described at the above links, the following parameters are supported for rotation invariance
+
+``` matlab
+rotS = paramS.RotationInvariance.val
+```
+
+`rotS` is a dictionary with fields:
+rotS.Dim                : '2d' or '3d'
+rotS.AggregationMethod  : 'max', 'avg', or 'std'
+
+
+
 ## Computing texture maps
 
-* ## Graphical interface
+### Graphical interface
 The texture browser GUI operates on scans and segmentations available in the CERR archive. It be accessed from Scan --> Texture Browser.
 <p align="center">
 <img src="https://github.com/aditiiyer/wiki-images/blob/master/TextureGUI.png" alt>  
@@ -24,7 +37,7 @@ Eg.: 3-D wavelets filter.</em>
 </p>
 
 
-* ## Sample code
+### Sample code
 
 ``` matlab
 planC = generateTextureMapFromPlanC(planC,scanNum,strNum,configFilePath)
@@ -37,20 +50,7 @@ paramS = getRadiomicsParamTemplate(configFilePath);
 ```
 JSON configurations are described in [Global-radiomics-feature-calculation-parameters](https://github.com/cerr/CERR/wiki/Global-radiomics-feature-calculation-parameters).
 
-## Rotational invariance   
-CERR also supports rotation-invariant filtering by pooling filter responses obtained from rotated versions of the input image. This includes 4 right-angle rotations in 2D or 24 right-angle rotations in 3D.  
-
-### Usage
-
-``` matlab
-rotS = paramS.RotationInvariance.val
-```
-
-`rotS` is a dictionary with fields:
-rotS.Dim                : '2d' or '3d'
-rotS.AggregationMethod  : 'max', 'avg', or 'std'
-
-### Examples
+## Examples
 
 ``` matlab
 
