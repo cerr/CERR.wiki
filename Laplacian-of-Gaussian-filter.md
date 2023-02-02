@@ -21,9 +21,67 @@ CERR provides a recursive implementation of the LoG filter for improved speed an
 ```` matlab
 log3M = recursiveLOG(img3M,sigma,PixelSizeV)
 ````
+
+## Sample filter configuration
+
+The following settings can be used to (1) apply the standard LoG filter with σ=1.5mm and cutoff=6mm, after cropping around the specified structure and padding by 6 voxel widths and (2) calculate first-order statistics from the filtered image.
+
+```json
+{
+
+"structures": ["ROI"],
+
+"imageType": {
+  		  "LoG_IBSI": {
+                                 "Sigma_mm": [1.5,1.5],
+                                 "CutOff_mm": [6,6]
+			      }
+	    },
+
+"settings": {		   
+                
+                   "padding": {
+                                "cropToMaskBounds": "yes",
+                                "method": "mirror",  
+                                "size": [6,6,0]
+			       },
+    
+                   "firstOrder": { 
+				            "offsetForEnergy": 0,
+                                            "binNumEntropy": 64
+                                 }
+
+    }
+}
+
+```
+
   
-## Example
+## Sample code
 ```` matlab
+
+global planC
+indexS = planC{end};
+
+strC = {planC{indexS.structures}.structureName};
+structsC = paramS.structures;
+structNum = getMatchingIndex(structsC{1},strC,'EXACT');
+
+
+%% 1. Apply filter using JSON configuration
+paramFile = 'CERR/Unit_Testing/settings_for_comparisons)/IBSIPhase2-1ID2a.json';
+paramS = getRadiomicsParamTemplate(paramFile);
+planC = generateTextureMapFromPlanC(planC,[],structNum,paramFile);
+
+
+%% 2. Apply filter and extract radiomic features using JSON configuration
+paramFile = 'CERR/Unit_Testing/settings_for_comparisons)/IBSIPhase2-2ID3a.json';
+scanNum = getStructureAssociatedScan(structNum,planC);
+paramS = getRadiomicsParamTemplate(paramFile);
+cerrFeatS = calcGlobalRadiomicsFeatures(scanNum, structNum, paramS, planC);  
+
+
+%% 3. Apply filter by manually passing parameters
 %Get scan array
 global planC
 indexS = planC{end};
@@ -41,14 +99,14 @@ dy = abs(dy);
 dz = abs(dz);
 pixelSizeV = [dy, dx, dz]*10; % convert from cm to mm
 
-%1. IBSI-compliant LoG filter
+%a. IBSI-compliant LoG filter
 sigmaV = [3,3,3]; %sigma (mm)
 cutOffV = [12,12,12]; %sigma (mm)
 
 logIBSI3M = logFiltIBSI(scan3M ,sigmaV,cutOffV,pixelSizeV)
 
 
-%2. ITK-compliant LoG filter 
+%b. ITK-compliant LoG filter 
 sigma = 3;
 
 %LoG filter (ITK)
