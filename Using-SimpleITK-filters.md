@@ -19,7 +19,11 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:path/to/python
 "sitkLibPath": "path/to/python/Lib/site-packages/"
 ```
 
-* Define JSON [configurations](https://github.com/cerr/CERR/wiki/Texture-calculation) for texture calculation. Supported filters include: GradientImageFilter, HistogramMatchingImageFilter, LaplacianRecursiveGaussianImageFilter, N4BiasFieldCorrectionImageFilter, and N4BiasAndHistogramCorrectionImageFilter. 
+## Filter parameters  
+
+* paramS.sitkFilterName.val : SITK filter name. Supported filters include: GradientImageFilter, HistogramMatchingImageFilter, LaplacianRecursiveGaussianImageFilter, N4BiasFieldCorrectionImageFilter, and N4BiasAndHistogramCorrectionImageFilter.  
+* paramS.(parName).val : Required parameters ('parName') for SITK filter  
+
 
 ```matlab
 global planC
