@@ -67,7 +67,7 @@ paramS = getRadiomicsParamTemplate(paramFile);
 
 ```
 
-### Generating filtered images:
+### Generating filtered images
 ``` matlab
 global planC
 strNum = 1;
@@ -75,7 +75,7 @@ scanNum = [];  % leave empty when passing structNum to automatically identify as
 planC = generateTextureMapFromPlanC(planC,scanNum,strNum,paramS)
 ```
 
-### Extract radiomic features
+### Extracting radiomic features
 ``` matlab
 global planC
 scanNum  = 1;
