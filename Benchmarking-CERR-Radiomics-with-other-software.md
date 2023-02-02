@@ -49,5 +49,9 @@ The [IBSI 2](https://theibsi.github.io/ibsi2/) initiative aims to standardize th
 ### Phase-3
 * **Settings**: JSON-format [files](https://github.com/cerr/CERR/tree/master/Unit_Testing/settings_for_comparisons)(IBSI2-3ID*.json) with settings for  feature extraction following [phase 3](https://arxiv.org/pdf/2006.05470.pdf) specifications are provided. 
 
-## CERR radiomics vs. PyRadiomics
+## Comparing CERR radiomics with PyRadiomics
 See [documentation](https://github.com/cerr/CERR/wiki/Comparison-with-Pyradiomics) for sample tests comparing radiomics calculations between CERR and Pyradiomics.
+
+
+## Citation
+ * Iyer, A., E. LoCastro, H. Veeraraghavan, J. Deasy, and A. Apte (2022). IBSI-Compatible Convolutional Image Texture Filters in CERR, Med. Phys. 49 (6), pp. E686. 
