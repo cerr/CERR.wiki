@@ -10,9 +10,22 @@ Defining two input structures, ````roi1```` and ````roi2````
 ````
 
 ## Image types:
-Radiomic features can be calculated using the original scanned image or derived images. Supported image types include 'Original','HaralickCooccurance', 'LawsConvolution', 'LawsEnergy','Wavelets','Gabor','LoG', 'Sobel', 'FirstOrderStatistics', 'Mean', and 'CoLlage'. [SimpleITK](https://simpleitk.org/) filters can be invoked by setting the image type to 'SimpleITK'. [Sample settings](https://github.com/cerr/CERR/wiki/Example1-batch-calculate-global-radiomics-features-for-the-patient-cohort) are provided for each of the supported image types.  
+Radiomic features can be calculated using the original scanned image or derived images. Supported image types include `Original` as well as: 
 
-An example definition of ````imageType```` field with ````original```` and ````wavelet```` filtered images is as shown below:
+* [HaralickCooccurance](https://github.com/cerr/CERR/wiki/Haralick-texture-features)
+* [LawsConvolution](https://github.com/cerr/CERR/wiki/Laws'-textures) or [LawsEnergy](https://github.com/cerr/CERR/wiki/Laws'-textures) 
+* [FirstOrderStatistics](https://github.com/cerr/CERR/wiki/Patch-wise-first-order-statistics)
+* [Mean](https://github.com/cerr/CERR/wiki/Mean-filter)
+* [Wavelets](https://github.com/cerr/CERR/wiki/Wavelet-filter)
+* [Sobel](https://github.com/cerr/CERR/wiki/Sobel-filter)
+* [Gabor](https://github.com/cerr/CERR/wiki/Gabor-filter)
+* [LoG_IBSI](https://github.com/cerr/CERR/wiki/Laplacian-of-Gaussian-filter)
+* [CoLlAGe](https://github.com/cerr/CERR/wiki/CoLlAGe)
+* [SimpleITK](https://github.com/cerr/CERR/wiki/Using-SimpleITK-filters)
+
+The pages linked above provide descriptions of individual filter settings and sample configurations.
+
+### Example 1. Feature extraction from `Original` and `Wavelet` image types
 ````
 "imageType": {
   		  "Original": {},
@@ -24,7 +37,7 @@ An example definition of ````imageType```` field with ````original```` and ````w
 
               }
 ````
-It is possible to specify multiple parameters for the same class of the derived image as a list of parameter dictionaries. For example, to extract radiomics from different directional filtered ````wavelet```` images:
+It is possible to specify multiple settings for the same filter type as a list of parameter dictionaries. For example, to extract radiomics from different directional filtered ````wavelet```` images:
 ````
 "imageType": {
   		  "Original": {},
