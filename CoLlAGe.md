@@ -17,7 +17,7 @@ paramS.<parameter_name>.val = <value>;
 where `parameter_name` is one of the supported filter parameters listed above and `value`, one of the associated arguments.
 
 * **Sample filter configuration**  
-The following settings can be used to (1) obtain the LLH decomposition using the daubechies-3 wavelet filter after cropping around the specified structure and padding by 3 voxel widths, and (2) calculate first-order statistics from the filtered image.
+The following settings can be used to (1) obtain a CoLlage-filtered after cropping around the specified structure and padding by M voxel widths, and (2) calculate first-order statistics from the filtered image.
 
 
 ```json 
@@ -26,10 +26,10 @@ The following settings can be used to (1) obtain the LLH decomposition using the
 "structures": ["ROI"],
 
 "imageType": {
-  		   "Dimension ": {
+  		   "CoLlage": {
 			    	    "Dimension ": 2,
 				    "Dominant_Dir_Radius": [N N N],
-				    "Cooccur_Radius": [N N N],
+				    "Cooccur_Radius": [P P P],
                                     "Number_Gray_Levels": 64
 			        }
 	    },
@@ -39,7 +39,7 @@ The following settings can be used to (1) obtain the LLH decomposition using the
                    "padding": {
                                 "cropToMaskBounds": "yes",
                                 "method": "mirror",  
-                                "size": [N N N]
+                                "size": [M M M]
                               },
 
                    "firstOrder": { 
