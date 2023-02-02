@@ -24,15 +24,39 @@ R5   = [ 1,  -4,   6,  -4,   1]
 
 CERR also supports **Laws Energy** maps, computed as the local mean of absolute intensities in a Laws texture map. 
 
-## Implementation
-
+**Implementation**  
 
 * **2-D** & **3-D** convolution kernels are computed by combining these 1-D convolution kernels using outer products.
 
 * CERR provides the 2-D and 3-D kernels generated using all possible combinations of these 1-D masks. Kernels are normalized if the `normFlag` input is set to 'Yes' (required for IBSI compliance).
 
+## Filter parameters
 
-## Sample filter configuration
+*  **Laws' convolution**    
+Direction.: 1- 2D 2- 3D 3- All  
+Type : 1- 3, 2- 5, 3- All  
+Normalize: 'Yes', 'No'  
+
+* **Laws energy**  
+Direction: 1- 2D 2- 3D 3- All  
+Type: 1- 3, 2- 5, 3- All  
+Normalize: 'Yes', 'No'  
+EnergyKernelSize: 3x1 vector specifying mean filter dimensions (set last element to 0 for 2D)  
+EnergyPadMethod: Padding method for mean filter  
+EnergyPadSize: 3x1 vector specifying padding dimensions for mean filter (set last element to 0 for 2D)  
+
+## Usage  
+Filters can be applied by manually creating a dictionary of parameters or passing them via JSON-format configuration files.  
+
+* **Dictionaries** are created using the syntax: 
+```matlab
+paramS.<parameter_name>.val = <value>;
+```  
+
+where `parameter_name` is one of the supported filter parameters listed above and `value`, one of the associated arguments.
+
+
+* **Sample filter configuration**  
 
 The following settings can be used to (1) apply the L5E5 Laws Energy filter with normalization after cropping around the specified structure and padding by 2 voxel widths and (2) calculate first-order statistics from the filtered image.
 
@@ -68,6 +92,31 @@ The following settings can be used to (1) apply the L5E5 Laws Energy filter with
 }
 
 ```
+
+Configurations are parsed and converted to parameter dictionaries using
+
+```matlab
+paramFile = 'Path/to/config_file.json'
+paramS = getRadiomicsParamTemplate(paramFile);
+
+```
+
+### Generating filtered images
+``` matlab
+global planC
+strNum = 1;
+scanNum = [];  % leave empty when passing structNum to automatically identify associated scan index
+planC = generateTextureMapFromPlanC(planC,scanNum,strNum,paramS)
+```
+
+### Extracting radiomic features
+``` matlab
+global planC
+scanNum  = 1;
+strNum = 2; 
+featureS = calcGlobalRadiomicsFeatures(scanNum, structNum, paramS, planC);
+```
+
 
 ***
 
