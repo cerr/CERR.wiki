@@ -1,6 +1,13 @@
 These features contain information about image textural characteristics like homogeneity, gray-tone linear dependencies, contrast, number and nature of boundaries present, and the complexity of the image [ [[1|Haralick-texture-features#Haralickref]] ]. 
 
-## List of available features 
+## Index
+* [Available features](https://github.com/cerr/CERR/wiki/Haralick-texture-features/_edit#available-features)
+* [Notation](https://github.com/cerr/CERR/wiki/Haralick-texture-features/_edit#notation)
+* [Implementation](https://github.com/cerr/CERR/wiki/Haralick-texture-features/_edit#notes-on-implementation)
+* [Filter parameters](https://github.com/cerr/CERR/wiki/Haralick-texture-features/_edit#filter-parameters)
+* [Usage](https://github.com/cerr/CERR/wiki/Haralick-texture-features/_edit#usage)
+
+## Available features 
 The following Haralick textures are available in CERR, as defined in [ [[1|Haralick-texture-features#Haralickref]] ] and [ [[2|Haralick-texture-features#ITKref]] ]:
 
 **1. Energy**  
@@ -75,9 +82,6 @@ where <a href="https://www.codecogs.com/eqnedit.php?latex=\mu_t" target="_blank"
 
 
 
-
-***
-
 ## Notes on implementation
 
 * CERR uses array indexing to speed up texture calculation, resulting in computation times that are competitive with the ITK library. This implementation also works with multiple CPUs, and the computation time can be further reduced by using multiple processor threads.
@@ -86,6 +90,94 @@ where <a href="https://www.codecogs.com/eqnedit.php?latex=\mu_t" target="_blank"
 (3) patch-size defining the neighborhood, (4) handling of edge voxels within the region of interest, (5) averaging co-occurrence matrix vs. texture features across different directions etc. CERR provides a graphical user interface to input these parameters, and visualize their impact on the resulting texture maps. 
 
 * CERR uses Texture Volume Histograms to reduce the Haralick texture maps into scalar features. This lets users make use of the entire distribution of texture values within the region of interest, rather than using just the mean and the standard deviations. 
+
+## Filter parameters
+
+* Required  
+NumLevels: No. gray levels  
+PatchSize: Patch size [numRows, numCols, numSlices]  
+Directionality: 1- 3D, 2 - 2D  
+Type: 'Entropy','Energy','Sum Avg','Homogeneity','Contrast','Correlation','Cluster Shade','Cluster Promincence', 'Haralick Correlation' or 'All'  
+
+* Optional parameters for image quantization    
+minIntensity  
+maxIntensity  
+binWidth  
+
+## Usage 
+Filters can be applied by manually creating a dictionary of parameters or passing them via JSON-format configuration files.  
+
+* **Dictionaries** are created using the syntax: 
+```matlab
+paramS.<parameter_name>.val = <value>;
+```  
+
+where `parameter_name` is one of the supported filter parameters listed above and `value`, one of the associated arguments.
+
+* **Sample filter configuration**  
+The following settings can be used to (1) obtain a Haralick texture map after cropping around the specified structure  and (2) calculate first-order statistics from the filtered image.
+
+
+```json 
+{
+
+"structures": ["ROI"],
+
+"imageType": {
+  		   "HaralickCooccurance": {
+			    	    "NumLevels": 64,
+				    "PatchSize":[5,5,5],
+				    "Directionality": "1",
+                                    "Type": "Entropy",      
+                                    "minIntensity": -1000,
+                                    "maxIntensity": 400,  
+                                    "binWidth": 20  
+			        }
+	    },
+
+"settings": {		   
+
+                   "padding": {
+                                "cropToMaskBounds": "yes",
+                                "method": "mirror",  
+                                "size": [2,2,2]
+                              },
+
+
+                   "firstOrder": { 
+				       "offsetForEnergy": 0,
+                                       "binNumEntropy":64
+                                 }
+
+	    }
+
+}
+```
+Configurations are parsed and converted to parameter dictionaries using
+
+```matlab
+paramFile = 'Path/to/config_file.json'
+paramS = getRadiomicsParamTemplate(paramFile);
+
+```
+
+### Generating filtered images
+``` matlab
+global planC
+strNum = 1;
+scanNum = [];  % leave empty when passing structNum to automatically identify associated scan index
+planC = generateTextureMapFromPlanC(planC,scanNum,strNum,paramS)
+```
+
+### Extracting radiomic features
+``` matlab
+global planC
+scanNum  = 1;
+strNum = 2; 
+featureS = calcGlobalRadiomicsFeatures(scanNum, structNum, paramS, planC);
+```
+
+
 
 
 ***
