@@ -10,7 +10,7 @@ CERR facilitates data pre-processing and export to HDF5 format for training Deep
 
 ***
 
-## Citing this pipeline 
+## Citation
 Iyer, A., LoCastro, E., Apte, A. P., Veeraraghavan, H., & Deasy, J. O. Portable framework to deploy deep learning segmentation models for medical images. bioRxiv. https://www.biorxiv.org/content/10.1101/2021.03.17.435903v1. Published March 19, 2021.
 
 
