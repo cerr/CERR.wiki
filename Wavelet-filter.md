@@ -39,7 +39,7 @@ The following settings can be used to (1) obtain the LLH decomposition using the
 
 "imageType": {
   		   "Wavelets": {
-			    	    "Direction": "LH",
+			    	    "Direction": "LLH",
 				    "Wavelets":"db",
 				    "Index": "3",
                                     "Level": 1,             #Warning: Levels other than 1 have not been tested for IBSI compliance.
@@ -51,7 +51,7 @@ The following settings can be used to (1) obtain the LLH decomposition using the
                    "padding": {
                                 "cropToMaskBounds": "yes",
                                 "method": "mirror",  
-                                "size": [3,3,0]
+                                "size": [3,3,3]
                               },
 
                    "firstOrder": { 
