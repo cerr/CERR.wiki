@@ -1,5 +1,5 @@
 ## Introduction
-Radiomics involves extracting scalar features from an image within the region of interest (anaotmical structure). This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels. The radiomics features can be calculated for the original or the [texture](https://github.com/cerr/CERR/wiki/Texture-calculation) (or pre-processed) images. The image feature definitions follow [IBSI standardization](https://ibsi.readthedocs.io/en/latest/03_Image_features.html).
+Radiomics involves extracting scalar features from an image within the region of interest (anaotmical structure). This typically involves accumulating contributions from all the voxels within the region of interest; for example the mean of intensities from all the voxels. Radiomic features can be computed from the original or [texture](https://github.com/cerr/CERR/wiki/Texture-calculation) (pre-processed) images. Radiomic & texture features are  defined in accordance with the [IBSI guidelines](https://ibsi.readthedocs.io/en/latest/03_Image_features.html).
 
 ## Features
 * [First order (intensity)](https://github.com/cerr/CERR/wiki/First-order-statistics)
@@ -10,7 +10,7 @@ Radiomics involves extracting scalar features from an image within the region of
 
 ## Use cases
 ### Extracting radiomics for a single image and ROI:  
-The following demonstrates extraction of radiomics for a `planC` object. The parameters used for feature calculation are passed via a [JSON format settings file](https://github.com/adityaapte/CERR/wiki/Global-radiomics-feature-calculation-parameters). 
+The following demonstrates extraction of radiomic features beginning with CERR's `planC` format. The parameters used for feature calculation are passed via a [JSON format settings file](https://github.com/adityaapte/CERR/wiki/Global-radiomics-feature-calculation-parameters). 
 ```` matlab
 % Settings file in JSON format
 paramFileName = fullfile(getCERRPath,'ModelImplementationLibrary',...
@@ -68,7 +68,8 @@ strFileMapC(2,1:2) = {'lung_ex1_20may03',3};
 strFileMapC(3,1:2) = {'prostex_9may03',4};
 
 % Call batch feature calculator
-featureS = batchExtractRadiomics(dirName,paramFileName,strFileMapC);
+featureS = batchExtractRadiomics(dirName,paramFileName,strFileMapC); 
+% Note: `strFileMapC` is not required if the structure is consistently named and passed instead via JSON
 
 % Write batch to CSV
 numIds = length(featureS);
