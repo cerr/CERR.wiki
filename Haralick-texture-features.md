@@ -1,11 +1,11 @@
 These features contain information about image textural characteristics like homogeneity, gray-tone linear dependencies, contrast, number and nature of boundaries present, and the complexity of the image [ [[1|Haralick-texture-features#Haralickref]] ]. 
 
 ## Index
-* [Available features](https://github.com/cerr/CERR/wiki/Haralick-texture-features/_edit#available-features)
-* [Notation](https://github.com/cerr/CERR/wiki/Haralick-texture-features/_edit#notation)
-* [Implementation](https://github.com/cerr/CERR/wiki/Haralick-texture-features/_edit#notes-on-implementation)
-* [Filter parameters](https://github.com/cerr/CERR/wiki/Haralick-texture-features/_edit#filter-parameters)
-* [Usage](https://github.com/cerr/CERR/wiki/Haralick-texture-features/_edit#usage)
+* [Available features](https://github.com/cerr/CERR/wiki/Haralick-texture-features/#available-features)
+* [Notation](https://github.com/cerr/CERR/wiki/Haralick-texture-features/#notation)
+* [Implementation](https://github.com/cerr/CERR/wiki/Haralick-texture-features#notes-on-implementation)
+* [Filter parameters](https://github.com/cerr/CERR/wiki/Haralick-texture-features/#filter-parameters)
+* [Usage](https://github.com/cerr/CERR/wiki/Haralick-texture-features/#usage)
 
 ## Available features 
 The following Haralick textures are available in CERR, as defined in [ [[1|Haralick-texture-features#Haralickref]] ] and [ [[2|Haralick-texture-features#ITKref]] ]:
