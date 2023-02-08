@@ -15,9 +15,11 @@ and X<sub>θ</sub>, Y<sub>θ</sub> define the elliptic Gaussian axes at orientat
 * Required  
 
 Sigma_mm : Gaussian smoothing width in mm   
+VoxelSize_mm: Voxel dimensions [dx, dy, dz] in mm (***Note**: Not required if using JSON settings file*)  
 SpatialAspectRatio: Elongation of Gaussian mask  
 Orientation: Orientation in degrees (may be a vector)  
 Wavlength_mm: Wavelength of sinusoid  
+
 
 * Optional  
 
