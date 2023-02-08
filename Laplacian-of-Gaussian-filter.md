@@ -11,13 +11,13 @@ k     - [k1, k2, k3] image directions
 ### Filter parameters  
 * Sigma_mm: Gaussian smoothing width in physical units (mm)  
 * Cutoff_mm: Filter radius in physical units (mm)  
- 
+* VoxelSize_mm : Voxel dimensions [dx, dy, dz] of input image (mm) (*Note: Not required if using JSON settings file)
 
 ## Recursive LoG (ITK compliant)  
 CERR provides a recursive implementation of the LoG filter for improved speed and compatibility with the ITK implementation.    
   
 ### Filter parameters  
-* Sigma_mm.val : Gaussian smoothing width in physical units (mm)    
+* Sigma_mm : Gaussian smoothing width in physical units (mm)    
 
 ## Usage  
 Filters can be applied by manually creating a dictionary of parameters or passing them via JSON-format configuration files.  
