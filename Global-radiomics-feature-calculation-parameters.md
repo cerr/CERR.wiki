@@ -1,4 +1,5 @@
-Parameters used for radiomics calculation are supplied via a user-defined JSON file. Users can create a copy of the [template JSON file](https://github.com/cerr/CERR/blob/master/CERR_core/PlanMetrics/heterogenity_metrics/sample_radiomics_extraction_settings.json) and modify the settings as needed. The following sections describe various elements of radiomics settings in detail.
+Parameters used for radiomics calculation are supplied via a user-defined JSON settings file. Users can create copies of [template](https://github.com/cerr/CERR/wiki/Global-radiomics-feature-calculation-parameters#Sample-settings) JSON files and modify settings as needed.   
+The following sections describe the various elements of the settings file in detail.
 
 ## Structure names
 Names of structures used in feature extraction are specified via the ````structures```` field. Users can standardize structure names by using the [CERR+](https://github.com/cerr/CERR/wiki/CERR-Extractor:-Fusing-DVH-data-with-outcomes) tool. 
@@ -9,7 +10,7 @@ Defining two input structures, ````roi1```` and ````roi2````
 "structures": ["roi1","roi2"]
 ````
 
-## Image types:
+## Image types
 Radiomic features can be calculated using the original scanned image or derived images. Supported image types include `Original` as well as: 
 
 * [HaralickCooccurance](https://github.com/cerr/CERR/wiki/Haralick-texture-features)
@@ -58,7 +59,7 @@ Feature extraction from `Original` and `Wavelet` image types
 	    }
 ````
 
-## Settings for radiomic feature extraction:
+## Settings for radiomic feature extraction
 Pre-processing settings including `padding`, `resampling` and `perturbation` are specified within the **settings** dictionary. The ````perturbation```` dictionary specifies the sequence of perturbation chains ([Zwanenburg et al](https://www.nature.com/articles/s41598-018-36938-4)) to be applied before feature extraction. This dictionary can be left empty in case no perturbation is to be applied. Note that this dictionary should be left empty for radiomics extraction for outcomes modeling.  
 
 This section additionally supports settings specific to different radiomics feature classes, i.e, `firstOrder`, `texture`, `shape`, `peakValley`, and `ivh`. Supported configurations are described below.  
@@ -129,7 +130,7 @@ This section additionally supports settings specific to different radiomics feat
 ````
 
 ## Features
-Extraction of features belonging to a particular class is specified via ````featureClass```` dictionary. The dictionary for each feature class contains the ````featureList```` field which lists the features required for that class. If ````featureList```` contains ````all````, then all features will be generated for that class.
+Classes of of features to be extracted are specified via the ````featureClass```` dictionary. The dictionary for each feature class contains the ````featureList```` field which enumerates the required features. ````featureList```` can be set to ````all```` to extract all available features for a given class.
 
 ````
 "featureClass":{
@@ -167,3 +168,17 @@ Extraction of features belonging to a particular class is specified via ````feat
 
 ````
 
+# Sample settings 
+
+
+| Image modality    | Filter types      | Sample settings | 
+| ------------- |:-------------:| :-----: |
+|  CT           | Original      | [paramsForCtRadiomics.json](https://github.com/cerr/CERR/blob/master/CERR_core/ModelImplementationLibrary/RadiomicsModels/Settings/paramsForCtRadiomics.json) |
+|  CT           | Original, Wavelets, Mean, LoG, Laws Energy, Gabor |[paramsForCtRadiomicsWithFilters.json](https://github.com/cerr/CERR/blob/master/CERR_core/ModelImplementationLibrary/RadiomicsModels/Settings/paramsForCtRadiomicsWithFilters.json) |
+|  MR           | Original, Wavelets, Mean, LoG, Laws Energy, Gabor |[paramsForMRradiomicsWithFilters.json](https://github.com/cerr/CERR/blob/master/CERR_core/ModelImplementationLibrary/RadiomicsModels/Settings/paramsForMRradiomicsWithFilters.json) |
+  
+  
+# Citing CERR Radiomics  
+
+* Apte AP, Iyer A, Crispin-Ortuzar M, Pandya R, V.van Dijk L, Spezi E, Thor M, Um H, Veeraraghavan H, Oh JH, Shukla-Dave A, Deasy JO (2018). Technical Note: Extension of CERR for computational radiomics: a comprehensive MATLAB platform for reproducible radiomics research, Med. Phys., 45 (8), pp. 3713–3720, August 2018. PMID: 29896896
+* Iyer, A., E. LoCastro, H. Veeraraghavan, J. Deasy, and A. Apte (2022). IBSI-Compatible Convolutional Image Texture Filters in CERR, Med. Phys. 49 (6), pp. E686.
