@@ -63,22 +63,14 @@ planC = quality_assure_planC(baseCerrFile,planC);
 The following command can be used to deploy AI models in most cases:
 
 #### With DICOM-format input
+`input_dicom_dir`:Directory containing DICOM images and associated RT objects for all the modalities required by the model.
 
-**Input structure**: A single, flat directory containing DICOM images and associated RT objects for all the modalities required by the model.
+`output_dicom_dir` is the path to which output segmentations are written, and `save_flag` is set to `'Yes'` to save CERR-format (`planC`) archives in addition to DICOM (or `'No'` to skip). Outputs e.g. DICOM RTSTRUCTs/CERR archives are written to the user-provided `output_dicom_dir`. We suggest making a new writable directory to house these results.
 
-``` matlab
-runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,save_flag,container_path);
-```  
-
-where * `input_dicom_dir` is the path to the input directory containing images (DICOM) to be segmented for a single patient, `output_dicom_dir` is the path to which output segmentations are written, and `save_flag` is set to `'Yes'` to save CERR-format (`planC`) archives in addition to DICOM (or `'No'` to skip). Outputs e.g. DICOM RTSTRUCTs/CERR archives are written to the user-provided `output_dicom_dir`. We suggest making a new writable directory to house these results.
-
-#### With `planC`-format input
-``` matlab
-planC = runAIforPlanC(planC,session_dir,algorithm,cmd_flag,1,[],[],container_path);
-```  
+#### With planC-format input
+`planC`: A planC object.
 
 * `session_dir` Running the segmentation container creates a temporary session directory which is deleted once execution ends. The user must provide a "writable" location to create this temporary directory. We suggest making a new directory on the server to house temporary sessions.  
-
 
 * `algorithm` is the name of the segmentation algorithm to execute (see list of valid algorithm names above). To run multiple algorithms in sequence, separate the names using the "^" sign, e.g. `'CT_Heart_DeepLab^CT_Atria_DeepLab'`
 
@@ -87,40 +79,45 @@ planC = runAIforPlanC(planC,session_dir,algorithm,cmd_flag,1,[],[],container_pat
 
 * `container_path` is the full path to the supplied Singularity container.  
 
+* `new_session` flag is set to '0' to use existing session directory (e.g. for sequential application of models) or '1' to create a new directory.
 
-### Advanced options 
+* `waitbar_handle` is a handle to a progress bar
 
+* `ssh_config` **This functionality is currently untested and we recommend passing an empty (`[]`) value.** This flag is intended to support invoking the model on a remote (Linux) server. 
+
+The following inputs are optional input:
+* `inputS` is a data structure containing scan indices input to the model (inferred from scan `identifier` field of configuration file by default).
+* `output_scan_no` is the index of the scan to be associated with model output. This field is relevant for multi-input models. It can be instead inferred from the `outputAssocScan` field of configuration file if provided. 
+* `skip_mask_export` flag is set to '0' if structure masks must be input to the model (turned off ('1') by default).
+
+
+```
+% Initialize dcm4che to create temp dir names
+init_ML_DICOM
+% For Heart substructure segmentation model
+algorithm = 'CT_HeartStructure_DeepLab^CT_HeartSubStructures_DeepLab^CT_Atria_DeepLab^CT_Pericardium_DeepLab^CT_Ventricles_DeepLab';
+% For Thoracic OAR segmentation model
+%algorithm = 'CT_LungOAR_incrMRRN';
+session_dir= '/path/to/segSessions';
+ssh_config= '';
+waitbar_handle= nan;
+container_path= '/path/to//CT_Heart_DeepLab_sing_conda_recipe.def_363df.sif'; % correct substructures
+cmd_flag= 'singContainer';
+new_session= true;
+scanNumToSegment = 1;
+inputS.scan.scanNum = scanNumToSegment; % 1st scan is to be segmented  
+```
 **DICOM-based**
 ``` matlab
-runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,save_flag,container_path,input_scan_nos,output_scan_no,skip_mask_export);
+runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,save_flag,container_path,inputS,scanNumToSegment);
 ```  
 
 **`planC`-based**
 
 ``` matlab
-planC = runAIforPlanC(planC,session_dir,algorithm,cmd_flag,new_session,ssh_config,waitbar_handle,container_path,input_scan_nos,output_scan_no,skip_mask_export);
+planC = runAIforPlanC(planC,session_dir,algorithm,cmd_flag,new_session,ssh_config,waitbar_handle,container_path,inputS,scanNumToSegment);
 ```  
 
-The following inputs are additionally supported (not required in most cases): 
-* `input_scan_nos` is a vector of scan indices input to the model (inferred from scan `identifier` field of configuration file by default).
-* `output_scan_no` is the index of the scan to be associated with model output. This field is relevant for multi-input models. It can be instead inferred from the `outputAssocScan` field of configuration file if provided. 
-* `skip_mask_export` flag is set to '0' if structure masks must be input to the model (turned off ('1') by default).
-* `new_session` flag is set to '0' to use existing session directory (e.g. for sequential application of models) or '1' to create a new directory.
-* `waitbar_handle` is a handle to a progress bar
-* `ssh_config` **This functionality is currently untested and we recommend passing an empty (`[]`) value.** This flag is intended to support invoking the model on a remote (Linux) server. The server must have Singularity 3.5 or above installed. Note: For Windows/Mac users running a Vagrant-based Ubuntu instance via VirtualBox, GPU's on the host system are not accessible due to the limitations of VirtualBox. The remote server must be non-virtual in order to access GPUs.
-
-  Sample server config file with the following fields:
-```json
- {
-  "ssh_key": "/path/to/key/on/client_machine",
-  "ssh_server_name": "",
-  "ssh_uname": "",
-  "server_session_dir": "/path/to/sessionDir/on/client_machine",
-  "container_path": "/path/to/container/on/server/",
-  "bat_file_path": "/path/to/batFile/sshContainerExecScript.bat",
-  "putty_path":"C:\\Program Files (x86)\\PuTTY"
- }
-```
 
 
 ## Examples
