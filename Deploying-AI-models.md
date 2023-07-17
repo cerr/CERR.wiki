@@ -63,12 +63,14 @@ planC = quality_assure_planC(baseCerrFile,planC);
 The following command can be used to deploy AI models in most cases:
 
 #### With DICOM-format input
-`input_dicom_dir`:Directory containing DICOM images and associated RT objects for all the modalities required by the model.
+`input_dicom_dir`:Directory containing DICOM images and associated RT objects for all the modalities required by the model.  We recommend creating a new writable directory to house these results.
 
-`output_dicom_dir` is the path to which output segmentations are written, and `save_flag` is set to `'Yes'` to save CERR-format (`planC`) archives in addition to DICOM (or `'No'` to skip). Outputs e.g. DICOM RTSTRUCTs/CERR archives are written to the user-provided `output_dicom_dir`. We suggest making a new writable directory to house these results.
+`output_dicom_dir` is the path to which outputs (e.g. DVFs, segmentations as DICOM RTSTRUCTs, CERR archives) are written.  
+
+`save_flag` is set to `'Yes'` to save CERR-format (`planC`) archives in addition to DICOM (or `'No'` to skip).  
 
 #### With planC-format input
-`planC`: A planC object.
+`planC`: CERR-specific data structure.
 
 * `session_dir` Running the segmentation container creates a temporary session directory which is deleted once execution ends. The user must provide a "writable" location to create this temporary directory. We suggest making a new directory on the server to house temporary sessions.  
 
@@ -90,37 +92,49 @@ The following inputs are optional input:
 * `output_scan_no` is the index of the scan to be associated with model output. This field is relevant for multi-input models. It can be instead inferred from the `outputAssocScan` field of configuration file if provided. 
 * `skip_mask_export` flag is set to '0' if structure masks must be input to the model (turned off ('1') by default).
 
-
+## Sample call
 ```
 % Initialize dcm4che to create temp dir names
 init_ML_DICOM
-% For Heart substructure segmentation model
+
+% Define I/O paths
+inDcm = '/path/to/inputDcmDir';
+outDcm = '/path/to/outputDcmDir';
+sessionPath = '/path/to/segSessions';
+container_path = '/path/to/CT_Heart_DeepLab_sing_conda_recipe.def_363df.sif'; % e.g.for cardiac substructures
+
+% Specify algorithm<sup>a</sup>
 algorithm = 'CT_HeartStructure_DeepLab^CT_HeartSubStructures_DeepLab^CT_Atria_DeepLab^CT_Pericardium_DeepLab^CT_Ventricles_DeepLab';
-% For Thoracic OAR segmentation model
-%algorithm = 'CT_LungOAR_incrMRRN';
-session_dir= '/path/to/segSessions';
+% algorithm = 'CT_LungOAR_incrMRRN'; % For Thoracic OAR segmentation model
+
+%Specify scan to segment 
+scanNumToSegment = 1;
+inputS.scan.scanNum = scanNumToSegment;   % User-specifies 1st scan is to be segmented  
+outputAssocScan = scanNumToSegment;       % User-specifies 1st scan is to be associated with result
+
+% Set optional flags
 ssh_config= '';
 waitbar_handle= nan;
-container_path= '/path/to//CT_Heart_DeepLab_sing_conda_recipe.def_363df.sif'; % correct substructures
 cmd_flag= 'singContainer';
 new_session= true;
-scanNumToSegment = 1;
-inputS.scan.scanNum = scanNumToSegment; % 1st scan is to be segmented  
+skip_mask_export = true;                  %Set to false if model requires input masks
 ```
+
+* <sup>a</sup> See [documentation](https://github.com/cerr/CERR/wiki/Auto-Segmentation-models) for supported options ("*Apps in Container*").
+
 **DICOM-based**
 ``` matlab
-runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,save_flag,container_path,inputS,scanNumToSegment);
+runAIforDicom(input_dicom_dir,output_dicom_dir,session_dir,algorithm,cmd_flag,save_flag,container_path,inputS,outputAssocScan,skip_mask_export );
 ```  
 
 **`planC`-based**
 
 ``` matlab
-planC = runAIforPlanC(planC,session_dir,algorithm,cmd_flag,new_session,ssh_config,waitbar_handle,container_path,inputS,scanNumToSegment);
+planC = runAIforPlanC(planC,session_dir,algorithm,cmd_flag,new_session,ssh_config,waitbar_handle,container_path,inputS,outputAssocScan,skip_mask_export);
 ```  
 
 
-
-## Examples
+## Demo AI model deployment via CERR
 
 This video demonstrates the deployment of an AI model to segment cardiac substructures in CT using a packaged conda environment
 
