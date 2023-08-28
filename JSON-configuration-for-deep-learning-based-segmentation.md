@@ -29,7 +29,7 @@ Templates: [basic](https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmenta
 
 
 **1.** ***scan***          : This field specifies scan identifiers and pre-processing parameters. Settings for multiple scans can be input as nested lists.  
-   See [supported settings]()                     
+   See [supported settings](https://github.com/cerr/CERR/wiki/Preprocessing-settings-for-scans)                     
 
   #### <ins> For training only</ins>
  
