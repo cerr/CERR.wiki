@@ -96,5 +96,12 @@ Additionally, custom post-processing can be applied by specifying the correspond
                                 {"structureName": "Str2","value": 2, "assocScanIdentifier":{"scan_identifier":"value"}}]*</blockquote>    
 
 
-# Model Library
+## Sample JSONs
+  * [basic settings](https://github.com/cerr/CERR/blob/master/CERR_core/DLSegmentationTraining/sample_train_params.json) for building segmentation models 
+  * [advanced settings](https://github.com/cerr/CERR/blob/testing/CERR_core/DLSegmentationTraining/sample_train_params_advanced.json) for building segmentation models 
+  * [sample settings](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations)  for deploying segmentation models.
+
+---
+
+# Pre-trained model Library
 Configuration files for [pre-trained models](https://github.com/cerr/CERR/tree/master/CERR_core/ModelImplementationLibrary/SegmentationModels/ModelConfigurations).
