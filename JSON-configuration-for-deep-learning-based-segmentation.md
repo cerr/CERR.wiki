@@ -24,7 +24,7 @@ Templates: [basic](https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmenta
 * Supported input types: **scan**, **structure**
 * Supported output types: **labelMap**, **DVF**
 
-## Input settings  
+## Input processing settings  
 ### (Required)
 
 
@@ -43,12 +43,13 @@ Templates: [basic](https://github.com/cerr/CERR/tree/master/CERR_core/DLSegmenta
  
 ### (Optional)
 
-**1.** ***structure***: Specify names of structures to be exported and associated numeric label.
-```structure": {"name": "GTV_copy"}
-```
+**1.** ***structure***: Specify names of structures to be exported and associated numeric label.  
+   ```
+   structure": {"name": "GTV_copy"}
+   ```
 
 
-## Data export settings
+## Data export settings for AI model
 Model I/O related parameters.
      
 1. ***modelInputFormat, modelOutputFormat*** : Data formats input to & output by the segmentation model. Supported options: "NRRD","NIFTI","H5"(default).  
@@ -59,7 +60,7 @@ Model I/O related parameters.
      *Note*: (1) passedScanDim is assumed to be "3D" for NIfTI or NRRD model I/O formats.   
              (2)  If multiple channels are specified, passedScanDim must be "2D". This produces one 3D (multi-channel) H5 file per slice.
 
-## Output settings
+## Output data processing settings
 
 Optional fields for inference only:
 
