@@ -48,6 +48,9 @@ These include parameters for image pre-processing (***"filter"***, ***"register"
           "method": "rigid",  
           "inputCmdFile":"[plastimatch_command/plm_reg_settings_with_starting_transform.txt](https://github.com/cerr/CERR/blob/master/CERR_core/ImageRegistration/plastimatch_command/plm_reg_settings_with_starting_transform.txt)",     
           "copyStr":["Str1","Str2"]}*</blockquote>  
+
+* ***view*** :  Transform image orientation to **axial**, **sagittal** or **coronal** orientations. *Note*: Input scans are assumed to have axial orientation.
+
    
 ### Settings for select input scans
 ---
@@ -101,4 +104,22 @@ To save the ROI mask(s) returned by the selected cropping method(s) to planC (in
           "channels":{"imageType": validType, "slice": validSlice}*</blockquote>
   
     Optional input:
-    * ***"intensityOutsideMask***: Replace intensities outside the region of interest (structure used in cropping) with user-specified value. E.g.: "intensityOutsideMask" : {"val": 0},
+    * ***"intensityOutsideMask***: Replace intensities outside the region of interest (structure used in cropping) with user-specified value. E.g.: "intensityOutsideMask" : {"val": 0},  
+  
+    #### **Examples**
+  * Configuration for single channel output     
+     * With original image (default)    
+       ` "channels": {"imageType":"original", "slice":"current"} `  
+     * With image texture  
+      ` "channels": {"imageType":{"Wavelets":{"Wavelets":"Coif", "Index":"1", "Direction": "HLH"}},
+                     "slice":"current"} `  
+  * Configuration for multi-channel output  
+    * 2.5D  
+      ` "channels": [{"imageType":"original", "slice":"current-1"},`  
+                    `{"imageType":"original", "slice":"current"},`     
+                    `{"imageType":"original", "slice":"current+1"}]`   
+    * Combination of original and derived images (same slice)  
+      ` "channels": [{"imageType":"original", "slice":"current"},`      
+                    `{"imageType":{"Wavelets":{"Wavelets":"Coif", "Index":"1", "Direction": "HLH"}},`    
+                    `"slice":"current"}]`
+    
