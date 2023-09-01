@@ -29,7 +29,7 @@ This field contains nested JSON objects specifying scan identifiers and pre-proc
 These include parameters for image pre-processing (***"filter"***, ***"register"***, ***"resample"***, ***"crop"***, ***"resize"***, ***"view"***, and 
  ***"channels"***), described below.
   
-### Settings for all input scans
+### Settings applied to all input scans
 ---
 * ***filter*** : Dictionary specifying "imageType" (any of the [supported](https://github.com/cerr/CERR/wiki/Texture-calculation) image filters) along with required parameters.
 
@@ -70,10 +70,12 @@ These include parameters for image pre-processing (***"filter"***, ***"register"
  |---------|----------|----------|
  `crop_fixed_amt` | `margins` | ` "margins" : [rowStart,rowEnd,colStart,colEnd,slcStart,slcEnd]`
  `crop_to_bounding_box` OR `crop_to_bounding_box_2d` | `label` | `"label" : L (numeric)`|
- `crop_to_st` OR `crop_to_str_2d`| `structureName` | `"structureName" : "str1"`|
+ `crop_to_str` OR `crop_to_str_2d`| `structureName` | `"structureName" : "str1"`|
+ `crop_to_str_on_scan` OR `crop_to_str_2d_on_scan`| `structureName`, `scanIdentifier` | `"scanIdentifier": {"imageType":"CT"}`, `"structureName" : "str1"`|
  `crop_around_center` | `margins` | `"margins": [numRows,numCols]` |
  `crop_around_structure_center` | `structureName`,`margins` | `"structureName" : "str1"`, </br> `"margins": [numRows,numCols]` </br> |
  `crop_pt_outline` OR `crop_pt_outline_2d` | Required: `outlineThreshold`, `structureName`</br> | `"outlineThreshold": N` (HU),<br> `"structureName": "outlineStrName"`c |
+`crop_pt_outline_on_scan` OR `crop_pt_outline_2d_on_scan` | Required: `scanIdentifier`, `outlineThreshold`, `structureName`</br> | `"scanIdentifier": {"imageType": "CT"}`, `"outlineThreshold": N` (HU),<br> `"structureName": "outlineStrName"` |
  `crop_sup_inf` | - | - |
  `custom method (specify function name)` | - | - |
  `none` | - | - |  
@@ -87,7 +89,8 @@ To save the ROI mask(s) returned by the selected cropping method(s) to planC (in
 </blockquote>
 
 5. ***resize*** : Dictionary of parameters for resizing with fields:
-    * *methods*: Supported methods include "pad2d", "pad3d", "bilinear", "bicubic", "sinc" and "none" (default).
+    * *methods*: Supported methods include "pad2d", "pad3d", "padorcrop2d", "padorcrop3d", "bilinear", "bicubic", "sinc" and "none" (default).
+                 `padorcrop` determines the appropriate operation from input and output image dimensions.
     * *size* : Output dimensions [numRows, numCols]
 
 6. ***channels*** : Dictionary of parameters for populating image channels. 
