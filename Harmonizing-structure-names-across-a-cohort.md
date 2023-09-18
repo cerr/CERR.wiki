@@ -22,3 +22,5 @@ We provide a graphical interface to map structure and dose labels to a standard 
 
 ![t](https://github.com/aditiiyer/wiki-images/blob/master/SNMG_s3.PNG)
 
+## Example
+[For statistical modelling of radiotherapy outcomes](https://github.com/cerr/CERR/wiki/CERR-Extractor:-Fusing-DVH-data-with-outcomes)
