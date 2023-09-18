@@ -92,24 +92,37 @@ This section additionally supports settings specific to different radiomics feat
 
     "firstOrder" :{ 
 		   "binWidthEntropy": 25, #Used to discretize image for entropy calculation.
-		   "offsetForEnergy": 0 # Typically, set to 1000 for CT scans and 0 for other modalities with (+)ve image intensities.
+		   "offsetForEnergy": 0 # Typically, set to 1000 for CT scans and 0 for other modalities with
+                                        # (+)ve image intensities.
                   },
     "texture" :{ 
                  "numGrLevels": [], # number of gray levels to use. Leave empty to use a fixed binwidth.
 	         "binwidth": 25, # binwidth to discretize an image.
-                 "minSegThreshold": -500, # minimum segmentation threshold. Segmentation mask is adjusted to exclude voxels below this value.
-                 "maxSegThreshold": 1000, # maximum segmentation threshold. Segmentation mask is adjusted to exclude voxels above this value.
-		 "minClipIntensity": -500, # minimum clipping intensity. Values less than this are clipped to this value. Clipping is used to ensure identical bins (same start & end intensities across a cohort). Can be left empty to use min intensity from the dataset.
-		 "maxClipIntensity": 1000, # maximum clipping intensity. Values greater than this are clipped to this value.  Clipping is used to ensure identical bins (same start & end intensities across a cohort). Can be left empty to use max intensity from the dataset.
-                 "directionality": "2D", # "2D" (4 directional offsets are used - 0,45,90,135) or "3D" (13 directional offsets are used)
-		 "avgType": "feature", # "feature" (average of features from different offsets)  or "textureMatrix" (feature resulting from texture matrix averaged across different offsets)
+                 "minSegThreshold": -500, # minimum segmentation threshold. Segmentation mask is
+                                          # adjusted to exclude voxels below this value.
+                 "maxSegThreshold": 1000, # maximum segmentation threshold. Segmentation mask is   
+                                          # adjusted to exclude voxels above this value.  
+		 "minClipIntensity": -500, # minimum clipping intensity. Values less than this are clipped  
+                                           # to this value. Clipping is also used to ensure identical bins (same start & end  
+                                           # intensities across a cohort). Leave empty to use min intensity from the dataset.  
+		 "maxClipIntensity": 1000, # maximum clipping intensity. Values greater than this are clipped  
+                                           # to this value.  Clipping is also used to ensure identical bins (same start & end  
+                                           # intensities across a cohort). Leave empty to use max intensity from the dataset.  
+                 "directionality": "2D", # "2D" (4 directional offsets are used - 0,45,90,135)   
+                                         #or "3D" (13 directional offsets are used)  
+		 "avgType": "feature", # "feature" (average of features from different offsets)
+                                       #  or "textureMatrix" (feature resulting from texture matrix 
+                                       # averaged across different offsets)
 		 "voxelOffset": 1, # voxel neighbor distance for Haralick texture calculation.
-		 "patchRadiusVox": [3, 3, 3], # patch radius for NGTDM and NGLDM features. Resulting patches are of size 2*patchRadiusVox + 1
+		 "patchRadiusVox": [3, 3, 3], # patch radius for NGTDM and NGLDM features. 
+                                              # Resulting patches are of size 2*patchRadiusVox + 1
 		 "imgDiffThresh": 10 # difference threshold for NGTDM and NGLDM features.
                 },
 
     "shape" :{ 
-	      "rcs": [] # [numRows, numCols, numSlics] to resample scan for shape calculation.. This should be chosen to create a fine enough mesh without too much computational overload. Leave empty to use the resolution same as that of the image.
+	      "rcs": [] # [numRows, numCols, numSlics] to resample scan for shape calculation.. 
+                        # This should be chosen to create a fine enough mesh without too much
+                        # computational overload. Leave empty to use the resolution same as that of the image.
              },
 
     "peakValley" :{ 
