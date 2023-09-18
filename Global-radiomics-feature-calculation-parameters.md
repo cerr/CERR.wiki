@@ -79,7 +79,7 @@ This section additionally supports settings specific to different radiomics feat
 		 "resolutionZCm": 0.1, # resampling resolution in S-I
 		 "interpMethod": "linear" # Interpolation method. Supported options 
                                         # include "linear", "cubic", "neareast", "spline", "makima" and "sinc".
-                                        # NOTE: Masks are resampled using the "linear" method 
+                                        # **NOTE**: Masks are resampled using the "linear" method 
                                         # and binarized using threshold=0.5.
 	         },
    
@@ -103,10 +103,10 @@ This section additionally supports settings specific to different radiomics feat
                  "maxSegThreshold": 1000, # maximum segmentation threshold. Segmentation mask is   
                                           # adjusted to exclude voxels above this value.  
 		 "minClipIntensity": -500, # minimum clipping intensity. Values less than this are clipped  
-                                           # to this value. Clipping is also used to ensure identical bins (same start & end  
+                                           # to this value. Note: Clipping is also used to ensure identical bins (same start & end  
                                            # intensities across a cohort). Leave empty to use min intensity from the dataset.  
 		 "maxClipIntensity": 1000, # maximum clipping intensity. Values greater than this are clipped  
-                                           # to this value.  Clipping is also used to ensure identical bins (same start & end  
+                                           # to this value.  Note: Clipping is also used to ensure identical bins (same start & end  
                                            # intensities across a cohort). Leave empty to use max intensity from the dataset.  
                  "directionality": "2D", # "2D" (4 directional offsets are used - 0,45,90,135)   
                                          #or "3D" (13 directional offsets are used)  
