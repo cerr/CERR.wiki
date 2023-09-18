@@ -1,6 +1,6 @@
 We provide a graphical interface to map structure and dose labels to a standard list, across a cohort of CERR-format files.
 
-## Structure Name Map GUI
+## The CERR+ tool
 
 * Run `structureNameMapGUI` from the Matlab command window to launch the renaming tool.
 
