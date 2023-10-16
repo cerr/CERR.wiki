@@ -13,8 +13,10 @@ The Radiotherapy Outcomes Estimator (ROE) is a plug-in to CERR that allows users
 ## Further details
 * [Architecture](https://github.com/cerr/CERR/wiki/ROE-architcture)
 * [Current list of dosimetric models](https://github.com/cerr/CERR/wiki/Dosimetric-models)
-* [Harmonizing structure names for batch-mode](https://github.com/cerr/CERR/wiki/Harmonizing-structure-names-across-a-cohort)
 * [Usage](https://github.com/cerr/CERR/wiki/Using-ROE)
+
+* [Accessing ROE tools in Python](https://github.com/stratis-forge/roe-workflows/blob/main/demo_ROE_normal_tissue_and_tumor_response_curves.ipynb)
+* [Harmonizing structure names for batch-mode](https://github.com/cerr/CERR/wiki/Harmonizing-structure-names-across-a-cohort)
 * [Configuring JSON files for ROE](https://github.com/cerr/CERR/wiki/JSON-settings-for-ROE)
 
 ---
