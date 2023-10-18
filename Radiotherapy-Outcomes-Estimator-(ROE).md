@@ -22,6 +22,4 @@ The Radiotherapy Outcomes Estimator (ROE) is a plug-in to CERR that allows users
 ---
 ## Citing ROE
 
-1. Iyer, A., Jackson, A., Apte, A., Thor, M., & Deasy, J. (2017). ROE: Radiotherapy Outcomes Estimator-An Open-Source Tool for Modeling Radiotherapy Outcomes: SU-I-GPD-T-251. Medical Physics, 44(6).
-
-2. Iyer, A., Jackson, A., Apte, A., Thor, M., Fontanella, A., Oh, J., & Deasy, J. (2018, June). Updates to Radiotherapy Outcomes Estimator (ROE) for Protocol Comparison and Display of Clinical Constraints. In MEDICAL PHYSICS (Vol. 45, No. 6, pp. E256-E256). 111 RIVER ST, HOBOKEN 07030-5774, NJ USA: WILEY.
+Iyer, A., et al. ROE (Radiotherapy Outcomes Estimator): An Open-Source Tool for Optimizing Radiotherapy Prescriptions (2023). *Computer Methods and Programs in Biomedicine: 107833.*
