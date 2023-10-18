@@ -10,6 +10,9 @@ The Radiotherapy Outcomes Estimator (ROE) is a plug-in to CERR that allows users
 
 * Planned doses are converted to the fraction number or fraction size used in the modeled datasets. 
 
+## Distribution
+* ROE is bundled with CERR. See: [*installing CERR*](https://github.com/cerr/CERR/wiki#installing).
+
 ## Further details
 * [Architecture](https://github.com/cerr/CERR/wiki/ROE-architcture)
 * [Current list of dosimetric models](https://github.com/cerr/CERR/wiki/Dosimetric-models)
