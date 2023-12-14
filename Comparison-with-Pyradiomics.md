@@ -1,18 +1,18 @@
 CERR provides a wrapper function `pyFeatureExtraction.py` for radiomic feature extraction using [Pyradiomics](https://github.com/Radiomics/pyradiomics). Results are stored as MATLAB structures to simplify comparison with CERR.
 
-[Sample scripts](https://github.com/cerr/CERR/tree/master/Unit_Testing/tests_for_cerr) and settings files (`JSON` format for CERR and `YAML` for Pyradiomics) are [distributed](https://github.com/cerr/CERR/tree/master/Unit_Testing/settings_for_comparisons) with CERR. The YAML file can be modified to customize settings in a manner compatible with Pyradiomics [specifications](http://pyradiomics.readthedocs.io/en/latest/customization.html?highlight=yaml).
+[Sample scripts](https://github.com/cerr/CERR/tree/master/Unit_Testing/tests_for_cerr) and settings files (`JSON` format for CERR and `YAML` for Pyradiomics) are [distributed](https://github.com/cerr/CERR/tree/master/Unit_Testing/settings_for_comparisons) with CERR.  Please refer to [documentation](http://pyradiomics.readthedocs.io/en/latest/customization.html?highlight=yaml) on Pyradiomics for guidance on customizing the sample settings.
 
 ---
 
 # Documented differences  
 
-Pyradiomics [differs](https://pyradiomics.readthedocs.io/en/latest/faq.html) from the IBSI standard in certain cases, where valid alternative definitions are possible. This could result in slightly different feature values from CERR, which adopts the IBSI defintions. 
+Pyradiomics [differs](https://pyradiomics.readthedocs.io/en/latest/faq.html) from the IBSI standard in certain cases, where valid alternative definitions are possible. This could result in different feature values from CERR, which adopts the IBSI's definitions.
 
 --- 
 
-#  Comparing features vs. CERR
+#  Comparing radiomic features vs. CERR
 
-## 1. Scalar radiomic features
+## 1. Scalar features 
 
 ### Using user-input data and settings
 
@@ -63,7 +63,7 @@ pyFeatVal = pyFeatS.(imageType).(featureClass).(featureName);
 cerrFeatVal = cerrFeatS.(imageType).(featureClass).(featureName);
 ```
 
-## 2. Convolutional texture filters 
+## 2. 3D convolutional filter response maps
 
 A sample script for comparing LoG and Wavelet filters is provided. The wrapper function `pyProcessImage.m` handles pre-processing using Pyradiomics.
 
