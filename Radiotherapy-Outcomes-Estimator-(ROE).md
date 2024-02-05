@@ -1,6 +1,9 @@
 The Radiotherapy Outcomes Estimator (ROE) is a plug-in to CERR that allows users to interactively explore the impact of altering dose on Tumor Control Probability (TCP) and Normal Tissue Complication Probability (NTCP).  
 
-![ROE interface](https://github.com/aditiiyer/wiki-images/blob/master/ROEOverview.jpg)
+<p>
+    <img src="https://github.com/aditiiyer/wiki-images/blob/master/ROEOverview.jpg">
+    <em>The ROE interface [1] </em>
+</p>
 
 ## Features
 
@@ -18,7 +21,7 @@ ROE supports the following:
 ## Distribution
 * ROE is bundled with CERR. See: [*installing CERR*](https://github.com/cerr/CERR/wiki#installing).
 
-## Further details
+## Index
 * [Architecture](https://github.com/cerr/CERR/wiki/ROE-architcture)
 * [Current list of dosimetric models](https://github.com/cerr/CERR/wiki/Dosimetric-models)
 * [Usage](https://github.com/cerr/CERR/wiki/Using-ROE)
@@ -30,4 +33,4 @@ ROE supports the following:
 ---
 ## Citing ROE
 
-Iyer, A., et al. ROE (Radiotherapy Outcomes Estimator): An Open-Source Tool for Optimizing Radiotherapy Prescriptions (2023). *Computer Methods and Programs in Biomedicine: 107833.*
+1. Iyer, A., et al. ROE (Radiotherapy Outcomes Estimator): An Open-Source Tool for Optimizing Radiotherapy Prescriptions (2023). *Computer Methods and Programs in Biomedicine: 107833.*
