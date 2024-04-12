@@ -38,8 +38,8 @@ Original H&N CT image             |  Crop around center
    * **crop_around_structure_center**   :  Crop by user-input margin from the center of the specified structure. 
 
 
-   * **crop_pt_outline**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed from 3D mask (uniform across slices).
-  * **crop_pt_outline_2d**      :  Automatically extract patient outline and crop to bounding box. Bounding box extents are computed on each slice.
+   * **crop_pt_outline**      :  [Automatically](https://github.com/cerr/CERR/wiki/Extract-patient-outline) extract patient outline and crop to bounding box. Bounding box extents are computed from 3D mask (uniform across slices).
+  * **crop_pt_outline_2d**      :  [Automatically](https://github.com/cerr/CERR/wiki/Extract-patient-outline) extract patient outline and crop to bounding box. Bounding box extents are computed on each slice.
 
 Original H&N CT image             |  Crop to bounding box around patient outline
 :-------------------------:|:-------------------------:
