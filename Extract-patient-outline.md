@@ -44,4 +44,4 @@ ptMask3M = getPatientOutline(scan3M,slicesV,level,minMaskSize,normFlag);
 ```
 
 ## Citation
-1. Iyer, A., Thor, M., Onochie, I., Hesse, J., Zakeri, K., LoCastro, E., ... & Apte, A. P. (2022). Prospectively-validated deep learning model for segmenting swallowing and chewing structures in CT. Physics in Medicine & Biology, 67(2), 024001.
+1. Iyer, A., Thor, M., Onochie, I., Hesse, J., Zakeri, K., LoCastro, E., ... & Apte, A. P. (2022). Prospectively-validated deep learning model for segmenting swallowing and chewing structures in CT. Physics in Medicine & Biology, 67(2), 024001. DOI 10.1088/1361-6560/ac4000.
