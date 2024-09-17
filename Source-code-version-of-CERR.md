@@ -1,32 +1,54 @@
-Getting the latest source code
------------------------------------------
+# Getting the source code
 
-The source code of CERR is distributed on gitHub. Hence, the first step is to download the "master" branch of CERR. This can be done using the git bash. After going to the directory where you want to download the files, use the following command to download the "master" branch of CERR:
+## Initial download
+This github repository is used to distribute CERR's source code. Cloning the "master" branch using [Git bash](https://git-scm.com/downloads) will give you a copy of the current code-base. 
 
-` git clone https://github.com/cerr/CERR.git `
+From the directory to which you want to download CERR, run the following git command to download the "master" branch of CERR, run:
+```
+git clone https://github.com/cerr/CERR.git
+```
 
-After downloading the "master" branch to (say) /home/.../.../cerr_from_gitHub/, follow the steps listed below to use CERR.
+## Getting the latest updates
+As CERR continues to evolve, with several changes introduced weekly, you will need to run `git pull` to obtain these modifications.
 
-1. Fire up Matlab. Go to Home --> Set Path. Set the path to "Default". Add /home/.../.../cerr_from_gitHub/ with sub-directories to the Matlab path.
+From your CERR directory:  
+```
+git pull origin master
+```
 
-2. To use CERR Graphical User Interface, type `CERR` in Matlab command window.
+## Getting a specific version from a previous commit (SHA) 
 
-Getting a specific commit version(SHA) of source code from GitHub
--------------------------------------------------------------
+1. First download the source code as described above (`Initial download`). 
 
-1. First follow the steps indicated above to get the latest version of the source code. 
+2. To see what's in a specific commit version from the repository, use the following commands.
+   
+* To make the specified version the new working tree without merging it with the master branch:
 
-2. To see what's in a specific commit version from the repository and make it the working tree, but not do a merge with the master branch, use the following commands:
+  ```
+  git fetch origin
+  git checkout YOUR_SHA_HERE
+  ```
 
-'git fetch origin'
-'git checkout YOUR_SHA_HERE'
+* To get the specific version, and make it the new "master" (or another branch), use the following commands:
 
-To get the specific version, and make it the new "master" (or another branch), use the following commands:
+  ```
+  git fetch origin
+  git reset --hard YOUR_SHA_HERE
+  ```
 
-'git fetch origin'
-'git reset --hard YOUR_SHA_HERE'
+------
 
-### FAQs
+# Using CERR 
+After downloading the "master" branch to, say,  `/home/.../.../cerr_from_gitHub/`, follow these steps to get started.
+
+1. Fire up Matlab, and add CERR to your Matlab path.   
+  Go to Home --> Set Path --> Set to "Default" -> Then point to the CERR directory (`/home/.../.../cerr_from_gitHub/`) using the "add with sub-directories" option.
+
+2. To use the CERR Graphical User Interface, type `CERR` into the Matlab Command Window.
+
+------
+
+# FAQs
 
 ***Q. How do I read in and convert an AAPM/RTOG or DICOM archive formatted directory into CERR format?***  
 Varios optins for importing data can be set in [CERROptions.json](https://github.com/cerr/CERR/wiki/User-defined-options). In the section labeled 'importing' are several self-explanatory options concerning what will be read in, etc. [Importing DICOM](https://github.com/adityaapte/CERR/wiki/Importing-to-CERR) and [Importing mha](https://github.com/adityaapte/CERR/wiki/Importing-Mha) further describe the workflow to import datasets into CERR. 
