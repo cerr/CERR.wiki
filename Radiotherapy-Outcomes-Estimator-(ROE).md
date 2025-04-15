@@ -7,15 +7,17 @@ The Radiotherapy Outcomes Estimator (ROE) is a plug-in to CERR that allows users
 
 ## Features
 
-ROE supports the following:
+* **Applying published TCP and NTCP models**  
+ Input dose plans are converted to the fraction number or size used in the modeled dataset before extracting dose-volume metrics and calculating TCP/NTCP following published models.
 
-* **Applying published TCP and NTCP models**. Input dose plans are converted to the fraction number or fraction size used in the modeled datasets. 
+* **Incorporating clinical restrictions on NTCP and dose-volume constraints** 
+ROE displays the first operative limit for each protocol by default. It includes an additional interface to view selected constraints, or to cycle through all applicable constraints in the order of their violation. Expandable tool-tips display a list of violated constraints, the fraction size or fraction number resulting in violation, and the corresponding NTCP and tumor BED. 
 
-* **Incorporating clinical restrictions** on NTCP, and dose-volume constraints. The first operative limit for each protocol is displayed by default, with an additional interface to view selected constraints, or to cycle through available constraints in the order of their violation. Expandable tool-tips are available to display the violated constraints, fraction size or fraction number resulting in violation, and the corresponding NTCP and tumor BED. 
+* **Patient-specific prescription selection**  
+Using published TCP and NTCP models, while accounting for clinical restrictions on DVH/NTCP factors enables prescription personalization. 
 
-* **Patient-specific prescription selection** using published TCP and NTCP models, while taking into account clinical restrictions on DVH factors and NTCPs. 
-
-* **Fractionation selection** by comparing the maximum achievable TCP or BED while meeting normal tissue (NTCP/DVH) constraints, under different fractionation schemes.
+* **Fractionation selection**  
+Can be achieved by comparing the maximum achievable TCP or BED while meeting normal tissue (NTCP/DVH) constraints, under different fractionation schemes.
 
 
 ## Distribution
@@ -27,8 +29,8 @@ ROE supports the following:
 * [Usage](https://github.com/cerr/CERR/wiki/Using-ROE)
 
 * [Accessing ROE tools in Python](https://github.com/stratis-forge/roe-workflows/blob/main/demo_ROE_normal_tissue_and_tumor_response_curves.ipynb)
-* [Harmonizing structure names for batch-mode](https://github.com/cerr/CERR/wiki/Harmonizing-structure-names-across-a-cohort)
-* [Adding TCP/NTCP models to ROE](https://github.com/cerr/CERR/wiki/JSON-settings-for-ROE)
+* [Harmonizing structure names for batch-mode analyses](https://github.com/cerr/CERR/wiki/Harmonizing-structure-names-across-a-cohort)
+* [Adding custom TCP/NTCP models to ROE](https://github.com/cerr/CERR/wiki/JSON-settings-for-ROE)
 
 ---
 ## Citing ROE
