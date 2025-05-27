@@ -16,8 +16,8 @@ CERR provides tools to compute semi-quantitative DCE-MR imaging metrics from the
 | Signal at half-peak (SHP) | Signal at TTHP.|
 | Wash-in slope (WIS) | PE divided by TTP . |
 | Wash-out slope (WOS) | Difference between PE and RSE at the last time point (Tend), divided by difference between Tend and TTP. Set to zero if the PE ooccurs at Tend. |
-|Initial gradient (IG)| Gradient estimated through linear regression of all RSEs between 20% and 80% PE. |
-| Wash-out gradient (WOG) | Gradient calculated by linear regression of RSE between PE and 1 min after PE
+|Initial gradient (IG)| Gradient estimated through linear regression of all RSEs between 10% and 70% PE. |
+| Wash-out gradient (WOG) | Gradient calculated by linear regression of RSE between 1 min and 2min from the start of uptake.
 | Signal enhancement ratio (SER) | RSE at 0.5 min divided by RSE at 2.5 min from start of uptake. |
 | Integrated area under the curve (IAUCt): | Area under the RSE curve until a stipulated time point "t" from the start of uptake. CERR returns IAUC at t=30s, 60s, 90s, 120s, 150s, 180s, TTP & TTHP. "NaN" values are returned where 't' exceeds the available time points.|
  
